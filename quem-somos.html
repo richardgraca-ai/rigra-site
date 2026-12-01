@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-MZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101014">
+<meta name="description" content="Conheça a RIGRA, empresa moçambicana de assistência técnica, soluções digitais, sistemas de gestão e formação em Nacala-Porto.">
+<title>Quem Somos | RIGRA</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="design.css">
+<style>
+#navigation { gap: .35rem; }
+#navigation a {
+  display: block;
+  padding: .45rem .7rem;
+  border-radius: 9px;
+  text-decoration: none;
+  transition: background-color .22s ease, color .22s ease;
+}
+#navigation a:hover, #navigation a:focus-visible {
+  color: #fff;
+  background-color: #56242f;
+}
+#navigation a[aria-current] { color: #ffa2ad; }
+#navigation a[aria-current] { color: #ffa2ad; }
+.about-intro h1 { max-width: 16ch; }
+.about-panel { padding: clamp(1.25rem, 4vw, 2.5rem); }
+.about-panel h2 { font-size: clamp(1.55rem, 3vw, 2.3rem); }
+.about-panel p { color: #e0dce1; margin-bottom: 0; }
+.about-services { margin-top: 1.6rem; }
+.about-contact { background: #eeeef3; border-top: 1px solid var(--line); }
+.about-contact .actions { margin-top: 1.3rem; }
+@media (min-width: 651px) and (max-width: 820px) {
+  #navigation { flex-wrap: wrap; justify-content: flex-end; }
+  #navigation a { padding-inline: .5rem; }
+}
+</style>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-GQ581GVFDG');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GQ581GVFDG"></script>
+</head>
+<body>
+<a class="skip" href="#inicio">Saltar para o conteúdo</a>
+<header><div class="wrap nav">
+  <a class="brand" href="./" aria-label="RIGRA, início"><span class="mark"><img src="logo.png" alt=""></span><span>RIGRA<small>SOLUÇÕES INTEGRADAS EM TI</small></span></a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+  <nav id="navigation" aria-label="Navegação principal"><a href="./">Início</a><a href="./#servicos">Serviços</a><a href="erp.html">RIGRA ERP</a><a href="quem-somos.html" aria-current="page">Quem Somos</a><a href="#contactos">Contactos</a></nav>
+</div></header>
+<main id="inicio">
+<section class="hero about-intro"><div class="wrap hero-grid">
+  <div class="hero-copy">
+    <p class="eyebrow">NACALA-PORTO, MOÇAMBIQUE</p>
+    <h1>Quem <em>Somos</em></h1>
+    <p>A RIGRA é uma empresa moçambicana de soluções integradas em TI. Ajudamos famílias, profissionais e empresas a manter os seus equipamentos a funcionar, a gerir o trabalho do dia a dia e a desenvolver competências digitais.</p>
+    <div class="actions"><a class="button red" href="#areas">Conhecer as nossas áreas</a></div>
+  </div>
+  <div class="hero-panel about-panel">
+    <h2>Transformamos tecnologia em soluções</h2>
+    <p>Começamos por entender o que precisa. Depois, indicamos a solução adequada e ajudamos a pô-la em prática, seja uma reparação, um website, um sistema de gestão ou uma formação.</p>
+  </div>
+</div></section>
+<section class="section wrap" id="areas">
+  <div class="section-head"><h2>O que fazemos</h2></div>
+  <div class="services about-services">
+    <article class="service"><h3>Assistência técnica informática</h3><p>Diagnóstico, reparação e manutenção de computadores. Instalação e configuração de redes, Starlink e câmaras de segurança.</p><a href="./#servicos">Ver serviços técnicos</a></article>
+    <article class="service"><h3>Soluções digitais</h3><p>Criação de websites, configuração de e-mails corporativos e gestão de redes sociais para empresas.</p><a href="./#servicos">Ver soluções digitais</a></article>
+    <article class="service"><h3>RIGRA ERP</h3><p>Sistema integrado de gestão com nove módulos, da gestão comercial e contabilidade à frota, restauração e clínica.</p><a href="erp.html">Conhecer os nove módulos</a></article>
+    <article class="service"><h3>RIGRA Academy</h3><p>Aulas práticas de informática ao domicílio em Nacala-Porto, com conteúdos adaptados ao seu nível e aos seus objectivos.</p><a href="./#aulas">Ver as opções de formação</a></article>
+  </div>
+</section>
+<section class="section about-contact" id="contactos"><div class="wrap">
+  <div class="section-head"><h2>Fale com a RIGRA</h2><p>Conte-nos o que pretende resolver e ajudamos a escolher o serviço adequado.</p></div>
+  <div class="actions"><a class="button red" data-about-contact href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20saber%20mais%20sobre%20os%20vossos%20servi%C3%A7os." target="_blank" rel="noopener">Falar pelo WhatsApp</a><a class="button light" href="mailto:geral@rigra.co.mz">geral@rigra.co.mz</a><a class="button light" href="tel:+258870777666">+258 87 077 7666</a></div>
+</div></section>
+</main>
+<footer><div class="wrap footer-grid"><div><a class="brand" href="./"><span class="mark"><img src="logo.png" alt=""></span><span>RIGRA<small>SOLUÇÕES INTEGRADAS EM TI</small></span></a><p>Nacala-Porto, Moçambique</p></div></div></footer>
+<script>
+const menu = document.querySelector('.menu');
+const navigation = document.querySelector('#navigation');
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  navigation.classList.toggle('open', open);
+}
+menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') === 'false'));
+for (const link of navigation.querySelectorAll('a')) link.addEventListener('click', () => setMenu(false));
+document.querySelector('[data-about-contact]').addEventListener('click', () => {
+  gtag('event', 'whatsapp_click', { send_to: 'G-GQ581GVFDG', service_name: 'Contacto geral', contact_point: 'quem_somos' });
+});
+</script>
+</body>
+</html>
