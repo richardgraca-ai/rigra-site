@@ -73,6 +73,14 @@
   border-radius: 12px;
 }
 .site-footer .footer-contact-icons .footer-link span { overflow-wrap: anywhere; }
+header {
+  background-color: #111115;
+  transition: background-color .25s ease;
+}
+header.is-scrolled { background-color: #111115e3; }
+@supports (backdrop-filter: blur(12px)) {
+  header.is-scrolled { background-color: #111115d9; backdrop-filter: blur(12px); }
+}
 </style>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -145,6 +153,15 @@ for (const link of navigation.querySelectorAll('a')) link.addEventListener('clic
 for (const contactLink of document.querySelectorAll('[data-about-contact]')) contactLink.addEventListener('click', () => {
   gtag('event', 'whatsapp_click', { send_to: 'G-GQ581GVFDG', service_name: contactLink.dataset.quoteService || 'Contacto geral', contact_point: 'quem_somos' });
 });
+</script>
+<script>
+const stickyHeader = document.querySelector('header');
+function updateHeaderTransparency() {
+  stickyHeader.classList.toggle('is-scrolled', window.scrollY > 12);
+}
+window.addEventListener('scroll', updateHeaderTransparency, { passive: true });
+window.addEventListener('pageshow', updateHeaderTransparency);
+updateHeaderTransparency();
 </script>
 </body>
 </html>
