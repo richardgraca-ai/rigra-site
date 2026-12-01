@@ -34,20 +34,20 @@ nav a[aria-current="page"] { color: white; text-decoration: underline; text-unde
 .erp-footer .footer-contacts { justify-self: end; }
 .erp-footer .footer-link { display: inline-flex; align-items: center; gap: .65rem; min-height: 38px; }
 .erp-footer .footer-link svg { color: #ff9ba7; flex: none; }
-.erp-footer .footer-contacts address { display: grid; font-style: normal; }
+.erp-footer .footer-contacts address { display: flex; gap: .55rem; font-style: normal; }
 @media (max-width: 680px) {
   .erp-footer .footer-grid { grid-template-columns: 1fr; }
   .erp-footer .footer-social { text-align: left; }
   .erp-footer .footer-contacts { justify-self: start; }
 }
 .footer-social-icons { display: flex; justify-content: center; gap: .55rem; flex-wrap: wrap; }
-.erp-footer .footer-social-icons .footer-link {
+.erp-footer :is(.footer-social-icons, .footer-contact-icons) .footer-link {
   width: 44px; height: 44px; justify-content: center;
   border: 1px solid #ffffff30; border-radius: 50%; background: #ffffff09;
   transition: background-color .22s ease, border-color .22s ease, transform .22s ease;
 }
-.erp-footer .footer-social-icons .footer-link:hover,
-.erp-footer .footer-social-icons .footer-link:focus-visible {
+.erp-footer :is(.footer-social-icons, .footer-contact-icons) .footer-link:hover,
+.erp-footer :is(.footer-social-icons, .footer-contact-icons) .footer-link:focus-visible {
   background: #551c2b; border-color: #ff9ba7; transform: translateY(-3px);
 }
 @media (max-width: 680px) { .footer-social-icons { justify-content: flex-start; } }
@@ -154,9 +154,9 @@ gtag('config', 'G-GQ581GVFDG');
     <a class="footer-link" aria-label="WhatsApp" title="WhatsApp" href="https://wa.me/258870777666" data-erp-module="Geral" data-contact-point="rodape_erp" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.4-4.2A8 8 0 1 1 20 11.5Z"/><path d="M9 11.5h6"/></svg></a>
       </div>
   </section>
-  <section class="footer-contacts"><h2>Fale com a RIGRA</h2><address>
-    <a class="footer-link" href="mailto:geral@rigra.co.mz"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>geral@rigra.co.mz</span></a>
-    <a class="footer-link" href="tel:+258870777666"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 18 18 0 0 1-7.9-2.8 18 18 0 0 1-5.5-5.5 18 18 0 0 1-2.8-8A2 2 0 0 1 5.6 3h3a2 2 0 0 1 2 1.7l.6 2.9a2 2 0 0 1-.5 2.1L9.4 11a14 14 0 0 0 5.5 5.5l1.3-1.3a2 2 0 0 1 2.1-.5l2.1.4a2 2 0 0 1 1.6 1.8z"/></svg><span>+258 87 077 7666</span></a>
+  <section class="footer-contacts"><h2>Fale com a RIGRA</h2><address class="footer-contact-icons">
+    <a class="footer-link" href="mailto:geral@rigra.co.mz" aria-label="Enviar e-mail para geral@rigra.co.mz" title="geral@rigra.co.mz"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a>
+    <a class="footer-link" href="tel:+258870777666" aria-label="Ligar para +258 87 077 7666" title="+258 87 077 7666"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 18 18 0 0 1-7.9-2.8 18 18 0 0 1-5.5-5.5 18 18 0 0 1-2.8-8A2 2 0 0 1 5.6 3h3a2 2 0 0 1 2 1.7l.6 2.9a2 2 0 0 1-.5 2.1L9.4 11a14 14 0 0 0 5.5 5.5l1.3-1.3a2 2 0 0 1 2.1-.5l2.1.4a2 2 0 0 1 1.6 1.8z"/></svg></a>
   </address></section>
 </div></footer>
 <script>
