@@ -6,6 +6,15 @@
 <meta name="theme-color" content="#101014">
 <meta name="description" content="Conheça os nove módulos do RIGRA ERP, o sistema integrado de gestão da RIGRA. Peça uma demonstração ou orçamento por módulo.">
 <title>RIGRA ERP | Sistema Integrado de Gestão</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RIGRA">
+<meta property="og:title" content="RIGRA ERP | Sistema Integrado de Gestão">
+<meta property="og:description" content="Explore nove módulos e veja exemplos reais de facturação, ponto de venda e gestão de frota.">
+<meta property="og:url" content="https://rigra.co.mz/erp.html">
+<meta property="og:image" content="https://rigra.co.mz/rigra-erp-dashboard.jpg">
+<meta property="og:image:width" content="766">
+<meta property="og:image:height" content="372">
+<meta property="og:image:alt" content="Dashboard de frota do RIGRA ERP com dados de demonstração">
 <link rel="icon" href="logo.png">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="design.css?v=orcamentos">
@@ -74,6 +83,18 @@
   text-align: center;
   font-size: .875rem;
 }
+.erp-hero .hero-grid { grid-template-columns: 1fr 1.2fr; }
+.erp-preview { margin: 0; min-width: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; color: var(--ink); }
+.erp-preview a { display: block; }
+.erp-preview a:focus-visible { outline-offset: -4px; }
+.erp-preview img { display: block; width: 100%; height: auto; }
+#demonstracao .erp-preview img { aspect-ratio: 1.9; object-fit: contain; background: #f2f1f0; }
+.erp-preview figcaption { padding: .8rem 1rem; }
+.erp-hero .erp-preview { border-color: #ffffff38; background: #1b191f; color: #eee8ef; box-shadow: 0 24px 55px #0005; }
+.module-index-light { margin-top: 1.5rem; background: #fff; border-color: var(--line); }
+.module-index-light a { border-color: var(--line); }
+.module-index-light a:hover, .module-index-light a:focus-visible { background: #fff1f4; border-color: #d899a2; }
+@media (max-width: 760px) { .erp-hero .hero-grid { grid-template-columns: 1fr; } }
 </style>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -96,15 +117,25 @@ gtag('config', 'G-GQ581GVFDG');
   <div class="hero-copy">
     <h1>RIGRA ERP <em>Sistema Integrado de Gestão</em></h1>
     <p>Da faturação à operação diária, escolha os módulos de que precisa para gerir o seu negócio.</p>
-    <div class="actions"><a class="button red" data-erp-module="Geral" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20marcar%20uma%20demonstra%C3%A7%C3%A3o%20do%20RIGRA%20ERP." target="_blank" rel="noopener">Pedir demonstração</a><a class="button outline" href="#modulos">Explorar módulos</a><a class="button outline" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20o%20RIGRA%20ERP." target="_blank" rel="noopener" aria-label="Pedir orçamento para o RIGRA ERP" data-erp-module="Geral">Pedir orçamento</a></div>
+    <div class="actions"><a class="button red" data-erp-module="Geral" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20marcar%20uma%20demonstra%C3%A7%C3%A3o%20do%20RIGRA%20ERP." target="_blank" rel="noopener">Pedir demonstração</a><a class="button outline" href="#modulos">Explorar módulos</a></div>
   </div>
-  <aside class="module-index" aria-labelledby="indice">
+<figure class="erp-preview"><a href="rigra-erp-dashboard.jpg" target="_blank" rel="noopener" aria-label="Ampliar: Dashboard de frota com indicadores de viaturas, distância, combustível e custos"><img src="rigra-erp-dashboard.jpg" alt="Dashboard de frota com indicadores de viaturas, distância, combustível e custos" width="766" height="372" fetchpriority="high" decoding="async"></a><figcaption>Dashboard de frota · Dados de demonstração</figcaption></figure>
+</div></section>
+<section class="section wrap" id="demonstracao">
+  <div class="section-head"><h2>Veja o sistema por dentro</h2><p>Três exemplos de utilização com dados de demonstração. Seleccione uma imagem para ampliar.</p></div>
+  <div class="services erp-grid">
+    <figure class="erp-preview"><a href="rigra-erp-venda.jpg" target="_blank" rel="noopener" aria-label="Ampliar: Documento de venda a dinheiro do RIGRA ERP"><img src="rigra-erp-venda.jpg" alt="Documento de venda a dinheiro do RIGRA ERP" width="681" height="372" loading="lazy" decoding="async"></a><figcaption><strong>Facturação e vendas</strong><br>Consulte os artigos, o IVA, a forma de pagamento e o total de uma venda.</figcaption></figure>
+    <figure class="erp-preview"><a href="rigra-erp-pos.jpg" target="_blank" rel="noopener" aria-label="Ampliar: Ecrã do ponto de venda com pesquisa de produtos e carrinho"><img src="rigra-erp-pos.jpg" alt="Ecrã do ponto de venda com pesquisa de produtos e carrinho" width="804" height="379" loading="lazy" decoding="async"></a><figcaption><strong>POS de balcão</strong><br>Pesquise produtos e acompanhe os valores no carrinho de vendas.</figcaption></figure>
+    <figure class="erp-preview"><a href="rigra-erp-frota.jpg" target="_blank" rel="noopener" aria-label="Ampliar: Lista de viaturas com viagens recentes e alertas de inspecção"><img src="rigra-erp-frota.jpg" alt="Lista de viaturas com viagens recentes e alertas de inspecção" width="715" height="375" loading="lazy" decoding="async"></a><figcaption><strong>Operação de frota</strong><br>Consulte viaturas, viagens recentes e prazos de inspecção.</figcaption></figure>
+  </div>
+</section>
+
+<section class="section wrap" id="modulos">
+  <div class="section-head"><h2>Nove módulos de gestão</h2><p>Conheça as funções de cada módulo e peça um orçamento para a sua área.</p></div>
+    <aside class="module-index module-index-light" aria-labelledby="indice">
     <h2 id="indice">Encontre o seu módulo</h2>
     <ul><li><a href="#gestao">Gestão comercial</a></li><li><a href="#contabilidade">Contabilidade</a></li><li><a href="#frota">Frota</a></li><li><a href="#salarios">Salários</a></li><li><a href="#pos">POS · Ponto de venda</a></li><li><a href="#restauracao">Restauração</a></li><li><a href="#clinica">Clínica</a></li><li><a href="#acomodacao">Acomodação</a></li><li><a href="#assistencia-tecnica">Assistência Técnica</a></li></ul>
   </aside>
-</div></section>
-<section class="section wrap" id="modulos">
-  <div class="section-head"><h2>Nove módulos de gestão</h2><p>Conheça as funções de cada módulo e peça um orçamento para a sua área.</p></div>
   <div class="services erp-grid">
 <article class="service erp-card" id="gestao">
   <h3>Gestão comercial</h3>
