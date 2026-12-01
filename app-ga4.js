@@ -49,6 +49,21 @@ for (const [category,title,description,path] of services) {
    link.textContent = 'Pedir orçamento';
    link.setAttribute('aria-label', 'Pedir orçamento para ' + title);
  }
+ if (category === 'formacao') {
+   const actions = document.createElement('div');
+   actions.className = 'card-actions';
+   const quote = document.createElement('a');
+   quote.className = 'card-action-quote';
+   quote.href = contact + '?text=' + encodeURIComponent('Olá, RIGRA! Gostaria de pedir um orçamento para ' + title + '.');
+   quote.target = '_blank';
+   quote.rel = 'noopener';
+   quote.dataset.whatsappService = title;
+   quote.dataset.contactPoint = 'catalogo';
+   quote.textContent = 'Pedir orçamento';
+   quote.setAttribute('aria-label', 'Pedir orçamento para ' + title);
+   actions.append(link, quote);
+   card.append(actions);
+ }
  list.append(card);
 }
 const filters = [...document.querySelectorAll('[data-filter]')];
