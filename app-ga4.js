@@ -56,6 +56,11 @@ for (const filter of filters) filter.addEventListener('click', () => {
  for (const button of filters) button.setAttribute('aria-pressed', String(button === filter));
  for (const card of list.children) card.hidden = filter.dataset.filter !== 'todos' && card.dataset.category !== filter.dataset.filter;
 });
+for (const link of document.querySelectorAll('[data-show-services]')) {
+ link.addEventListener('click', () => {
+   filters.find(button => button.dataset.filter === link.dataset.showServices)?.click();
+ });
+}
 const menu = document.querySelector('.menu');
 const nav = document.querySelector('#navigation');
 function setMenu(open) {
