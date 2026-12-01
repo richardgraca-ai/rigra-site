@@ -17,6 +17,21 @@ gtag('config', 'G-GQ581GVFDG');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GQ581GVFDG"></script>
 <script src="app-ga4.js" defer></script>
+<style>
+#navigation { gap: .35rem; }
+#navigation a {
+  display: block;
+  padding: .45rem .7rem;
+  border-radius: 9px;
+  text-decoration: none;
+  transition: background-color .22s ease, color .22s ease;
+}
+#navigation a:hover, #navigation a:focus-visible {
+  color: #fff;
+  background-color: #56242f;
+}
+#navigation a[aria-current] { color: #ffa2ad; }
+</style>
 </head>
 <body>
 <a class="skip" href="#inicio">Saltar para o conteúdo</a>
@@ -55,4 +70,16 @@ gtag('config', 'G-GQ581GVFDG');
 <button class="button red" type="submit">Continuar no WhatsApp</button><p class="feedback" id="feedback" role="status" hidden>Confirme o envio da mensagem no WhatsApp. <button id="retry" type="button">Abrir a mensagem</button></p></form></section>
 </main>
 <footer id="contactos"><div class="wrap footer-grid"><div><a class="brand" href="#inicio"><span class="mark"><img src="logo.png" alt=""></span><span>RIGRA<small>SOLUÇÕES INTEGRADAS EM TI</small></span></a><p>Nacala-Porto, Moçambique</p></div><div><h2>Fale com a RIGRA</h2><a href="tel:+258870777666">+258 87 077 7666</a><a href="mailto:geral@rigra.co.mz">geral@rigra.co.mz</a></div><a class="button red" data-whatsapp-service="Contacto geral" href="https://wa.me/258870777666" target="_blank" rel="noopener">Conversar no WhatsApp</a></div></footer>
+<script>
+const homeNavigationLinks = document.querySelectorAll('#navigation a');
+function updateHomeNavigation() {
+  const section = location.hash === '#inscricao' ? '#aulas' : location.hash;
+  for (const link of homeNavigationLinks) {
+    if (link.getAttribute('href') === section) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('hashchange', updateHomeNavigation);
+updateHomeNavigation();
+</script>
 </body></html>
