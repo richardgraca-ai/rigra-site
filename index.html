@@ -96,7 +96,7 @@ header.is-scrolled { background-color: #111115e3; }
   <h1>Tecnologia para <em>a sua casa e empresa.</em></h1>
   <p>Reparamos computadores e damos apoio informático em Nacala-Porto. Também criamos websites, desenvolvemos sistemas de gestão e damos aulas ao domicílio.</p>
   <div class="actions">
-    <a class="button red" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Preciso%20de%20assist%C3%AAncia%20t%C3%A9cnica%20inform%C3%A1tica.%20O%20meu%20equipamento%20%C3%A9%3A%20" data-whatsapp-service="Assistência técnica informática" data-contact-point="inicio" target="_blank" rel="noopener">Pedir assistência técnica</a>
+    <a class="button red" href="#assistencia">Pedir assistência técnica</a>
     <a class="button outline" href="#servicos">Explorar serviços</a>
   </div>
 </div>
@@ -109,6 +109,22 @@ header.is-scrolled { background-color: #111115e3; }
 <section class="section wrap" id="servicos"><div class="section-head"><p class="eyebrow">SERVIÇOS RIGRA</p><h2>O que podemos fazer por si</h2><p>Explore as áreas de formação, assistência técnica e tecnologia para empresas.</p></div>
 <div class="filters" role="group" aria-label="Filtrar serviços"><button type="button" data-filter="todos" aria-pressed="true">Todos</button><button type="button" data-filter="digital" aria-pressed="false">Soluções digitais</button><button type="button" data-filter="infra" aria-pressed="false">Suporte e instalações</button><button type="button" data-filter="formacao" aria-pressed="false">Formação</button></div>
 <div class="services" id="service-list"></div><p class="extra"><a class="card-action" href="erp.html">Conhecer os nove módulos do RIGRA ERP</a></p><p class="extra">Tem outro pedido relacionado com informática? <a href="#contactos">Fale com a RIGRA</a>.</p></section>
+<section class="section wrap registration" id="assistencia">
+  <div>
+    <p class="eyebrow">ASSISTÊNCIA TÉCNICA</p>
+    <h2>Em que podemos ajudar?</h2>
+    <p>Preencha três campos. O WhatsApp abre com o pedido pronto para rever e enviar.</p>
+  </div>
+  <form id="assist-form">
+    <div class="fields">
+      <label>Nome<input name="nome" autocomplete="name" maxlength="80" required></label>
+      <label>Equipamento ou serviço<input name="equipamento" maxlength="100" placeholder="Ex. portátil, rede Wi-Fi ou Starlink" required></label>
+      <label class="full">O que precisa de resolver?<textarea name="problema" rows="3" maxlength="400" placeholder="Ex. O portátil liga, mas o ecrã fica preto." required></textarea></label>
+    </div>
+    <button class="button red" type="submit">Continuar no WhatsApp</button>
+    <p class="feedback" id="assist-feedback" role="status" hidden>Confirme o envio no WhatsApp. <a id="assist-retry" target="_blank" rel="noopener">Abrir a mensagem novamente</a></p>
+  </form>
+</section>
 <section class="section academy" id="aulas"><div class="wrap"><div class="academy-intro"><div class="section-head"><p class="eyebrow">RIGRA ACADEMY</p><h2>Aprenda informática em casa</h2><p>Aulas práticas e personalizadas em Nacala-Porto. Disponibilizamos um computador durante as aulas, se precisar. O curso tem direito a certificado.</p><a class="button red" href="#inscricao">Inscrever-me nas aulas</a></div><figure class="hero-photo academy-photo"><img src="hero.jpg" loading="lazy" alt="Instrutora a orientar um aluno durante uma aula de informática"></figure></div>
 <div class="plans">
 <article class="plan featured"><h3>Informática Essencial</h3><p class="rate">Desde 2.999 <small>MZN/mês</small></p><p>Curso de 2 meses para ganhar autonomia no computador.</p><ul><li>Digitação, ficheiros e pastas</li><li>Internet, e-mail e segurança digital</li><li>Introdução ao Word e Excel</li></ul><a class="button red" href="#inscricao" data-plan="essencial">Escolher Essencial</a></article>
@@ -156,5 +172,31 @@ function updateHeaderTransparency() {
 window.addEventListener('scroll', updateHeaderTransparency, { passive: true });
 window.addEventListener('pageshow', updateHeaderTransparency);
 updateHeaderTransparency();
+</script>
+<script>
+const assistanceForm = document.querySelector('#assist-form');
+assistanceForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const values = new FormData(assistanceForm);
+  for (const field of ['nome', 'equipamento', 'problema']) {
+    if (values.get(field).trim()) continue;
+    const input = assistanceForm.elements.namedItem(field);
+    input.setCustomValidity('Preencha este campo.');
+    input.reportValidity();
+    input.addEventListener('input', () => input.setCustomValidity(''), { once: true });
+    return;
+  }
+  const message = [
+    'Olá, RIGRA! Gostaria de pedir assistência técnica.',
+    'Nome: ' + values.get('nome').trim(),
+    'Equipamento ou serviço: ' + values.get('equipamento').trim(),
+    'Descrição: ' + values.get('problema').trim()
+  ].join('\n');
+  const url = 'https://wa.me/258870777666?text=' + encodeURIComponent(message);
+  document.querySelector('#assist-retry').href = url;
+  document.querySelector('#assist-feedback').hidden = false;
+  gtag('event', 'whatsapp_click', { service_name: 'Assistência técnica informática', contact_point: 'formulario_assistencia' });
+  window.open(url, '_blank', 'noopener');
+});
 </script>
 </body></html>
