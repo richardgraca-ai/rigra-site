@@ -27,6 +27,18 @@
 .erp-contact { background: #eeeef3; border-top: 1px solid var(--line); }
 .erp-contact .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
 .erp-contact p { margin: .75rem 0 0; color: var(--muted); }
+#navigation { gap: .35rem; }
+#navigation a {
+  display: block;
+  padding: .45rem .7rem;
+  border-radius: 9px;
+  transition: background-color .22s ease, color .22s ease;
+}
+#navigation a:hover, #navigation a:focus-visible {
+  color: #fff;
+  background-color: #56242f;
+  text-decoration: none;
+}
 nav a[aria-current="page"] { color: white; text-decoration: underline; text-underline-offset: 5px; }
 @media (max-width: 370px) { .module-index ul { grid-template-columns: 1fr; } }
 .erp-footer .footer-grid { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 1.5rem; }
