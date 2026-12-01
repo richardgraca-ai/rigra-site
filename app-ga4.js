@@ -18,13 +18,13 @@ document.addEventListener('auxclick', event => {
 });
 
 const services = [
+ ['infra','Reparação de computadores','Diagnóstico, reparação e manutenção de portáteis e computadores de secretária.','M3 4h18v12H3z M7 20h10m-5-4v4 M9 10h6'],
  ['formacao','Aulas de informática ao domicílio','Aprenda ao seu ritmo, com exercícios práticos e acompanhamento individual.','M2 4h20v13H2z M7 21h10m-5-4v4'],
  ['digital','Criação de websites','Sites institucionais, portfólios e páginas para divulgar o seu negócio.','M3 4h18v16H3z M3 8h18 M8 13l-2 2 2 2m8-4 2 2-2 2'],
  ['digital','E-mails corporativos','Criação e configuração de e-mails com o domínio da sua empresa.','M2 5h20v14H2z M2 6l10 8L22 6'],
  ['digital','Gestão de redes sociais','Planeamento de conteúdos, design de publicações e gestão de páginas.','M3 4h18v13H9l-5 4v-4H3z M7 9h10m-10 4h6'],
  ['digital','Sistemas de gestão','Desenvolvimento de sistemas para vendas, stock, clientes e outras rotinas da empresa.','M3 3h8v8H3z M13 3h8v8h-8z M3 13h8v8H3z M13 13h8v8h-8z'],
  ['infra','Redes de computadores','Instalação, configuração e manutenção de redes por cabo e Wi-Fi.','M9 3h6v5H9z M3 16h6v5H3z M15 16h6v5h-6z M12 8v4m-6 4v-4h12v4'],
- ['infra','Reparação de computadores','Diagnóstico, reparação e manutenção de portáteis e computadores de secretária.','M3 4h18v12H3z M7 20h10m-5-4v4 M9 10h6'],
  ['infra','Instalação de Starlink','Montagem e configuração da ligação à internet para residências e empresas.','M4 4c0 8 6 14 14 14L4 4z M11 14l-3 6m-3 1h10m1-11a4 4 0 0 0-4-4m8 4a8 8 0 0 0-8-8'],
  ['infra','Câmaras de segurança (CCTV)','Instalação e configuração de sistemas de videovigilância para casas e empresas.','M3 6h13v11H3z M16 10l5-3v9l-5-3 M7 17v4H3']
 ];
