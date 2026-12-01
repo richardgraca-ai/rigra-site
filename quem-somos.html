@@ -89,10 +89,10 @@ gtag('config', 'G-GQ581GVFDG');
 <section class="section wrap" id="areas">
   <div class="section-head"><h2>O que fazemos</h2></div>
   <div class="services about-services">
-    <article class="service"><h3>Assistência técnica informática</h3><p>Diagnóstico, reparação e manutenção de computadores. Instalação e configuração de redes, Starlink e câmaras de segurança.</p><a href="./#servicos">Ver serviços técnicos</a></article>
-    <article class="service"><h3>Soluções digitais</h3><p>Criação de websites, configuração de e-mails corporativos e gestão de redes sociais para empresas.</p><a href="./#servicos">Ver soluções digitais</a></article>
-    <article class="service"><h3>RIGRA ERP</h3><p>Sistema integrado de gestão com nove módulos, da gestão comercial e contabilidade à frota, restauração e clínica.</p><a href="erp.html">Conhecer os nove módulos</a></article>
-    <article class="service"><h3>RIGRA Academy</h3><p>Aulas práticas de informática ao domicílio em Nacala-Porto, com conteúdos adaptados ao seu nível e aos seus objectivos.</p><a href="./#aulas">Ver as opções de formação</a></article>
+    <article class="service"><h3>Assistência técnica informática</h3><p>Diagnóstico, reparação e manutenção de computadores. Instalação e configuração de redes, Starlink e câmaras de segurança.</p><div class="card-actions"><a href="./#servicos">Ver serviços técnicos</a><a class="card-action-quote" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20Assist%C3%AAncia%20t%C3%A9cnica%20inform%C3%A1tica." target="_blank" rel="noopener" aria-label="Pedir orçamento para Assistência técnica informática" data-about-contact data-quote-service="Assistência técnica informática">Pedir orçamento</a></div></article>
+    <article class="service"><h3>Soluções digitais</h3><p>Criação de websites, configuração de e-mails corporativos e gestão de redes sociais para empresas.</p><div class="card-actions"><a href="./#servicos">Ver soluções digitais</a><a class="card-action-quote" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20Solu%C3%A7%C3%B5es%20digitais." target="_blank" rel="noopener" aria-label="Pedir orçamento para Soluções digitais" data-about-contact data-quote-service="Soluções digitais">Pedir orçamento</a></div></article>
+    <article class="service"><h3>RIGRA ERP</h3><p>Sistema integrado de gestão com nove módulos, da gestão comercial e contabilidade à frota, restauração e clínica.</p><div class="card-actions"><a href="erp.html">Conhecer os nove módulos</a><a class="card-action-quote" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20RIGRA%20ERP." target="_blank" rel="noopener" aria-label="Pedir orçamento para RIGRA ERP" data-about-contact data-quote-service="RIGRA ERP">Pedir orçamento</a></div></article>
+    <article class="service"><h3>RIGRA Academy</h3><p>Aulas práticas de informática ao domicílio em Nacala-Porto, com conteúdos adaptados ao seu nível e aos seus objectivos.</p><div class="card-actions"><a href="./#aulas">Ver as opções de formação</a><a class="card-action-quote" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20RIGRA%20Academy." target="_blank" rel="noopener" aria-label="Pedir orçamento para RIGRA Academy" data-about-contact data-quote-service="RIGRA Academy">Pedir orçamento</a></div></article>
   </div>
 </section>
 <section class="section about-contact" id="contactos"><div class="wrap">
@@ -125,7 +125,7 @@ function setMenu(open) {
 menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') === 'false'));
 for (const link of navigation.querySelectorAll('a')) link.addEventListener('click', () => setMenu(false));
 for (const contactLink of document.querySelectorAll('[data-about-contact]')) contactLink.addEventListener('click', () => {
-  gtag('event', 'whatsapp_click', { send_to: 'G-GQ581GVFDG', service_name: 'Contacto geral', contact_point: 'quem_somos' });
+  gtag('event', 'whatsapp_click', { send_to: 'G-GQ581GVFDG', service_name: contactLink.dataset.quoteService || 'Contacto geral', contact_point: 'quem_somos' });
 });
 </script>
 </body>
