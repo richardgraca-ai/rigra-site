@@ -106,3 +106,33 @@ form { box-shadow: 0 12px 30px #17171b09; }
   .hero h1 { font-size: 2.65rem; }
   .panel-item { gap: .65rem; padding: .7rem; }
 }
+
+.service > a, .service .card-actions a, a.card-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .5rem .85rem;
+  border: 1px solid #edc4cc;
+  border-radius: 12px;
+  background: #fff1f4;
+  color: #a61428;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.service > a:hover, .service .card-actions a:hover, a.card-action:hover {
+  background: #faddE4;
+  border-color: #d899a2;
+}
+.service > a[target="_blank"], .service .card-actions .card-action-quote, .service > .card-action-quote {
+  background: var(--red);
+  border-color: var(--red);
+  color: white;
+}
+.service > a[target="_blank"]:hover, .service .card-actions .card-action-quote:hover, .service > .card-action-quote:hover {
+  background: #a91729;
+  border-color: #a91729;
+}
+.service .card-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: auto; }
+.service > a + a { margin-top: .55rem; }
