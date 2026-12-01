@@ -41,32 +41,32 @@
 }
 #navigation a[aria-current] { color: #ffa2ad; text-decoration: none; }
 @media (max-width: 370px) { .module-index ul { grid-template-columns: 1fr; } }
-.erp-footer .footer-grid { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 1.5rem; }
-.erp-footer .footer-social { text-align: center; }
-.erp-footer .footer-contacts { justify-self: end; }
-.erp-footer .footer-link { display: inline-flex; align-items: center; gap: .65rem; min-height: 38px; }
-.erp-footer .footer-link svg { color: #ff9ba7; flex: none; }
-.erp-footer .footer-contacts address { display: flex; gap: .55rem; font-style: normal; }
-@media (max-width: 680px) {
-  .erp-footer .footer-grid { grid-template-columns: 1fr; }
-  .erp-footer .footer-social { text-align: left; }
-  .erp-footer .footer-contacts { justify-self: start; }
-}
-.footer-social-icons { display: flex; justify-content: center; gap: .55rem; flex-wrap: wrap; }
-.erp-footer :is(.footer-social-icons, .footer-contact-icons) .footer-link {
-  width: 44px; height: 44px; justify-content: center;
-  border: 1px solid #ffffff30; border-radius: 50%; background: #ffffff09;
-  transition: background-color .22s ease, border-color .22s ease, transform .22s ease;
-}
-.erp-footer :is(.footer-social-icons, .footer-contact-icons) .footer-link:hover,
-.erp-footer :is(.footer-social-icons, .footer-contact-icons) .footer-link:focus-visible {
-  background: #551c2b; border-color: #ff9ba7; transform: translateY(-3px);
-}
-@media (max-width: 680px) { .footer-social-icons { justify-content: flex-start; } }
 @media (min-width: 651px) and (max-width: 920px) {
   #navigation { flex-wrap: wrap; justify-content: flex-end; min-width: 0; }
   #navigation a { padding-inline: .48rem; }
 }
+.site-footer .footer-grid { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 1.5rem; }
+.site-footer .footer-social { text-align: center; }
+.site-footer .footer-contacts { justify-self: end; }
+.site-footer .footer-link { display: inline-flex; align-items: center; gap: .65rem; min-height: 38px; }
+.site-footer .footer-link svg { color: #ff9ba7; flex: none; }
+.site-footer .footer-contacts address { display: flex; gap: .55rem; font-style: normal; }
+@media (max-width: 680px) {
+  .site-footer .footer-grid { grid-template-columns: 1fr; }
+  .site-footer .footer-social { text-align: left; }
+  .site-footer .footer-contacts { justify-self: start; }
+}
+.footer-social-icons { display: flex; justify-content: center; gap: .55rem; flex-wrap: wrap; }
+.site-footer :is(.footer-social-icons, .footer-contact-icons) .footer-link {
+  width: 44px; height: 44px; justify-content: center;
+  border: 1px solid #ffffff30; border-radius: 50%; background: #ffffff09;
+  transition: background-color .22s ease, border-color .22s ease, transform .22s ease;
+}
+.site-footer :is(.footer-social-icons, .footer-contact-icons) .footer-link:hover,
+.site-footer :is(.footer-social-icons, .footer-contact-icons) .footer-link:focus-visible {
+  background: #551c2b; border-color: #ff9ba7; transform: translateY(-3px);
+}
+@media (max-width: 680px) { .footer-social-icons { justify-content: flex-start; } }
 </style>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -160,7 +160,7 @@ gtag('config', 'G-GQ581GVFDG');
   <a class="button red" data-erp-module="Geral" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20marcar%20uma%20demonstra%C3%A7%C3%A3o%20do%20RIGRA%20ERP." target="_blank" rel="noopener">Pedir demonstração</a>
 </div></section>
 </main>
-<footer id="contactos" class="erp-footer"><div class="wrap footer-grid">
+<footer id="contactos" class="site-footer"><div class="wrap footer-grid">
   <div><a class="brand" href="./"><span class="mark"><img src="logo.png" alt=""></span><span>RIGRA<small>SOLUÇÕES INTEGRADAS EM TI</small></span></a><p>Nacala-Porto, Moçambique</p></div>
   <section class="footer-social"><h2>Redes sociais</h2>
     <div class="footer-social-icons">
