@@ -116,7 +116,6 @@ header.is-scrolled { background-color: #111115e3; }
 }
 .site-footer .footer-contact-icons .footer-link { text-decoration: none; }
 .site-footer .footer-contact-icons .footer-whatsapp {
-  order: -1;
   background: #56242f;
   border-color: #9a5263;
   font-weight: 700;
@@ -129,6 +128,12 @@ header.is-scrolled { background-color: #111115e3; }
   .site-footer .footer-social { order: 1; }
   .site-footer .footer-contact-icons { flex-direction: column; align-items: stretch; }
   .site-footer .footer-contact-icons .footer-link { justify-content: flex-start; }
+}
+.site-footer .footer-contacts .footer-contact-icons { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); align-items: start; }
+.site-footer .footer-contact-icons .footer-whatsapp { grid-column: 1 / -1; justify-self: start; }
+@media (max-width: 680px) {
+  .site-footer .footer-contacts .footer-contact-icons { grid-template-columns: minmax(0, 1fr); }
+  .site-footer .footer-contact-icons .footer-whatsapp { justify-self: stretch; }
 }
 </style>
 <script>
@@ -244,9 +249,9 @@ gtag('config', 'G-GQ581GVFDG');
       </div>
   </section>
   <section class="footer-contacts"><h2>Fale com a RIGRA</h2><address class="footer-contact-icons">
+    <a class="footer-link footer-whatsapp" aria-label="Falar no WhatsApp" href="https://wa.me/258870777666" data-erp-module="Geral" data-contact-point="rodape_erp" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.4-4.2A8 8 0 1 1 20 11.5Z"/><path d="M9 11.5h6"/></svg><span>Falar no WhatsApp</span></a>
     <a class="footer-link" href="mailto:geral@rigra.co.mz" aria-label="Enviar e-mail para geral@rigra.co.mz" title="geral@rigra.co.mz"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>geral@rigra.co.mz</span></a>
     <a class="footer-link" href="tel:+258870777666" aria-label="Ligar para +258 87 077 7666" title="+258 87 077 7666"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 18 18 0 0 1-7.9-2.8 18 18 0 0 1-5.5-5.5 18 18 0 0 1-2.8-8A2 2 0 0 1 5.6 3h3a2 2 0 0 1 2 1.7l.6 2.9a2 2 0 0 1-.5 2.1L9.4 11a14 14 0 0 0 5.5 5.5l1.3-1.3a2 2 0 0 1 2.1-.5l2.1.4a2 2 0 0 1 1.6 1.8z"/></svg><span>+258 87 077 7666</span></a>
-    <a class="footer-link footer-whatsapp" aria-label="Falar no WhatsApp" href="https://wa.me/258870777666" data-erp-module="Geral" data-contact-point="rodape_erp" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.4-4.2A8 8 0 1 1 20 11.5Z"/><path d="M9 11.5h6"/></svg><span>Falar no WhatsApp</span></a>
   </address></section>
 </div>
 <p class="wrap footer-copyright">© 2026 RIGRA. Todos os direitos reservados.</p>
