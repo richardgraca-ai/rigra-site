@@ -135,6 +135,11 @@ header.is-scrolled { background-color: #111115e3; }
   .site-footer .footer-contacts .footer-contact-icons { grid-template-columns: minmax(0, 1fr); }
   .site-footer .footer-contact-icons .footer-whatsapp { justify-self: stretch; }
 }
+html { scroll-padding-top: calc(var(--erp-header-height, 84px) + 16px); }
+@media (min-width: 761px) {
+  .module-index ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.module-index a { overflow-wrap: anywhere; }
 </style>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -278,7 +283,10 @@ function updateNavigation() {
 }
 window.addEventListener('hashchange', updateNavigation);
 updateNavigation();
-for (const link of navigationLinks) link.addEventListener('click', () => setMenu(false));
+for (const link of navigationLinks) link.addEventListener('click', () => {
+  setMenu(false);
+  updateErpAnchorOffset();
+});
 function trackErpContact(event) {
   const link = event.target.closest('a[data-erp-module]');
   if (link) gtag('event', 'whatsapp_click', {
@@ -300,6 +308,12 @@ function updateHeaderTransparency() {
 window.addEventListener('scroll', updateHeaderTransparency, { passive: true });
 window.addEventListener('pageshow', updateHeaderTransparency);
 updateHeaderTransparency();
+function updateErpAnchorOffset() {
+  document.documentElement.style.setProperty('--erp-header-height', stickyHeader.offsetHeight + 'px');
+}
+updateErpAnchorOffset();
+if ('ResizeObserver' in window) new ResizeObserver(updateErpAnchorOffset).observe(stickyHeader);
+else window.addEventListener('resize', updateErpAnchorOffset);
 </script>
 </body>
 </html>
