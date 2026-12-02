@@ -162,6 +162,14 @@ html { scroll-padding-top: calc(var(--erp-header-height, 84px) + 16px); }
 }
 #demonstracao { padding-block-end: clamp(1rem, 2vw, 1.75rem); }
 #demonstracao + #modulos { padding-block-start: clamp(1rem, 2vw, 1.75rem); }
+#modulos { padding-block-end: clamp(1.5rem, 3vw, 2.5rem); }
+.section.erp-contact { padding-block: clamp(1.5rem, 3.5vw, 2.75rem); }
+.erp-contact .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 2rem; align-items: center; }
+.erp-contact h2 { font-size: clamp(1.5rem, 3.1vw, 2.35rem); }
+.erp-contact .button { justify-self: start; }
+@media (max-width: 680px) {
+  .erp-contact .wrap { grid-template-columns: minmax(0, 1fr); }
+}
 </style>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -263,7 +271,7 @@ gtag('config', 'G-GQ581GVFDG');
   </div>
 </section>
 <section class="section erp-contact"><div class="wrap">
-  <div><h2>Veja o RIGRA ERP em funcionamento</h2><p>Indique o seu ramo de actividade e os módulos que quer conhecer.</p></div>
+  <div><h2>Agende uma demonstração do RIGRA ERP</h2><p>Diga-nos o seu ramo de actividade e mostramos como os módulos podem funcionar no seu negócio.</p></div>
   <a class="button red" data-erp-module="Geral" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20marcar%20uma%20demonstra%C3%A7%C3%A3o%20do%20RIGRA%20ERP." target="_blank" rel="noopener">Pedir demonstração</a>
 </div></section>
 </main>
