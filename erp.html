@@ -93,9 +93,6 @@ header .brand .mark img, .site-footer .brand .mark img { width: 100%; height: 10
 #demonstracao .erp-preview img { aspect-ratio: 1.9; object-fit: contain; background: #f2f1f0; }
 .erp-preview figcaption { padding: .8rem 1rem; }
 .erp-hero .erp-preview { border-color: #ffffff38; background: #1b191f; color: #eee8ef; box-shadow: 0 24px 55px #0005; }
-.module-index-light { margin-top: 1.5rem; background: #fff; border-color: var(--line); }
-.module-index-light a { border-color: var(--line); }
-.module-index-light a:hover, .module-index-light a:focus-visible { background: #fff1f4; border-color: #d899a2; }
 @media (max-width: 760px) { .erp-hero .hero-grid { grid-template-columns: 1fr; } }
 .site-footer .footer-contact-icons { flex-wrap: wrap; }
 .site-footer .footer-contact-icons .footer-link {
@@ -140,6 +137,29 @@ html { scroll-padding-top: calc(var(--erp-header-height, 84px) + 16px); }
   .module-index ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .module-index a { overflow-wrap: anywhere; }
+.erp-hero .hero-grid { align-items: center; }
+.erp-module-panel {
+  padding: clamp(1rem, 2.8vw, 2rem);
+  background: radial-gradient(ellipse at top right, #542732, transparent 70%), #1b191f;
+  box-shadow: 0 24px 55px #0005;
+}
+.erp-panel-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; margin-bottom: 1rem; }
+.erp-panel-heading h2 { margin: 0; }
+.erp-panel-heading span { color: #ffabb6; font-size: .875rem; }
+.erp-module-panel a {
+  display: flex; align-items: center;
+  min-height: 58px;
+  background: #ffffff0a;
+  font-weight: 650;
+  line-height: 1.3;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+@media (min-width: 761px) and (max-width: 980px) {
+  .erp-module-panel ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 651px) {
+  #demonstracao .erp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 </style>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -160,15 +180,20 @@ gtag('config', 'G-GQ581GVFDG');
 <main id="inicio">
 <section class="hero erp-hero"><div class="wrap hero-grid">
   <div class="hero-copy">
-    <h1>RIGRA ERP <em>Sistema Integrado de Gestão</em></h1>
-    <p>Da faturação à operação diária, escolha os módulos de que precisa para gerir o seu negócio.</p>
-    <div class="actions"><a class="button red" data-erp-module="Geral" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20marcar%20uma%20demonstra%C3%A7%C3%A3o%20do%20RIGRA%20ERP." target="_blank" rel="noopener">Pedir demonstração</a><a class="button outline" href="#modulos">Explorar módulos</a></div>
+    <p class="eyebrow">RIGRA ERP · SISTEMA INTEGRADO DE GESTÃO</p>
+    <h1>A gestão do seu negócio, <em>num só lugar.</em></h1>
+    <p>Da facturação ao ponto de venda e ao controlo da frota, escolha os módulos que fazem sentido para a sua operação.</p>
+    <div class="actions"><a class="button red" data-erp-module="Geral" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20marcar%20uma%20demonstra%C3%A7%C3%A3o%20do%20RIGRA%20ERP." target="_blank" rel="noopener">Pedir demonstração</a><a class="button outline" href="#demonstracao">Ver o sistema por dentro</a></div>
   </div>
-<figure class="erp-preview"><a href="rigra-erp-dashboard.jpg" target="_blank" rel="noopener" aria-label="Ampliar: Dashboard de frota com indicadores de viaturas, distância, combustível e custos"><img src="rigra-erp-dashboard.jpg" alt="Dashboard de frota com indicadores de viaturas, distância, combustível e custos" width="766" height="372" fetchpriority="high" decoding="async"></a><figcaption>Dashboard de frota · Dados de demonstração</figcaption></figure>
+<aside class="module-index erp-module-panel" aria-labelledby="indice">
+    <div class="erp-panel-heading"><h2 id="indice">Explore os módulos</h2><span>9 módulos</span></div>
+    <ul><li><a href="#gestao">Gestão comercial</a></li><li><a href="#contabilidade">Contabilidade</a></li><li><a href="#frota">Frota</a></li><li><a href="#salarios">Salários</a></li><li><a href="#pos">POS · Ponto de venda</a></li><li><a href="#restauracao">Restauração</a></li><li><a href="#clinica">Clínica</a></li><li><a href="#acomodacao">Acomodação</a></li><li><a href="#assistencia-tecnica">Assistência Técnica</a></li></ul>
+  </aside>
 </div></section>
 <section class="section wrap" id="demonstracao">
-  <div class="section-head"><h2>Veja o sistema por dentro</h2><p>Três exemplos de utilização com dados de demonstração. Seleccione uma imagem para ampliar.</p></div>
+  <div class="section-head"><h2>Veja o sistema por dentro</h2><p>Capturas do sistema com dados de demonstração. Seleccione uma imagem para ampliar.</p></div>
   <div class="services erp-grid">
+    <figure class="erp-preview"><a href="rigra-erp-dashboard.jpg" target="_blank" rel="noopener" aria-label="Ampliar: Dashboard de frota com indicadores de viaturas, distância, combustível e custos"><img src="rigra-erp-dashboard.jpg" alt="Dashboard de frota com indicadores de viaturas, distância, combustível e custos" width="766" height="372" loading="lazy" decoding="async"></a><figcaption>Dashboard de frota · Dados de demonstração</figcaption></figure>
     <figure class="erp-preview"><a href="rigra-erp-venda.jpg" target="_blank" rel="noopener" aria-label="Ampliar: Documento de venda a dinheiro do RIGRA ERP"><img src="rigra-erp-venda.jpg" alt="Documento de venda a dinheiro do RIGRA ERP" width="681" height="372" loading="lazy" decoding="async"></a><figcaption><strong>Facturação e vendas</strong><br>Consulte os artigos, o IVA, a forma de pagamento e o total de uma venda.</figcaption></figure>
     <figure class="erp-preview"><a href="rigra-erp-pos.jpg" target="_blank" rel="noopener" aria-label="Ampliar: Ecrã do ponto de venda com pesquisa de produtos e carrinho"><img src="rigra-erp-pos.jpg" alt="Ecrã do ponto de venda com pesquisa de produtos e carrinho" width="804" height="379" loading="lazy" decoding="async"></a><figcaption><strong>POS de balcão</strong><br>Pesquise produtos e acompanhe os valores no carrinho de vendas.</figcaption></figure>
     <figure class="erp-preview"><a href="rigra-erp-frota.jpg" target="_blank" rel="noopener" aria-label="Ampliar: Lista de viaturas com viagens recentes e alertas de inspecção"><img src="rigra-erp-frota.jpg" alt="Lista de viaturas com viagens recentes e alertas de inspecção" width="715" height="375" loading="lazy" decoding="async"></a><figcaption><strong>Operação de frota</strong><br>Consulte viaturas, viagens recentes e prazos de inspecção.</figcaption></figure>
@@ -177,10 +202,7 @@ gtag('config', 'G-GQ581GVFDG');
 
 <section class="section wrap" id="modulos">
   <div class="section-head"><h2>Nove módulos de gestão</h2><p>Conheça as funções de cada módulo e peça um orçamento para a sua área.</p></div>
-    <aside class="module-index module-index-light" aria-labelledby="indice">
-    <h2 id="indice">Encontre o seu módulo</h2>
-    <ul><li><a href="#gestao">Gestão comercial</a></li><li><a href="#contabilidade">Contabilidade</a></li><li><a href="#frota">Frota</a></li><li><a href="#salarios">Salários</a></li><li><a href="#pos">POS · Ponto de venda</a></li><li><a href="#restauracao">Restauração</a></li><li><a href="#clinica">Clínica</a></li><li><a href="#acomodacao">Acomodação</a></li><li><a href="#assistencia-tecnica">Assistência Técnica</a></li></ul>
-  </aside>
+    
   <div class="services erp-grid">
 <article class="service erp-card" id="gestao">
   <h3>Gestão comercial</h3>
