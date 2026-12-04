@@ -16,7 +16,7 @@ gtag('js', new Date());
 gtag('config', 'G-GQ581GVFDG');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GQ581GVFDG"></script>
-<script src="app-ga4.js?v=assistencia" defer></script>
+<script src="app-ga4.js?v=fotos-servicos" defer></script>
 <style>
 header .brand .mark, .site-footer .brand .mark { background: transparent; }
 header .brand .mark img, .site-footer .brand .mark img { width: 100%; height: 100%; }
@@ -103,6 +103,25 @@ header.is-scrolled { background-color: #111115e3; }
 @media (max-width: 680px) {
   .site-footer .footer-contacts .footer-contact-icons { grid-template-columns: minmax(0, 1fr); }
   .site-footer .footer-contact-icons .footer-whatsapp { justify-self: stretch; }
+}
+#service-list .service { --service-inset: clamp(1.2rem, 2.4vw, 1.9rem); padding: var(--service-inset); }
+#service-list .service-media {
+  align-self: stretch;
+  margin: calc(-1 * var(--service-inset)) calc(-1 * var(--service-inset)) 1rem;
+  overflow: hidden;
+  border-radius: 17px 17px 0 0;
+  background: #ede9eb;
+}
+#service-list .service-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 512 / 300;
+  object-fit: cover;
+  transition: transform .35s ease;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #service-list .service:hover .service-photo { transform: scale(1.045); }
 }
 </style>
 </head>
