@@ -44,7 +44,10 @@ for (const [category,title,description,path,photo] of services) {
  image.height = 300;
  const media = document.createElement('div');
  media.className = 'service-media';
- media.append(image);
+ const copy = document.createElement('div');
+ copy.className = 'service-photo-copy';
+ copy.append(card.querySelector('.icon'), card.querySelector('h3'), card.querySelector('p'));
+ media.append(image, copy);
  card.prepend(media);
  card.querySelector('h3').textContent = title;
  card.querySelector('p').textContent = description;
