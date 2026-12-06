@@ -104,6 +104,16 @@ header.is-scrolled { background-color: #111115e3; }
   .site-footer .footer-contacts .footer-contact-icons { grid-template-columns: minmax(0, 1fr); }
   .site-footer .footer-contact-icons .footer-whatsapp { justify-self: stretch; }
 }
+.about-process { background: #eeeef3; }
+.about-steps { padding: 0; list-style: none; margin: 1.5rem 0 0; counter-reset: etapa; display: grid; gap: 1rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.about-steps li { counter-increment: etapa; border-top: 2px solid #a61428; padding: 1rem 0 0; }
+.about-steps li::before { content: counter(etapa); display: block; color: #a61428; margin-bottom: .75rem; font-weight: 750; }
+.about-steps h3 { margin: 0; }
+.about-steps p { margin: .55rem 0 0; color: var(--muted); }
+.about-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.about-examples img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 12px; margin-bottom: 1rem; }
+@media (max-width: 800px) { .about-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 540px) { .about-steps, .about-examples { grid-template-columns: 1fr; } }
 </style>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -118,6 +128,7 @@ gtag('config', 'G-GQ581GVFDG');
 <meta property="og:description" content="Conheça a RIGRA e as suas soluções de tecnologia em Nacala-Porto.">
 <meta property="og:url" content="https://rigra.co.mz/quem-somos.html">
 <meta property="og:image" content="https://rigra.co.mz/servico-reparacao.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://rigra.co.mz/#rigra","name":"RIGRA","url":"https://rigra.co.mz/","email":"geral@rigra.co.mz","telephone":"+258870777666","address":{"@type":"PostalAddress","addressLocality":"Nacala-Porto","addressCountry":"MZ"},"sameAs":["https://www.facebook.com/rigra.mz/","https://www.instagram.com/rigra_mz/","https://www.tiktok.com/@rigra.mz"]}</script>
 </head>
 <body>
 <a class="skip" href="#inicio">Saltar para o conteúdo</a>
@@ -146,6 +157,17 @@ gtag('config', 'G-GQ581GVFDG');
     <article class="service"><h3>Soluções digitais</h3><p>Criação de websites, configuração de e-mails corporativos e gestão de redes sociais para empresas.</p><div class="card-actions"><a href="./#servicos">Ver soluções digitais</a><a href="websites.html">Ver modelos de websites</a><a class="card-action-quote" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20Solu%C3%A7%C3%B5es%20digitais." target="_blank" rel="noopener" aria-label="Pedir orçamento para Soluções digitais" data-about-contact data-quote-service="Soluções digitais">Pedir orçamento</a></div></article>
     <article class="service"><h3>RIGRA ERP</h3><p>Sistema integrado de gestão com nove módulos, da gestão comercial e contabilidade à frota, restauração e clínica.</p><div class="card-actions"><a href="erp.html">Conhecer os nove módulos</a><a class="card-action-quote" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20RIGRA%20ERP." target="_blank" rel="noopener" aria-label="Pedir orçamento para RIGRA ERP" data-about-contact data-quote-service="RIGRA ERP">Pedir orçamento</a></div></article>
     <article class="service"><h3>RIGRA Academy</h3><p>Aulas práticas de informática ao domicílio em Nacala-Porto, com conteúdos adaptados ao seu nível e aos seus objectivos.</p><div class="card-actions"><a href="./#aulas">Ver as opções de formação</a><a class="card-action-quote" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20RIGRA%20Academy." target="_blank" rel="noopener" aria-label="Pedir orçamento para RIGRA Academy" data-about-contact data-quote-service="RIGRA Academy">Pedir orçamento</a></div></article>
+  </div>
+</section>
+<section class="about-process section" id="atendimento"><div class="wrap">
+  <h2>Como trabalhamos</h2>
+  <ol class="about-steps"><li><h3>Conte-nos o que precisa</h3><p>Explique o problema ou o que quer criar. Pode enviar fotografias, referências ou uma breve descrição.</p></li><li><h3>Receba uma proposta</h3><p>Combinamos o que será feito, o preço e o prazo antes de avançar.</p></li><li><h3>Acompanhe a execução</h3><p>Nos projectos digitais, pode rever uma demonstração antes da publicação. Na assistência, recebe uma indicação da intervenção recomendada.</p></li><li><h3>Receba a entrega</h3><p>Confirmamos consigo o que foi entregue e explicamos as opções de acompanhamento aplicáveis ao serviço.</p></li></ol>
+</div></section>
+<section class="section wrap" id="demonstracoes">
+  <div class="section-head"><h2>Veja o que desenvolvemos</h2><p>Explore os modelos de websites e veja capturas do nosso sistema de gestão.</p></div>
+  <div class="about-examples">
+    <article class="service"><img src="servico-websites.webp" alt="" width="512" height="300" loading="lazy" decoding="async"><h3>Modelos de websites</h3><p>Experimente três demonstrações navegáveis: site institucional, catálogo online e landing page.</p><div class="card-actions"><a href="websites.html#modelos">Explorar modelos</a></div></article>
+    <article class="service"><img src="rigra-erp-dashboard.jpg" alt="Dashboard de frota do RIGRA ERP com dados de demonstração" width="766" height="372" loading="lazy" decoding="async"><h3>RIGRA ERP em funcionamento</h3><p>Veja exemplos de facturação, ponto de venda e gestão de frota com dados de demonstração.</p><div class="card-actions"><a href="erp.html#demonstracao">Ver capturas do ERP</a></div></article>
   </div>
 </section>
 <section class="section about-contact" id="contactos"><div class="wrap">
