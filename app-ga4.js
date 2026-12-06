@@ -79,12 +79,12 @@ for (const [category,title,description,path,photo] of services) {
    actions.append(link, quote);
    card.append(actions);
  }
- if (photo === 'gestao') {
+ if (photo === 'gestao' || photo === 'websites') {
    const actions = document.createElement('div');
    actions.className = 'card-actions';
    const erpLink = document.createElement('a');
-   erpLink.href = 'erp.html';
-   erpLink.textContent = 'Conhecer o RIGRA ERP';
+   erpLink.href = photo === 'gestao' ? 'erp.html' : 'websites.html';
+   erpLink.textContent = photo === 'gestao' ? 'Conhecer o RIGRA ERP' : 'Ver modelos';
    link.classList.add('card-action-quote');
    actions.append(erpLink, link);
    card.append(actions);
