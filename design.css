@@ -157,6 +157,8 @@ body :is(button, input[type="button"], input[type="submit"], input[type="reset"]
   a.button, a[role="button"], a.card-action, a.card-action-quote, .card-actions a,
   .service > a, a.footer-whatsapp) {
   font-family: var(--button-font);
+  font-size: .875rem;
+  min-block-size: 44px;
   font-weight: 700;
   line-height: 1.3;
   text-align: center;
@@ -169,6 +171,18 @@ body :is(button, input[type="button"], input[type="submit"], input[type="reset"]
   align-items: stretch;
 }
 
-body :is(a.button, .card-actions a, .service > a) {
+body :is(a.button, .card-actions a, .service > a, a.footer-whatsapp) {
   justify-content: center;
+}
+
+body :is(.button, .card-actions a, a.card-action, a.card-action-quote,
+  .service > a, button.menu, .filters button, .showcase-controls button,
+  .showcase-card button, .showcase-dialog button) {
+  padding-block: .45rem;
+  padding-inline: .8rem;
+}
+
+.actions, .card-actions, .filters {
+  column-gap: .55rem;
+  row-gap: .5rem;
 }
