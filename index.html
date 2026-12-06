@@ -147,26 +147,11 @@ header.is-scrolled { background-color: #111115e3; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   #service-list .service:hover .service-photo { transform: scale(1.045); }
 }
-.rigra-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-top:1.25rem;color:#fff}
-.rigra-shortcuts .panel-item{margin:0;background:#242026;color:#fff}
-@media(max-width:800px){.rigra-shortcuts{grid-template-columns:1fr}}
 
 
 
-.rigra-ecosystem.section{padding-block:clamp(1.5rem,3vw,2.6rem)}
-.rigra-ecosystem h2{font-size:clamp(1.75rem,3.3vw,2.9rem)}
-.rigra-ecosystem>p{margin:.5rem 0 1rem}
-.rigra-ecosystem+#servicos{padding-top:clamp(1.5rem,3vw,2.6rem)}
-.rigra-eco-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
-.rigra-eco-links a,.rigra-ecosystem .rigra-shortcuts .panel-item{display:grid;grid-template-columns:64px minmax(0,1fr);gap:.75rem;align-items:center;padding:.5rem .65rem;border-radius:12px;text-decoration:none}
-.rigra-eco-links a{color:#251d23;background:#fff;border:1px solid #e4d9df}
-.rigra-eco-links a:hover,.rigra-eco-links a:focus-visible{background:#fff1f4;border-color:#ce7b8f}
-.rigra-ecosystem img{display:block;width:100%;height:48px;object-fit:cover;border-radius:7px}
-.rigra-ecosystem .rigra-shortcuts{margin-top:.7rem;gap:.7rem}
-@media(max-width:800px){.rigra-eco-links{grid-template-columns:1fr}}
+#oferta-landing + #servicos{padding-top:clamp(1.5rem,3vw,2.6rem)}
 
-.rigra-eco-links a{min-height:64px}
-.rigra-eco-links a strong{font-size:1rem}
 #servicos.section{padding-bottom:clamp(1.25rem,2.6vw,2rem)}
 #assistencia.section{padding-block:clamp(1.25rem,3vw,2.75rem)}
 #assistencia h2{max-width:19ch}
@@ -299,7 +284,6 @@ header.is-scrolled { background-color: #111115e3; }
 <p class="landing-deadline" id="landing-deadline" hidden>Oferta até <time datetime="2026-12-08T20:13:26.329Z">8 de dezembro de 2026 às 22:13</time> · Hora de Moçambique.</p>
 
 </div></div><div class="landing-countdown" id="landing-countdown" role="timer" aria-label="Tempo restante da promoção" hidden><span><b>00</b><small>Dias</small></span><span><b>00</b><small>Horas</small></span><span><b>00</b><small>Min</small></span><span><b>00</b><small>Seg</small></span></div><div class="actions"><a class="button red" data-landing-quote data-whatsapp-service="Criação de websites" data-contact-point="oferta_landing_inicio" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20uma%20landing%20page%20ao%20pre%C3%A7o%20inicial%20de%207.500%20MT.">Garantir meu site</a><a class="button light" href="websites.html">Ver opções de sites</a></div></section>
-<section class="section wrap rigra-ecosystem" aria-labelledby="ecossistema"><h2 id="ecossistema">O ecossistema RIGRA</h2><p>Conheça os nossos serviços, os produtos que já pode explorar e os projectos em desenvolvimento.</p><div class="rigra-eco-links"><a href="solucoes/"><img src="servico-gestao.webp" alt="" width="72" height="54" loading="lazy" decoding="async"><strong>Ver divisões</strong></a><a href="modelos/"><img src="servico-websites.webp" alt="" width="72" height="54" loading="lazy" decoding="async"><strong>Explorar modelos</strong></a><a href="websites.html#portfolio"><img src="servico-redes-sociais.webp" alt="" width="72" height="54" loading="lazy" decoding="async"><strong>Ver projectos</strong></a></div></section>
 <section class="section wrap" id="servicos"><div class="section-head"><p class="eyebrow">SERVIÇOS RIGRA</p><h2>O que podemos fazer por si</h2><p>Explore as áreas de formação, assistência técnica e tecnologia para empresas.</p></div>
 <div class="filters" role="group" aria-label="Filtrar serviços"><button type="button" data-filter="todos" aria-pressed="true">Todos</button><button type="button" data-filter="digital" aria-pressed="false">Soluções digitais</button><button type="button" data-filter="infra" aria-pressed="false">Suporte e instalações</button><button type="button" data-filter="formacao" aria-pressed="false">Formação</button></div>
 <div class="services" id="service-list"></div><p class="extra">Tem outro pedido relacionado com informática? <a href="#contactos">Fale com a RIGRA</a>.</p></section>
