@@ -147,6 +147,20 @@ header.is-scrolled { background-color: #111115e3; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   #service-list .service:hover .service-photo { transform: scale(1.045); }
 }
+
+.rigra-screens{position:relative;isolation:isolate;min-width:0;aspect-ratio:1.24;align-self:center;background:radial-gradient(ellipse at center,#92243b38,transparent 70%)}
+.rigra-screen{position:absolute;overflow:hidden;margin:0;border:1px solid #c85c7066;border-radius:clamp(8px,1.3vw,15px);background:#221c26;box-shadow:0 18px 36px #08060ca6;animation:rigra-float 6s ease-in-out infinite;--tilt:0deg;transform:rotate(var(--tilt))}
+.rigra-screen figcaption{display:flex;align-items:center;gap:4px;padding:.42rem .55rem;color:#f5e9ef;font-size:clamp(.62rem,1.15vw,.82rem);font-weight:650;white-space:nowrap}
+.rigra-screen figcaption i{background:#dd768a;border-radius:50%;width:4px;height:4px;flex:none}.rigra-screen figcaption span{margin-left:.25rem;overflow:hidden;text-overflow:ellipsis}
+.rigra-screen img{display:block;width:100%;height:auto;aspect-ratio:1.95;object-fit:cover}
+.rigra-screen-web{width:64%;top:10%;right:3%;--tilt:7deg;animation-delay:-2s}
+.rigra-screen-support{width:56%;bottom:8%;right:3%;--tilt:-6deg;animation-delay:-4s}
+.rigra-screen-erp{width:73%;top:32%;left:1%;z-index:1;--tilt:-5deg}
+@keyframes rigra-float{0%,100%{transform:translateY(4px) rotate(var(--tilt))}50%{transform:translateY(-9px) rotate(calc(var(--tilt) + 1.5deg))}}
+@media(prefers-reduced-motion:reduce){.rigra-screen{animation:none}}
+.rigra-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-top:1.25rem;color:#fff}
+.rigra-shortcuts .panel-item{margin:0;background:#242026;color:#fff}
+@media(max-width:800px){.rigra-shortcuts{grid-template-columns:1fr}}
 </style>
 <link rel="canonical" href="https://rigra.co.mz/">
 <meta property="og:type" content="website">
@@ -172,13 +186,8 @@ header.is-scrolled { background-color: #111115e3; }
     <a class="button outline" href="solucoes/">Explorar soluções</a>
   </div>
 </div>
-<div class="hero-panel">
-  <div class="panel-header"><span class="panel-brand">RIGRA</span><span>Soluções integradas em TI</span></div>
-  <a class="panel-item panel-feature" href="#servicos" data-show-services="infra"><span class="panel-index" aria-hidden="true">+</span><span><strong>Assistência técnica</strong><small>Computadores, redes, Starlink e CCTV</small></span></a>
-  <a class="panel-item" href="#servicos" data-show-services="digital"><span class="panel-index" aria-hidden="true">◇</span><span><strong>Soluções digitais</strong><small>Websites, e-mails e sistemas de gestão</small></span></a>
-  <a class="panel-item" href="#aulas"><span class="panel-index" aria-hidden="true">▤</span><span><strong>RIGRA Academy</strong><small>Aulas de informática ao domicílio</small></span></a>
-</div></div></section>
-<section class="section wrap" aria-labelledby="ecossistema"><h2 id="ecossistema">O ecossistema RIGRA</h2><p>Conheça os nossos serviços, os produtos que já pode explorar e os projectos em desenvolvimento.</p><div class="actions"><a class="button red" href="solucoes/">Ver divisões</a><a class="button light" href="modelos/">Explorar modelos</a><a class="button light" href="websites.html#portfolio">Ver projectos</a></div></section>
+<div class="rigra-screens" role="img" aria-label="Ecrãs flutuantes com imagens do RIGRA ERP, da criação de websites e da assistência técnica"><figure class="rigra-screen rigra-screen-web"><figcaption><i></i><i></i><i></i><span>Criação de websites</span></figcaption><img src="servico-websites.webp" alt="" width="512" height="300" decoding="async"></figure><figure class="rigra-screen rigra-screen-support"><figcaption><i></i><i></i><i></i><span>Assistência técnica</span></figcaption><img src="servico-reparacao.webp" alt="" width="512" height="300" decoding="async"></figure><figure class="rigra-screen rigra-screen-erp"><figcaption><i></i><i></i><i></i><span>RIGRA ERP</span></figcaption><img src="rigra-erp-dashboard.jpg" alt="" width="766" height="372" decoding="async"></figure></div></div></section>
+<section class="section wrap" aria-labelledby="ecossistema"><h2 id="ecossistema">O ecossistema RIGRA</h2><p>Conheça os nossos serviços, os produtos que já pode explorar e os projectos em desenvolvimento.</p><div class="actions"><a class="button red" href="solucoes/">Ver divisões</a><a class="button light" href="modelos/">Explorar modelos</a><a class="button light" href="websites.html#portfolio">Ver projectos</a></div><nav class="rigra-shortcuts" aria-label="Atalhos de serviços"><a class="panel-item" href="#servicos" data-show-services="infra"><span class="panel-index" aria-hidden="true">+</span><span><strong>Assistência técnica</strong><small>Computadores, redes, Starlink e CCTV</small></span></a><a class="panel-item" href="#servicos" data-show-services="digital"><span class="panel-index" aria-hidden="true">◇</span><span><strong>Soluções digitais</strong><small>Websites, e-mails e sistemas de gestão</small></span></a><a class="panel-item" href="#aulas"><span class="panel-index" aria-hidden="true">▤</span><span><strong>RIGRA Academy</strong><small>Aulas de informática ao domicílio</small></span></a></nav></section>
 <section class="section wrap" id="servicos"><div class="section-head"><p class="eyebrow">SERVIÇOS RIGRA</p><h2>O que podemos fazer por si</h2><p>Explore as áreas de formação, assistência técnica e tecnologia para empresas.</p></div>
 <div class="filters" role="group" aria-label="Filtrar serviços"><button type="button" data-filter="todos" aria-pressed="true">Todos</button><button type="button" data-filter="digital" aria-pressed="false">Soluções digitais</button><button type="button" data-filter="infra" aria-pressed="false">Suporte e instalações</button><button type="button" data-filter="formacao" aria-pressed="false">Formação</button></div>
 <div class="services" id="service-list"></div><p class="extra">Tem outro pedido relacionado com informática? <a href="#contactos">Fale com a RIGRA</a>.</p></section>
