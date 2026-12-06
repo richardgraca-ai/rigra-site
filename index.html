@@ -149,14 +149,20 @@ header.is-scrolled { background-color: #111115e3; }
 }
 
 .rigra-screens{position:relative;isolation:isolate;min-width:0;aspect-ratio:1.24;align-self:center;background:radial-gradient(ellipse at center,#92243b38,transparent 70%)}
-.rigra-screen{position:absolute;overflow:hidden;margin:0;border:1px solid #c85c7066;border-radius:clamp(8px,1.3vw,15px);background:#221c26;box-shadow:0 18px 36px #08060ca6;animation:rigra-float 6s ease-in-out infinite;--tilt:0deg;transform:rotate(var(--tilt))}
-.rigra-screen figcaption{display:flex;align-items:center;gap:4px;padding:.42rem .55rem;color:#f5e9ef;font-size:clamp(.62rem,1.15vw,.82rem);font-weight:650;white-space:nowrap}
+.rigra-screen{
+  position:absolute;overflow:hidden;margin:0;width:70%;
+  border:1px solid #e18fa075;border-radius:clamp(8px,1.3vw,15px);
+  background:#2b202ae0;box-shadow:0 16px 32px #08060c80;
+  animation:rigra-float 6.5s ease-in-out infinite;
+}
+.rigra-screen figcaption{display:flex;align-items:center;gap:4px;padding:.42rem .55rem;color:#fff0f6;font-size:clamp(.62rem,1.15vw,.82rem);font-weight:650;white-space:nowrap}
 .rigra-screen figcaption i{background:#dd768a;border-radius:50%;width:4px;height:4px;flex:none}.rigra-screen figcaption span{margin-left:.25rem;overflow:hidden;text-overflow:ellipsis}
-.rigra-screen img{display:block;width:100%;height:auto;aspect-ratio:1.95;object-fit:cover}
-.rigra-screen-web{width:64%;top:10%;right:3%;--tilt:7deg;animation-delay:-2s}
-.rigra-screen-support{width:56%;bottom:8%;right:3%;--tilt:-6deg;animation-delay:-4s}
-.rigra-screen-erp{width:73%;top:32%;left:1%;z-index:1;--tilt:-5deg}
-@keyframes rigra-float{0%,100%{transform:translateY(4px) rotate(var(--tilt))}50%{transform:translateY(-9px) rotate(calc(var(--tilt) + 1.5deg))}}
+.rigra-screen img{display:block;width:100%;height:auto;aspect-ratio:1.95;object-fit:cover;opacity:.82}
+.rigra-screen-web{top:8%;left:29%;z-index:1;animation-delay:-3s}
+.rigra-screen-support{top:25%;left:15%;z-index:2;animation-delay:-1.5s}
+.rigra-screen-erp{top:42%;left:1%;z-index:3}
+.rigra-screen-erp img{opacity:.9}
+@keyframes rigra-float{0%,100%{transform:translateY(3px)}50%{transform:translateY(-5px)}}
 @media(prefers-reduced-motion:reduce){.rigra-screen{animation:none}}
 .rigra-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-top:1.25rem;color:#fff}
 .rigra-shortcuts .panel-item{margin:0;background:#242026;color:#fff}
