@@ -239,17 +239,26 @@ header.is-scrolled { background-color: #111115e3; }
 .rigra-rise:has(:focus-visible) .rigra-track{animation:none}
 .rigra-rise:has(:focus-visible) .rigra-screen-stack[aria-hidden]{display:none}
 
-.home-landing{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1rem 2rem;margin-block:clamp(1rem,2.5vw,2rem) 0;padding:clamp(1rem,3vw,1.75rem);border-radius:16px;background:#241820;color:#fff}
-.home-landing .landing-offer{border-left:3px solid #db4662;padding-left:.85rem}
+
+.home-landing{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:1.25rem clamp(1rem,3vw,2.8rem);margin-block:clamp(1rem,2.5vw,2rem) 0;padding:clamp(1.1rem,3vw,2rem);border-radius:18px;background:radial-gradient(ellipse at 15% 0%,#4b2030,transparent 68%),#21171e;color:white}
 .home-landing p{margin:0}
-.home-landing .landing-label{color:#ffc2cf;font-weight:700}
-.home-landing .landing-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:.35rem .75rem}
-.home-landing .landing-price strong{font-size:clamp(1.75rem,4vw,2.8rem);line-height:1.25}
+.home-landing .landing-label{color:#ffc2cf;font-weight:750}
+.home-landing .landing-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:.35rem .8rem}
+.home-landing .landing-price strong{font-size:clamp(2.15rem,4.6vw,3.4rem);letter-spacing:-.045em;line-height:1.15}
 .home-landing del,.home-landing .landing-deadline{color:#f0c4d0}
-.home-landing .landing-deadline{margin-top:.35rem;font-size:.9rem}
-.home-landing .landing-countdown{margin-top:.55rem;color:#ffdce4;font-weight:700;font-variant-numeric:tabular-nums}
+.home-landing .landing-deadline{margin-top:.55rem;line-height:1.45;font-size:.9rem}
+.home-landing .landing-countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem;max-width:100%;font-variant-numeric:tabular-nums}
+.home-landing .landing-countdown>span{display:grid;text-align:center;padding:.45rem .55rem;min-width:0;border-radius:9px;border:1px solid #f0a4b546;background:#ffffff0a}
+.home-landing .landing-countdown b{font-size:1.28rem;line-height:1.2}
+.home-landing .landing-countdown small{color:#f0c4d0;font-size:.78rem}
+.home-landing .actions{margin:0;display:grid;gap:.55rem}
+.home-landing .actions .light{background:transparent;color:white;border:1px solid #f0a4b570}
+.home-landing .actions .light:hover{background:#ffffff18}
 .home-landing [hidden]{display:none}
-@media(max-width:760px){.home-landing{grid-template-columns:1fr}.home-landing .actions{margin-top:0}}
+@media(min-width:981px){.home-landing:not(:has(.landing-countdown:not([hidden]))){grid-template-columns:minmax(0,1fr) auto}}
+@media(max-width:980px){.home-landing{grid-template-columns:minmax(0,1fr) auto}.home-landing .actions{grid-column:1/-1;display:flex;flex-wrap:wrap}}
+@media(max-width:600px){.home-landing{grid-template-columns:1fr}.home-landing .landing-countdown{max-width:18rem}.home-landing .actions{display:grid}}
+
 </style>
 <link rel="canonical" href="https://rigra.co.mz/">
 <meta property="og:type" content="website">
@@ -277,11 +286,11 @@ header.is-scrolled { background-color: #111115e3; }
 </div>
 <div class="rigra-screens rigra-rise" role="group" aria-label="Categorias de serviços RIGRA"><div class="rigra-lane"><div class="rigra-track"><div class="rigra-screen-stack"><a class="rigra-rise-card" href="solucoes/support/"><img src="servico-reparacao.webp" alt="" width="512" height="300" decoding="async"><span>Assistência técnica</span></a><a class="rigra-rise-card" href="solucoes/support/"><img src="servico-redes.webp" alt="" width="512" height="300" decoding="async"><span>Redes de computadores</span></a><a class="rigra-rise-card" href="solucoes/support/"><img src="servico-starlink.webp" alt="" width="512" height="300" decoding="async"><span>Instalação de Starlink</span></a></div><div class="rigra-screen-stack" aria-hidden="true"><a class="rigra-rise-card" href="solucoes/support/" tabindex="-1"><img src="servico-reparacao.webp" alt="" width="512" height="300" decoding="async"><span>Assistência técnica</span></a><a class="rigra-rise-card" href="solucoes/support/" tabindex="-1"><img src="servico-redes.webp" alt="" width="512" height="300" decoding="async"><span>Redes de computadores</span></a><a class="rigra-rise-card" href="solucoes/support/" tabindex="-1"><img src="servico-starlink.webp" alt="" width="512" height="300" decoding="async"><span>Instalação de Starlink</span></a></div></div></div><div class="rigra-lane"><div class="rigra-track"><div class="rigra-screen-stack"><a class="rigra-rise-card" href="erp.html"><img src="rigra-erp-dashboard.jpg" alt="" width="512" height="300" decoding="async"><span>RIGRA ERP</span></a><a class="rigra-rise-card" href="websites.html"><img src="servico-websites.webp" alt="" width="512" height="300" decoding="async"><span>Criação de websites</span></a><a class="rigra-rise-card" href="solucoes/mail/"><img src="servico-email.webp" alt="" width="512" height="300" decoding="async"><span>E-mails corporativos</span></a></div><div class="rigra-screen-stack" aria-hidden="true"><a class="rigra-rise-card" href="erp.html" tabindex="-1"><img src="rigra-erp-dashboard.jpg" alt="" width="512" height="300" decoding="async"><span>RIGRA ERP</span></a><a class="rigra-rise-card" href="websites.html" tabindex="-1"><img src="servico-websites.webp" alt="" width="512" height="300" decoding="async"><span>Criação de websites</span></a><a class="rigra-rise-card" href="solucoes/mail/" tabindex="-1"><img src="servico-email.webp" alt="" width="512" height="300" decoding="async"><span>E-mails corporativos</span></a></div></div></div><div class="rigra-lane"><div class="rigra-track"><div class="rigra-screen-stack"><a class="rigra-rise-card" href="#aulas"><img src="servico-aulas.webp" alt="" width="512" height="300" decoding="async"><span>RIGRA Academy</span></a><a class="rigra-rise-card" href="solucoes/digital/"><img src="servico-redes-sociais.webp" alt="" width="512" height="300" decoding="async"><span>Gestão de redes sociais</span></a><a class="rigra-rise-card" href="solucoes/security/"><img src="servico-cctv.webp" alt="" width="512" height="300" decoding="async"><span>Câmaras CCTV</span></a></div><div class="rigra-screen-stack" aria-hidden="true"><a class="rigra-rise-card" href="#aulas" tabindex="-1"><img src="servico-aulas.webp" alt="" width="512" height="300" decoding="async"><span>RIGRA Academy</span></a><a class="rigra-rise-card" href="solucoes/digital/" tabindex="-1"><img src="servico-redes-sociais.webp" alt="" width="512" height="300" decoding="async"><span>Gestão de redes sociais</span></a><a class="rigra-rise-card" href="solucoes/security/" tabindex="-1"><img src="servico-cctv.webp" alt="" width="512" height="300" decoding="async"><span>Câmaras CCTV</span></a></div></div></div></div></div></section>
 <section id="oferta-landing" class="wrap home-landing" aria-label="Oferta de criação de websites"><div><div class="landing-offer" data-deadline="2026-12-08T20:13:26.329Z" data-promo-quote="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20uma%20landing%20page%20ao%20pre%C3%A7o%20promocional%20de%204.900%20MT." data-regular-quote="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20uma%20landing%20page%20ao%20pre%C3%A7o%20inicial%20de%207.500%20MT.">
-<p class="landing-label">Landing page profissional · Criação de websites</p>
+<p class="landing-label">Landing page profissional</p>
 <p class="landing-price"><strong data-landing-price>7.500 MT</strong><del id="landing-previous" hidden>7.500 MT</del></p>
-<p class="landing-deadline" id="landing-deadline" hidden>Oferta até <time datetime="2026-12-08T20:13:26.329Z">8 de dezembro de 2026 às 22:13</time> (hora de Moçambique). Depois, 7.500 MT.</p>
-<div class="landing-countdown" id="landing-countdown" role="timer" aria-label="Tempo restante da promoção" hidden></div>
-</div></div><div class="actions"><a class="button red" data-landing-quote data-whatsapp-service="Criação de websites" data-contact-point="oferta_landing_inicio" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20uma%20landing%20page%20ao%20pre%C3%A7o%20inicial%20de%207.500%20MT.">Pedir cotação</a><a class="button light" href="websites.html">Ver opções de websites</a></div></section>
+<p class="landing-deadline" id="landing-deadline" hidden>Oferta até <time datetime="2026-12-08T20:13:26.329Z">8 de dezembro de 2026 às 22:13</time> · Hora de Moçambique.</p>
+
+</div></div><div class="landing-countdown" id="landing-countdown" role="timer" aria-label="Tempo restante da promoção" hidden><span><b>00</b><small>Dias</small></span><span><b>00</b><small>Horas</small></span><span><b>00</b><small>Min</small></span><span><b>00</b><small>Seg</small></span></div><div class="actions"><a class="button red" data-landing-quote data-whatsapp-service="Criação de websites" data-contact-point="oferta_landing_inicio" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20uma%20landing%20page%20ao%20pre%C3%A7o%20inicial%20de%207.500%20MT.">Pedir cotação</a><a class="button light" href="websites.html">Ver opções de sites</a></div></section>
 <section class="section wrap rigra-ecosystem" aria-labelledby="ecossistema"><h2 id="ecossistema">O ecossistema RIGRA</h2><p>Conheça os nossos serviços, os produtos que já pode explorar e os projectos em desenvolvimento.</p><div class="rigra-eco-links"><a href="solucoes/"><img src="servico-gestao.webp" alt="" width="72" height="54" loading="lazy" decoding="async"><strong>Ver divisões</strong></a><a href="modelos/"><img src="servico-websites.webp" alt="" width="72" height="54" loading="lazy" decoding="async"><strong>Explorar modelos</strong></a><a href="websites.html#portfolio"><img src="servico-redes-sociais.webp" alt="" width="72" height="54" loading="lazy" decoding="async"><strong>Ver projectos</strong></a></div></section>
 <section class="section wrap" id="servicos"><div class="section-head"><p class="eyebrow">SERVIÇOS RIGRA</p><h2>O que podemos fazer por si</h2><p>Explore as áreas de formação, assistência técnica e tecnologia para empresas.</p></div>
 <div class="filters" role="group" aria-label="Filtrar serviços"><button type="button" data-filter="todos" aria-pressed="true">Todos</button><button type="button" data-filter="digital" aria-pressed="false">Soluções digitais</button><button type="button" data-filter="infra" aria-pressed="false">Suporte e instalações</button><button type="button" data-filter="formacao" aria-pressed="false">Formação</button></div>
@@ -394,8 +403,8 @@ function refreshLandingPrice() {
   for(const link of landingQuotes) link.href=active?landingOffer.dataset.promoQuote:landingOffer.dataset.regularQuote;
   if(!active){clearInterval(promoTimer);return false;}
   const days=Math.floor(seconds/86400);
-  const clock=[Math.floor(seconds%86400/3600),Math.floor(seconds%3600/60),seconds%60].map(value=>String(value).padStart(2,'0')).join(':');
-  countdown.textContent='Termina em '+(days?days+' d ':'')+clock;
+  const values=[days,Math.floor(seconds%86400/3600),Math.floor(seconds%3600/60),seconds%60];
+  countdown.querySelectorAll('b').forEach((digit,index)=>{digit.textContent=String(values[index]).padStart(2,'0');});
   return true;
 }
 if(refreshLandingPrice())promoTimer=setInterval(refreshLandingPrice,1000);
