@@ -147,42 +147,11 @@ header.is-scrolled { background-color: #111115e3; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   #service-list .service:hover .service-photo { transform: scale(1.045); }
 }
-
-.rigra-screens{position:relative;isolation:isolate;min-width:0;aspect-ratio:1.24;align-self:center;background:radial-gradient(ellipse at center,#92243b38,transparent 70%)}
-.rigra-screen{
-  position:absolute;overflow:hidden;margin:0;width:70%;
-  border:0;border-radius:clamp(8px,1.3vw,15px);
-  background:#2b202ae0;box-shadow:0 16px 32px #08060c80;
-  animation:rigra-float 6.5s ease-in-out infinite;
-}
-.rigra-screen figcaption{display:flex;align-items:center;gap:4px;padding:.42rem .55rem;color:#fff0f6;font-size:clamp(.62rem,1.15vw,.82rem);font-weight:650;white-space:nowrap}
-.rigra-screen figcaption i{background:#dd768a;border-radius:50%;width:4px;height:4px;flex:none}.rigra-screen figcaption span{margin-left:.25rem;overflow:hidden;text-overflow:ellipsis}
-.rigra-screen img{display:block;width:100%;height:auto;aspect-ratio:1.95;object-fit:cover;opacity:.82}
-
-
-
-
-@keyframes rigra-float{0%,100%{transform:translateY(3px)}50%{transform:translateY(-5px)}}
-@media(prefers-reduced-motion:reduce){.rigra-screen{animation:none}}
 .rigra-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-top:1.25rem;color:#fff}
 .rigra-shortcuts .panel-item{margin:0;background:#242026;color:#fff}
 @media(max-width:800px){.rigra-shortcuts{grid-template-columns:1fr}}
 
-.rigra-screen-slot{position:absolute;width:70%;animation:rigra-float 6.5s ease-in-out infinite}
-.rigra-screen-slot-web{top:8%;left:29%;z-index:1;animation-delay:-3s;--screen-x:18%;--screen-y:-12%}
-.rigra-screen-slot-support{top:25%;left:15%;z-index:2;animation-delay:-1.5s;--screen-x:23%;--screen-y:-7%}
-.rigra-screen-slot-erp{top:42%;left:1%;z-index:3;--screen-x:-10%;--screen-y:10%}
-.rigra-screen-slot .rigra-screen{position:relative;width:100%;animation:none;transition:transform .35s ease,box-shadow .35s ease,background-color .35s ease}
-.rigra-screen-slot .rigra-screen img{transition:opacity .35s ease}
-.rigra-screen-slot-erp img{opacity:.9}
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  .rigra-screen-slot:hover{z-index:5;animation-play-state:paused}
-  .rigra-screen-slot:hover .rigra-screen{transform:translate(var(--screen-x),var(--screen-y)) scale(1.16);background:#30222e;box-shadow:0 24px 46px #08060cc9}
-  .rigra-screen-slot:hover img{opacity:1}
-}
-@media(prefers-reduced-motion:reduce){.rigra-screen-slot{animation:none}}
-.rigra-screen-slot{text-decoration:none;display:block}
-.rigra-screen-slot:focus-visible{z-index:6;outline:2px solid #ffd1dd;outline-offset:4px;border-radius:12px;animation-play-state:paused}
+
 
 .rigra-ecosystem.section{padding-block:clamp(1.5rem,3vw,2.6rem)}
 .rigra-ecosystem h2{font-size:clamp(1.75rem,3.3vw,2.9rem)}
@@ -251,6 +220,24 @@ header.is-scrolled { background-color: #111115e3; }
     filter: drop-shadow(0 2px 6px #e63a5760);
   }
 }
+
+.rigra-rise{position:relative;align-self:center;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.35rem,1vw,.8rem);aspect-ratio:1.55;overflow:hidden;padding-inline:.2rem;background:radial-gradient(ellipse at center,#90263c30,transparent 72%);mask-image:linear-gradient(to bottom,transparent,#000 15%,#000 84%,transparent)}
+.rigra-lane{min-width:0}
+.rigra-track{animation:rigra-rise 18s linear infinite;will-change:transform}
+.rigra-lane:nth-child(1) .rigra-track{animation-delay:-4s}
+.rigra-lane:nth-child(2) .rigra-track{animation-delay:-9s}
+.rigra-lane:nth-child(3) .rigra-track{animation-delay:-2s}
+.rigra-screen-stack{display:grid;gap:clamp(.35rem,.8vw,.7rem);padding-bottom:clamp(.35rem,.8vw,.7rem)}
+.rigra-rise-card{position:relative;display:grid;align-items:end;min-width:0;aspect-ratio:1.35;overflow:hidden;border-radius:clamp(7px,1.3vw,13px);background:#29222be0;color:#fff;text-decoration:none}
+.rigra-rise-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78;transition:opacity .25s ease,transform .25s ease}
+.rigra-rise-card span{position:relative;padding:.75rem .42rem .35rem;background:linear-gradient(transparent,#160e17f2);font-size:clamp(.65rem,1vw,.9rem);font-weight:700;line-height:1.2}
+.rigra-rise-card:focus-visible{outline:2px solid #ffd1dd;outline-offset:-2px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.rigra-rise-card:hover img{opacity:1;transform:scale(1.05)}}
+@keyframes rigra-rise{to{transform:translateY(-50%)}}
+@media(prefers-reduced-motion:reduce){.rigra-rise{aspect-ratio:auto;mask-image:none}.rigra-track{animation:none}.rigra-screen-stack[aria-hidden]{display:none}}
+.rigra-rise:has(:focus-visible){aspect-ratio:auto;mask-image:none}
+.rigra-rise:has(:focus-visible) .rigra-track{animation:none}
+.rigra-rise:has(:focus-visible) .rigra-screen-stack[aria-hidden]{display:none}
 </style>
 <link rel="canonical" href="https://rigra.co.mz/">
 <meta property="og:type" content="website">
@@ -276,7 +263,7 @@ header.is-scrolled { background-color: #111115e3; }
     <a class="button outline" href="#assistencia">Pedir assistência técnica</a>
   </div>
 </div>
-<div class="rigra-screens" role="group" aria-label="Categorias de serviços RIGRA"><a class="rigra-screen-slot rigra-screen-slot-web" href="websites.html"><figure class="rigra-screen"><figcaption><i></i><i></i><i></i><span>Criação de websites</span></figcaption><img src="servico-websites.webp" alt="" width="512" height="300" decoding="async"></figure></a><a class="rigra-screen-slot rigra-screen-slot-support" href="solucoes/support/"><figure class="rigra-screen"><figcaption><i></i><i></i><i></i><span>Assistência técnica</span></figcaption><img src="servico-reparacao.webp" alt="" width="512" height="300" decoding="async"></figure></a><a class="rigra-screen-slot rigra-screen-slot-erp" href="erp.html"><figure class="rigra-screen"><figcaption><i></i><i></i><i></i><span>RIGRA ERP</span></figcaption><img src="rigra-erp-dashboard.jpg" alt="" width="766" height="372" decoding="async"></figure></a></div></div></section>
+<div class="rigra-screens rigra-rise" role="group" aria-label="Categorias de serviços RIGRA"><div class="rigra-lane"><div class="rigra-track"><div class="rigra-screen-stack"><a class="rigra-rise-card" href="solucoes/support/"><img src="servico-reparacao.webp" alt="" width="512" height="300" decoding="async"><span>Assistência técnica</span></a><a class="rigra-rise-card" href="solucoes/support/"><img src="servico-redes.webp" alt="" width="512" height="300" decoding="async"><span>Redes de computadores</span></a><a class="rigra-rise-card" href="solucoes/support/"><img src="servico-starlink.webp" alt="" width="512" height="300" decoding="async"><span>Instalação de Starlink</span></a></div><div class="rigra-screen-stack" aria-hidden="true"><a class="rigra-rise-card" href="solucoes/support/" tabindex="-1"><img src="servico-reparacao.webp" alt="" width="512" height="300" decoding="async"><span>Assistência técnica</span></a><a class="rigra-rise-card" href="solucoes/support/" tabindex="-1"><img src="servico-redes.webp" alt="" width="512" height="300" decoding="async"><span>Redes de computadores</span></a><a class="rigra-rise-card" href="solucoes/support/" tabindex="-1"><img src="servico-starlink.webp" alt="" width="512" height="300" decoding="async"><span>Instalação de Starlink</span></a></div></div></div><div class="rigra-lane"><div class="rigra-track"><div class="rigra-screen-stack"><a class="rigra-rise-card" href="erp.html"><img src="rigra-erp-dashboard.jpg" alt="" width="512" height="300" decoding="async"><span>RIGRA ERP</span></a><a class="rigra-rise-card" href="websites.html"><img src="servico-websites.webp" alt="" width="512" height="300" decoding="async"><span>Criação de websites</span></a><a class="rigra-rise-card" href="solucoes/mail/"><img src="servico-email.webp" alt="" width="512" height="300" decoding="async"><span>E-mails corporativos</span></a></div><div class="rigra-screen-stack" aria-hidden="true"><a class="rigra-rise-card" href="erp.html" tabindex="-1"><img src="rigra-erp-dashboard.jpg" alt="" width="512" height="300" decoding="async"><span>RIGRA ERP</span></a><a class="rigra-rise-card" href="websites.html" tabindex="-1"><img src="servico-websites.webp" alt="" width="512" height="300" decoding="async"><span>Criação de websites</span></a><a class="rigra-rise-card" href="solucoes/mail/" tabindex="-1"><img src="servico-email.webp" alt="" width="512" height="300" decoding="async"><span>E-mails corporativos</span></a></div></div></div><div class="rigra-lane"><div class="rigra-track"><div class="rigra-screen-stack"><a class="rigra-rise-card" href="#aulas"><img src="servico-aulas.webp" alt="" width="512" height="300" decoding="async"><span>RIGRA Academy</span></a><a class="rigra-rise-card" href="solucoes/digital/"><img src="servico-redes-sociais.webp" alt="" width="512" height="300" decoding="async"><span>Gestão de redes sociais</span></a><a class="rigra-rise-card" href="solucoes/security/"><img src="servico-cctv.webp" alt="" width="512" height="300" decoding="async"><span>Câmaras CCTV</span></a></div><div class="rigra-screen-stack" aria-hidden="true"><a class="rigra-rise-card" href="#aulas" tabindex="-1"><img src="servico-aulas.webp" alt="" width="512" height="300" decoding="async"><span>RIGRA Academy</span></a><a class="rigra-rise-card" href="solucoes/digital/" tabindex="-1"><img src="servico-redes-sociais.webp" alt="" width="512" height="300" decoding="async"><span>Gestão de redes sociais</span></a><a class="rigra-rise-card" href="solucoes/security/" tabindex="-1"><img src="servico-cctv.webp" alt="" width="512" height="300" decoding="async"><span>Câmaras CCTV</span></a></div></div></div></div></div></section>
 <section class="section wrap rigra-ecosystem" aria-labelledby="ecossistema"><h2 id="ecossistema">O ecossistema RIGRA</h2><p>Conheça os nossos serviços, os produtos que já pode explorar e os projectos em desenvolvimento.</p><div class="rigra-eco-links"><a href="solucoes/"><img src="servico-gestao.webp" alt="" width="72" height="54" loading="lazy" decoding="async"><strong>Ver divisões</strong></a><a href="modelos/"><img src="servico-websites.webp" alt="" width="72" height="54" loading="lazy" decoding="async"><strong>Explorar modelos</strong></a><a href="websites.html#portfolio"><img src="servico-redes-sociais.webp" alt="" width="72" height="54" loading="lazy" decoding="async"><strong>Ver projectos</strong></a></div></section>
 <section class="section wrap" id="servicos"><div class="section-head"><p class="eyebrow">SERVIÇOS RIGRA</p><h2>O que podemos fazer por si</h2><p>Explore as áreas de formação, assistência técnica e tecnologia para empresas.</p></div>
 <div class="filters" role="group" aria-label="Filtrar serviços"><button type="button" data-filter="todos" aria-pressed="true">Todos</button><button type="button" data-filter="digital" aria-pressed="false">Soluções digitais</button><button type="button" data-filter="infra" aria-pressed="false">Suporte e instalações</button><button type="button" data-filter="formacao" aria-pressed="false">Formação</button></div>
