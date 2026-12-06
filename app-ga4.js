@@ -96,6 +96,7 @@ for (const [category,title,description,path,photo] of services) {
    actions.append(link);
    card.append(actions);
  }
+ copy.append(card.querySelector('.card-actions'));
  list.append(card);
 }
 const filters = [...document.querySelectorAll('[data-filter]')];
