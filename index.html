@@ -215,6 +215,23 @@ header.is-scrolled { background-color: #111115e3; }
 #service-list .service .card-actions{margin-top:.85rem}
 #service-list .card-actions a{max-width:100%;min-width:0}
 #service-list .card-actions a:focus-visible{outline:2px solid white;outline-offset:2px}
+
+#assistencia .assist-visual {
+  box-sizing: border-box;
+  align-self: stretch;
+  min-height: 17rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(1.1rem, 3vw, 2rem);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #1712171a 4%, #17121780 44%, #171217f5 100%),
+    #251b20 url("servico-reparacao.webp") center 44% / cover no-repeat;
+  color: #fff;
+}
+#assistencia .assist-visual .eyebrow { color: #ffbac5; }
+#assistencia .assist-visual h2 { color: #fff; font-size: clamp(1.7rem, 3.5vw, 3rem); }
+#assistencia .assist-visual p:last-child { color: #fff2f5; }
 </style>
 <link rel="canonical" href="https://rigra.co.mz/">
 <meta property="og:type" content="website">
@@ -246,7 +263,7 @@ header.is-scrolled { background-color: #111115e3; }
 <div class="filters" role="group" aria-label="Filtrar serviços"><button type="button" data-filter="todos" aria-pressed="true">Todos</button><button type="button" data-filter="digital" aria-pressed="false">Soluções digitais</button><button type="button" data-filter="infra" aria-pressed="false">Suporte e instalações</button><button type="button" data-filter="formacao" aria-pressed="false">Formação</button></div>
 <div class="services" id="service-list"></div><p class="extra">Tem outro pedido relacionado com informática? <a href="#contactos">Fale com a RIGRA</a>.</p></section>
 <section class="section wrap registration" id="assistencia">
-  <div>
+  <div class="assist-visual">
     <p class="eyebrow">ASSISTÊNCIA TÉCNICA</p>
     <h2>Pedir assistência técnica</h2>
     <p>Preencha três campos. O WhatsApp abre com o pedido pronto para rever e enviar.</p>
