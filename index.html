@@ -151,7 +151,7 @@ header.is-scrolled { background-color: #111115e3; }
 .rigra-screens{position:relative;isolation:isolate;min-width:0;aspect-ratio:1.24;align-self:center;background:radial-gradient(ellipse at center,#92243b38,transparent 70%)}
 .rigra-screen{
   position:absolute;overflow:hidden;margin:0;width:70%;
-  border:1px solid #e18fa075;border-radius:clamp(8px,1.3vw,15px);
+  border:0;border-radius:clamp(8px,1.3vw,15px);
   background:#2b202ae0;box-shadow:0 16px 32px #08060c80;
   animation:rigra-float 6.5s ease-in-out infinite;
 }
@@ -172,12 +172,12 @@ header.is-scrolled { background-color: #111115e3; }
 .rigra-screen-slot-web{top:8%;left:29%;z-index:1;animation-delay:-3s;--screen-x:18%;--screen-y:-12%}
 .rigra-screen-slot-support{top:25%;left:15%;z-index:2;animation-delay:-1.5s;--screen-x:23%;--screen-y:-7%}
 .rigra-screen-slot-erp{top:42%;left:1%;z-index:3;--screen-x:-10%;--screen-y:10%}
-.rigra-screen-slot .rigra-screen{position:relative;width:100%;animation:none;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease,background-color .35s ease}
+.rigra-screen-slot .rigra-screen{position:relative;width:100%;animation:none;transition:transform .35s ease,box-shadow .35s ease,background-color .35s ease}
 .rigra-screen-slot .rigra-screen img{transition:opacity .35s ease}
 .rigra-screen-slot-erp img{opacity:.9}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   .rigra-screen-slot:hover{z-index:5;animation-play-state:paused}
-  .rigra-screen-slot:hover .rigra-screen{transform:translate(var(--screen-x),var(--screen-y)) scale(1.16);border-color:#ffa4b9;background:#30222e;box-shadow:0 24px 46px #08060cc9}
+  .rigra-screen-slot:hover .rigra-screen{transform:translate(var(--screen-x),var(--screen-y)) scale(1.16);background:#30222e;box-shadow:0 24px 46px #08060cc9}
   .rigra-screen-slot:hover img{opacity:1}
 }
 @media(prefers-reduced-motion:reduce){.rigra-screen-slot{animation:none}}
