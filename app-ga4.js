@@ -89,6 +89,13 @@ for (const [category,title,description,path,photo] of services) {
    actions.append(erpLink, link);
    card.append(actions);
  }
+ if (link.parentElement === card) {
+   const actions = document.createElement('div');
+   actions.className = 'card-actions';
+   link.classList.add('card-action-quote');
+   actions.append(link);
+   card.append(actions);
+ }
  list.append(card);
 }
 const filters = [...document.querySelectorAll('[data-filter]')];
@@ -112,6 +119,14 @@ for (const link of nav.querySelectorAll('a')) link.addEventListener('click', () 
 
 const form = document.querySelector('#enrol');
 const packageSelect = form.elements.pacote;
+const packageSummary = document.querySelector('#pacote-seleccionado');
+function showSelectedPackage() {
+ packageSummary.hidden = !packageSelect.value;
+ packageSummary.textContent = packageSelect.value ? 'Pacote seleccionado: ' + packageSelect.selectedOptions[0].textContent : '';
+}
+packageSelect.addEventListener('change', showSelectedPackage);
+window.addEventListener('pageshow', showSelectedPackage);
+showSelectedPackage();
 const retry = document.querySelector('#retry');
 let enrolmentUrl;
 retry.addEventListener('click', () => {
@@ -121,6 +136,7 @@ retry.addEventListener('click', () => {
 });
 for (const link of document.querySelectorAll('[data-plan]')) link.addEventListener('click', () => {
  packageSelect.value = link.dataset.plan;
+ showSelectedPackage();
  form.elements.nome.focus({preventScroll: true});
 });
 form.addEventListener('submit', event => {
