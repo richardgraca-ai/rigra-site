@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-MZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Um site para a sua empresa | RIGRA</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="design.css?v=botoes-compactos">
+<style>
+.campaign-copy { max-width: 68ch; }
+.campaign-copy h1 { max-width: 18ch; }
+.campaign-form { max-width: 46rem; }
+.campaign-form h2 { font-size: clamp(1.6rem,4vw,2.4rem); margin-bottom: 1rem; }
+.campaign-form .check { display: flex; align-items: start; gap: .6rem; margin: .85rem 0; }
+.campaign-form input[type="checkbox"] { width: auto; margin-top: .35rem; }
+.campaign-form button { margin-top: .6rem; }
+@media (max-width: 550px) { .campaign-form .fields { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="./" aria-label="RIGRA, início"><span class="mark"><img src="logo.png" alt=""></span></a><a href="./">Voltar ao início</a></div></header>
+<main>
+<section class="hero"><div class="wrap campaign-copy">
+<p class="eyebrow">Campanha RIGRA</p>
+<h1>Ganhe a criação de um site para a sua empresa</h1>
+<p>A RIGRA oferece a criação de uma landing page a uma empresa vencedora. O domínio e o alojamento são cobrados à parte à vencedora, por 2.500 MZN/ano.</p>
+<p>Candidaturas até <time datetime="2026-12-14T23:59:00+02:00">14 de Dezembro de 2026, às 23h59</time>, hora de Moçambique.</p>
+<a class="button red" href="#candidatura">Candidatar a minha empresa</a>
+</div></section>
+<section class="wrap section">
+<form class="campaign-form" id="candidatura">
+<h2>Candidatar a minha empresa</h2>
+<p id="campaign-status" role="status">O formulário está em preparação. As candidaturas ainda não estão abertas.</p>
+<fieldset disabled>
+<legend>Dados da empresa</legend>
+<div class="fields">
+<label>Nome da empresa<input name="empresa" required maxlength="150" autocomplete="organization"></label>
+<label>Nome do responsável<input name="responsavel" required maxlength="150" autocomplete="name"></label>
+<label>Cidade<input name="cidade" required maxlength="100" autocomplete="address-level2"></label>
+<label>Actividade<input name="actividade" required maxlength="150"></label>
+<label>WhatsApp<input type="tel" name="whatsapp" required maxlength="25" autocomplete="tel"></label>
+<label>A empresa já tem site?<select name="tem_site" required><option value="">Seleccione</option><option value="sim">Sim</option><option value="nao">Não</option></select></label>
+<label class="full">O que gostaria que os seus clientes pudessem fazer no seu site?<textarea name="objectivo" rows="4" required maxlength="1500"></textarea></label>
+</div>
+<p><strong>Domínio e alojamento</strong><br>A criação da landing page é oferecida à empresa vencedora. O domínio e o alojamento custam 2.500 MZN por ano, cobrados à parte à vencedora.</p>
+<label class="check"><input type="checkbox" name="regulamento" required> Li e aceito o regulamento da campanha.</label>
+<label class="check"><input type="checkbox" name="promocoes"> Quero receber promoções da RIGRA por WhatsApp (facultativo).</label>
+<button class="button red" type="submit">Enviar candidatura</button>
+</fieldset>
+</form></section>
+</main>
+<footer><div class="wrap"><p>RIGRA · <a href="mailto:geral@rigra.co.mz">geral@rigra.co.mz</a></p></div></footer>
+</body>
+</html>
