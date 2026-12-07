@@ -30,8 +30,8 @@
 <section class="wrap section">
 <form class="campaign-form" id="candidatura">
 <h2>Candidatar a minha empresa</h2>
-<p id="campaign-status" role="status">O formulário está em preparação. As candidaturas ainda não estão abertas.</p>
-<fieldset disabled>
+<p id="campaign-status" role="status">Ao continuar, o WhatsApp abre com a candidatura preenchida para rever e enviar.</p>
+<fieldset>
 <legend>Dados da empresa</legend>
 <div class="fields">
 <label>Nome da empresa<input name="empresa" required maxlength="150" autocomplete="organization"></label>
@@ -45,10 +45,44 @@
 <p><strong>Domínio e alojamento</strong><br>A criação da landing page é oferecida à empresa vencedora. O domínio e o alojamento custam 2.500 MZN por ano, cobrados à parte à vencedora.</p>
 <label class="check"><input type="checkbox" name="regulamento" required> Li e aceito o regulamento da campanha.</label>
 <label class="check"><input type="checkbox" name="promocoes"> Quero receber promoções da RIGRA por WhatsApp (facultativo).</label>
-<button class="button red" type="submit">Enviar candidatura</button>
+<button class="button red" type="submit">Continuar no WhatsApp</button>
 </fieldset>
 </form></section>
 </main>
 <footer><div class="wrap"><p>RIGRA · <a href="mailto:geral@rigra.co.mz">geral@rigra.co.mz</a></p></div></footer>
+<script>
+const form = document.querySelector('#candidatura');
+const status = document.querySelector('#campaign-status');
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const values = new FormData(form);
+  const fields = [
+    ['Empresa', 'empresa'],
+    ['Responsável', 'responsavel'],
+    ['Cidade', 'cidade'],
+    ['Actividade', 'actividade'],
+    ['WhatsApp', 'whatsapp'],
+    ['Já tem site', 'tem_site'],
+    ['O que gostaria que os clientes pudessem fazer no site', 'objectivo']
+  ];
+  const details = fields.map(([label, key]) => {
+    const value = values.get(key).trim();
+    return label + ': ' + (key === 'tem_site' ? (value === 'sim' ? 'Sim' : 'Não') : value);
+  });
+  const message = [
+    'Olá, RIGRA! Gostaria de candidatar a minha empresa à campanha Um site para a sua empresa.',
+    '',
+    ...details,
+    '',
+    'Li e aceito o regulamento da campanha.',
+    'Entendo que o domínio e o alojamento custam 2.500 MZN por ano, cobrados à parte à empresa vencedora.',
+    'Aceito receber promoções por WhatsApp: ' + (values.has('promocoes') ? 'Sim' : 'Não')
+  ].join('\n');
+
+  status.textContent = 'Reveja a mensagem no WhatsApp e toque em Enviar para finalizar.';
+  window.location.assign('https://wa.me/258870777666?text=' + encodeURIComponent(message));
+});
+</script>
 </body>
 </html>
