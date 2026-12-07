@@ -283,6 +283,17 @@ header.is-scrolled { background-color: #111115e3; }
 <p class="landing-deadline" id="landing-deadline" hidden>Oferta até <time datetime="2026-12-08T20:13:26.329Z">8 de dezembro de 2026 às 22:13</time> · Hora de Moçambique.</p>
 
 </div></div><div class="landing-countdown" id="landing-countdown" role="timer" aria-label="Tempo restante da promoção" hidden><span><b>00</b><small>Dias</small></span><span><b>00</b><small>Horas</small></span><span><b>00</b><small>Min</small></span><span><b>00</b><small>Seg</small></span></div><div class="actions"><a class="button red" data-landing-quote data-whatsapp-service="Criação de websites" data-contact-point="oferta_landing_inicio" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20uma%20landing%20page%20ao%20pre%C3%A7o%20inicial%20de%207.500%20MT.">Garantir meu site</a><a class="button light" href="websites.html">Ver opções de sites</a></div></section>
+<section class="wrap home-landing" id="campanha-rigra" hidden aria-labelledby="campanha-titulo">
+  <div class="landing-offer">
+    <div><p class="eyebrow">Campanha RIGRA</p><h2 id="campanha-titulo" style="font-size:clamp(1.5rem,3vw,2.5rem)">Ganhe a criação de um site para a sua empresa</h2><p>Candidaturas até 14 de Dezembro. Domínio e alojamento cobrados à parte à empresa vencedora.</p></div>
+    <a class="button red" href="campanha.html">Candidatar a minha empresa</a>
+  </div>
+</section>
+<script>
+if (Date.now() < Date.parse('2026-12-15T00:00:00+02:00')) {
+  document.querySelector('#campanha-rigra').hidden = false;
+}
+</script>
 <section class="section wrap" id="servicos"><div class="section-head"><p class="eyebrow">SERVIÇOS RIGRA</p><h2>O que podemos fazer por si</h2><p>Explore as áreas de formação, assistência técnica e tecnologia para empresas.</p></div>
 <div class="filters" role="group" aria-label="Filtrar serviços"><button type="button" data-filter="todos" aria-pressed="true">Todos</button><button type="button" data-filter="digital" aria-pressed="false">Soluções digitais</button><button type="button" data-filter="infra" aria-pressed="false">Suporte e instalações</button><button type="button" data-filter="formacao" aria-pressed="false">Formação</button></div>
 <div class="services" id="service-list"></div><p class="extra">Tem outro pedido relacionado com informática? <a href="#contactos">Fale com a RIGRA</a>.</p></section>
