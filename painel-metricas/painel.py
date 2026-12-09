@@ -17,7 +17,7 @@ SERVICES = {
 }
 ESC = html.escape
 TOKEN = secrets.token_urlsafe(32)
-DATA = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "RIGRA" / "Metricas"
+DATA = Path(os.environ.get("RIGRA_METRICAS_DIR", Path(__file__).with_name("dados")))
 PROPERTY = os.environ.get("RIGRA_GA4_PROPERTY_ID", "")
 
 def database():
