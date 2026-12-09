@@ -15,6 +15,43 @@
 .campaign-form input[type="checkbox"] { width: auto; margin-top: .35rem; }
 .campaign-form button { margin-top: .6rem; }
 @media (max-width: 550px) { .campaign-form .fields { grid-template-columns: 1fr; } }
+
+.campaign-hero { isolation: isolate; }
+.campaign-copy { position: relative; z-index: 1; }
+.campaign-lights {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  container-type: size;
+  background:
+    radial-gradient(ellipse at 8% 0%, #f9c77b24, transparent 35%),
+    radial-gradient(ellipse at 94% 3%, #ecad6626, transparent 36%);
+}
+.campaign-light {
+  position: absolute;
+  top: -12px;
+  left: var(--left);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  color: #ffe1ac;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+  opacity: 0;
+  animation: campaign-fall var(--duration) linear var(--delay) infinite;
+}
+.campaign-light:nth-child(3n) { color: #fff5ed; }
+@keyframes campaign-fall {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  16%, 78% { opacity: .48; }
+  100% { transform: translate3d(24px, calc(100cqh + 20px), 0); opacity: 0; }
+}
+@media (max-width: 600px) {
+  .campaign-light:nth-child(even) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .campaign-light { display: none; }
+}
 </style>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -27,7 +64,29 @@ gtag('config', 'G-GQ581GVFDG');
 <body>
 <header><div class="wrap nav"><a class="brand" href="./" aria-label="RIGRA, início"><span class="mark"><img src="logo.png" alt=""></span></a><a href="./">Voltar ao início</a></div></header>
 <main>
-<section class="hero"><div class="wrap campaign-copy">
+<section class="hero campaign-hero">
+<div class="campaign-lights" aria-hidden="true">
+<span class="campaign-light" style="--left:4%;--size:5px;--duration:12s;--delay:-0s"></span>
+<span class="campaign-light" style="--left:8%;--size:2px;--duration:19s;--delay:-11s"></span>
+<span class="campaign-light" style="--left:12%;--size:2px;--duration:13s;--delay:-22s"></span>
+<span class="campaign-light" style="--left:16%;--size:3px;--duration:20s;--delay:-10s"></span>
+<span class="campaign-light" style="--left:20%;--size:5px;--duration:14s;--delay:-21s"></span>
+<span class="campaign-light" style="--left:24%;--size:2px;--duration:21s;--delay:-9s"></span>
+<span class="campaign-light" style="--left:29%;--size:3px;--duration:15s;--delay:-20s"></span>
+<span class="campaign-light" style="--left:36%;--size:2px;--duration:22s;--delay:-8s"></span>
+<span class="campaign-light" style="--left:44%;--size:5px;--duration:16s;--delay:-19s"></span>
+<span class="campaign-light" style="--left:53%;--size:3px;--duration:23s;--delay:-7s"></span>
+<span class="campaign-light" style="--left:62%;--size:2px;--duration:17s;--delay:-18s"></span>
+<span class="campaign-light" style="--left:68%;--size:2px;--duration:24s;--delay:-6s"></span>
+<span class="campaign-light" style="--left:74%;--size:5px;--duration:18s;--delay:-17s"></span>
+<span class="campaign-light" style="--left:79%;--size:2px;--duration:12s;--delay:-5s"></span>
+<span class="campaign-light" style="--left:84%;--size:2px;--duration:19s;--delay:-16s"></span>
+<span class="campaign-light" style="--left:88%;--size:3px;--duration:13s;--delay:-4s"></span>
+<span class="campaign-light" style="--left:91%;--size:5px;--duration:20s;--delay:-15s"></span>
+<span class="campaign-light" style="--left:94%;--size:2px;--duration:14s;--delay:-3s"></span>
+<span class="campaign-light" style="--left:97%;--size:3px;--duration:21s;--delay:-14s"></span>
+</div>
+<div class="wrap campaign-copy">
 <p class="eyebrow">Campanha RIGRA</p>
 <h1>Ganhe a criação de um site para a sua empresa</h1>
 <p>A RIGRA oferece a criação de uma landing page a uma empresa vencedora. O domínio e o alojamento são cobrados à parte à vencedora, por 2.500 MZN/ano.</p>
