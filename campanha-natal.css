@@ -1,0 +1,90 @@
+
+#campanha-rigra .landing-offer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  overflow: clip;
+}
+#campanha-rigra .landing-offer > :not(.christmas-scene) {
+  position: relative;
+  z-index: 1;
+}
+#campanha-rigra .eyebrow { color: #ffa9b3; }
+.christmas-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 91% 90%, #325e4652, transparent 42%);
+}
+.christmas-tree {
+  position: absolute;
+  right: var(--right);
+  bottom: var(--bottom);
+  height: var(--height);
+  aspect-ratio: .68;
+  opacity: var(--opacity);
+  filter: drop-shadow(0 0 12px #e5be592e);
+}
+.christmas-tree::before,
+.christmas-tree::after { content: ""; position: absolute; }
+.christmas-tree::before {
+  inset: 7% 0 0;
+  clip-path: polygon(50% 0, 67% 29%, 60% 29%, 79% 55%, 69% 55%, 94% 88%, 57% 88%, 57% 100%, 43% 100%, 43% 88%, 6% 88%, 31% 55%, 21% 55%, 40% 29%, 33% 29%);
+  background:
+    radial-gradient(circle at 48% 22%, #ffe6a6 0 1.4%, transparent 3%),
+    radial-gradient(circle at 57% 39%, #ff9aa9 0 1.3%, transparent 3%),
+    radial-gradient(circle at 36% 49%, #fff2cc 0 1.5%, transparent 3%),
+    radial-gradient(circle at 68% 63%, #ffd37c 0 1.4%, transparent 3%),
+    radial-gradient(circle at 44% 67%, #ff9aa9 0 1.6%, transparent 3%),
+    radial-gradient(circle at 25% 78%, #ffd37c 0 1.5%, transparent 3%),
+    radial-gradient(circle at 55% 81%, #fff2cc 0 1.5%, transparent 3%),
+    radial-gradient(circle at 77% 81%, #ff9aa9 0 1.6%, transparent 3%),
+    linear-gradient(155deg, #488465, #1f4939 67%, #142c25 88%, #876345 88%);
+  animation: christmas-glow 5.5s ease-in-out infinite alternate;
+}
+.christmas-tree::after {
+  width: 17%;
+  aspect-ratio: 1;
+  top: 0;
+  left: 41.5%;
+  background: #ffdb8f;
+  clip-path: polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 94%,50% 71%,21% 94%,32% 57%,2% 35%,39% 35%);
+  animation: christmas-glow 3.5s ease-in-out infinite alternate-reverse;
+}
+.christmas-tree-main { --right: 4%; --bottom: -9%; --height: min(105%, 24rem); --opacity: .76; }
+.christmas-tree-back { --right: 15%; --bottom: -11%; --height: min(75%, 17rem); --opacity: .38; }
+.christmas-tree-small { --right: -2%; --bottom: -11%; --height: min(69%, 16rem); --opacity: .43; }
+.christmas-tree-back::before { animation-delay: -2s; }
+.christmas-tree-small::before { animation-delay: -3s; }
+.campaign-hero .christmas-tree-main { --opacity: .61; }
+.campaign-hero .christmas-tree-back { --opacity: .32; }
+.christmas-scene::after {
+  content: "";
+  position: absolute;
+  inset: -40px 0;
+  background:
+    radial-gradient(circle, #ffe5b5aa 0 1px, transparent 2px) 0 0 / 79px 71px,
+    radial-gradient(circle, #fff6e385 0 1px, transparent 2px) 22px 14px / 117px 101px;
+  mask-image: linear-gradient(90deg, transparent 36%, #000 87%);
+  animation: christmas-drift 12s ease-in-out infinite alternate;
+}
+@keyframes christmas-glow {
+  from { filter: brightness(.78); }
+  to { filter: brightness(1.32); }
+}
+@keyframes christmas-drift {
+  from { transform: translate3d(-8px, -14px, 0); opacity: .34; }
+  to { transform: translate3d(6px, 18px, 0); opacity: .78; }
+}
+@media (max-width: 650px) {
+  .christmas-tree-main { --right: -8%; --height: 70%; --opacity: .40; }
+  .christmas-tree-back { --right: 12%; --height: 49%; --opacity: .24; }
+  .christmas-tree-small { display: none; }
+  .campaign-hero .christmas-tree-main { --opacity: .36; }
+  .campaign-hero .christmas-tree-back { --opacity: .20; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .christmas-tree::before, .christmas-tree::after, .christmas-scene::after { animation: none; }
+}
