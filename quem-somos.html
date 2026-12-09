@@ -207,6 +207,33 @@ header.is-scrolled { background-color: #111115e3; }
 @media (max-width: 540px) {
   .about-steps { grid-template-columns: 1fr; }
 }
+
+#demonstracoes.section { padding-block-end: clamp(1.5rem, 2.8vw, 2.25rem); }
+.about-contact.section { padding-block: clamp(1.65rem, 3vw, 2.5rem); }
+.about-preview {
+  align-self: stretch;
+  position: relative;
+  aspect-ratio: 1.85;
+  overflow: hidden;
+  background: #eeeef3;
+  container-type: inline-size;
+}
+.about-preview iframe {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 960px;
+  height: 520px;
+  border: 0;
+  pointer-events: none;
+  transform: scale(clamp(.3, calc(100cqw / 960px), 1));
+  transform-origin: top left;
+}
+@supports not (transform: scale(calc(100cqw / 960px))) {
+  .about-preview iframe { width: 100%; height: 100%; transform: none; }
+}
+.about-preview-erp img { width: 100%; height: 100%; margin: 0; border-radius: 0; object-fit: cover; transform: scale(1.23); }
 </style>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -277,14 +304,14 @@ gtag('config', 'G-GQ581GVFDG');
 <section class="section wrap" id="demonstracoes">
   <div class="section-head"><h2>Veja o que desenvolvemos</h2><p>Explore os modelos de websites e veja capturas do nosso sistema de gestão.</p></div>
   <div class="about-examples">
-    <article class="service"><img src="servico-websites.webp" alt="" width="512" height="300" loading="lazy" decoding="async"><div class="about-example-copy"><h3>Modelos de websites</h3><p>Experimente três demonstrações navegáveis: site institucional, catálogo online e landing page.</p><div class="card-actions"><a href="websites.html#modelos">Explorar modelos</a></div></div></article>
-    <article class="service"><img src="rigra-erp-venda.jpg" alt="Documento de venda a dinheiro do RIGRA ERP" width="681" height="372" loading="lazy" decoding="async"><div class="about-example-copy"><h3>RIGRA ERP em funcionamento</h3><p>Veja exemplos de facturação, ponto de venda e gestão de frota com dados de demonstração.</p><div class="card-actions"><a href="erp.html#demonstracao">Ver capturas do ERP</a></div></div></article>
+    <article class="service"><div class="about-preview"><iframe src="modelo-institucional.html" title="Pré-visualização do website Vértice Consultoria" loading="lazy" tabindex="-1" inert sandbox=""></iframe></div><div class="about-example-copy"><h3>Modelos de websites</h3><p>Experimente três demonstrações navegáveis: site institucional, catálogo online e landing page.</p><div class="card-actions"><a href="modelos/">Explorar modelos</a></div></div></article>
+    <article class="service"><div class="about-preview about-preview-erp"><img src="rigra-erp-venda.jpg" alt="Detalhe de uma venda no RIGRA ERP, com artigos e total" width="681" height="372" loading="lazy" decoding="async"></div><div class="about-example-copy"><h3>RIGRA ERP em funcionamento</h3><p>Veja exemplos de facturação, ponto de venda e gestão de frota com dados de demonstração.</p><div class="card-actions"><a href="erp.html#demonstracao">Ver capturas do ERP</a></div></div></article>
   </div>
-  <div class="actions about-services-cta"><a class="button red" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener" data-about-contact data-quote-service="Contacto geral">Pedir orçamento</a></div>
+  
 </section>
 <section class="section about-contact" id="contactos"><div class="wrap">
-  <div class="section-head"><h2>Fale com a RIGRA</h2><p>Conte-nos o que pretende resolver e ajudamos a escolher o serviço adequado.</p></div>
-  <div class="actions"><a class="button red" data-about-contact href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20saber%20mais%20sobre%20os%20vossos%20servi%C3%A7os." target="_blank" rel="noopener">Falar pelo WhatsApp</a><a class="button light" href="mailto:geral@rigra.co.mz">geral@rigra.co.mz</a><a class="button light" href="tel:+258870777666">+258 87 077 7666</a></div>
+  <div class="section-head"><h2>Fale com a RIGRA</h2><p>Conte-nos o que precisa para a sua empresa.</p></div>
+  <div class="actions"><a class="button red" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener" data-about-contact data-quote-service="Contacto geral">Pedir orçamento</a><a class="button light" href="mailto:geral@rigra.co.mz">geral@rigra.co.mz</a><a class="button light" href="tel:+258870777666">+258 87 077 7666</a></div>
 </div></section>
 </main>
 <footer class="site-footer"><div class="wrap footer-grid">
