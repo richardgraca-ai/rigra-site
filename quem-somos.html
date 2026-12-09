@@ -107,7 +107,28 @@ header.is-scrolled { background-color: #111115e3; }
 .about-process { background: #eeeef3; }
 .about-steps { padding: 0; list-style: none; margin: 1.5rem 0 0; counter-reset: etapa; display: grid; gap: 1rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .about-steps li { counter-increment: etapa; border-top: 2px solid #a61428; padding: 1rem 0 0; }
-.about-steps li::before { content: counter(etapa); display: block; color: #a61428; margin-bottom: .75rem; font-weight: 750; }
+.about-steps li { position: relative; }
+.about-steps li::before {
+  content: counter(etapa, decimal-leading-zero);
+  position: absolute;
+  top: 1rem;
+  right: 0;
+  color: #a61428;
+  font-size: .8rem;
+  font-weight: 750;
+}
+.about-step-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: .8rem;
+  border: 1px solid #e9c4cc;
+  border-radius: .85rem;
+  background: #fbe7eb;
+  color: #a61428;
+}
+.about-step-icon svg { width: 1.55rem; height: 1.55rem; }
 .about-steps h3 { margin: 0; }
 .about-steps p { margin: .55rem 0 0; color: var(--muted); }
 .about-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
@@ -162,7 +183,7 @@ gtag('config', 'G-GQ581GVFDG');
 <section class="section wrap"><h2>Missão e visão</h2><div class="about-examples"><article class="service"><h3>Missão</h3><p>Proporcionar soluções tecnológicas acessíveis, inovadoras e integradas para modernizar as empresas moçambicanas.</p></article><article class="service"><h3>Visão</h3><p>Tornar a RIGRA uma referência nacional em tecnologia, software, inteligência artificial e transformação digital.</p></article></div></section>
 <section class="about-process section" id="atendimento"><div class="wrap">
   <h2>Como trabalhamos</h2>
-  <ol class="about-steps"><li><h3>Conte-nos o que precisa</h3><p>Explique o problema ou o que quer criar. Pode enviar fotografias, referências ou uma breve descrição.</p></li><li><h3>Receba uma proposta</h3><p>Combinamos o que será feito, o preço e o prazo antes de avançar.</p></li><li><h3>Acompanhe a execução</h3><p>Nos projectos digitais, pode rever uma demonstração antes da publicação. Na assistência, recebe uma indicação da intervenção recomendada.</p></li><li><h3>Receba a entrega</h3><p>Confirmamos consigo o que foi entregue e explicamos as opções de acompanhamento aplicáveis ao serviço.</p></li></ol>
+  <ol class="about-steps"><li><span class="about-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a6.5 6.5 0 0 1-6.5 6.5H9l-5 3v-5a6.5 6.5 0 0 1 4.5-11H14a6 6 0 0 1 6 6.5Z"/><path d="M8 10h8m-8 4h5"/></svg></span><h3>Conte-nos o que precisa</h3><p>Explique o problema ou o que quer criar. Pode enviar fotografias, referências ou uma breve descrição.</p></li><li><span class="about-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h4M9 12h6m-6 4h6"/></svg></span><h3>Receba uma proposta</h3><p>Combinamos o que será feito, o preço e o prazo antes de avançar.</p></li><li><span class="about-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-6 4 12 3-6h4"/><path d="M4 4h16v16H4" opacity=".35"/></svg></span><h3>Acompanhe a execução</h3><p>Nos projectos digitais, pode rever uma demonstração antes da publicação. Na assistência, recebe uma indicação da intervenção recomendada.</p></li><li><span class="about-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m4 7 8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4m-8 4v10"/><path d="m9 5 8 4" /></svg></span><h3>Receba a entrega</h3><p>Confirmamos consigo o que foi entregue e explicamos as opções de acompanhamento aplicáveis ao serviço.</p></li></ol>
 </div></section>
 <section class="section wrap" id="demonstracoes">
   <div class="section-head"><h2>Veja o que desenvolvemos</h2><p>Explore os modelos de websites e veja capturas do nosso sistema de gestão.</p></div>
