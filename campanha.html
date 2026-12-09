@@ -16,6 +16,13 @@
 .campaign-form button { margin-top: .6rem; }
 @media (max-width: 550px) { .campaign-form .fields { grid-template-columns: 1fr; } }
 </style>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-GQ581GVFDG');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GQ581GVFDG"></script>
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="./" aria-label="RIGRA, início"><span class="mark"><img src="logo.png" alt=""></span></a><a href="./">Voltar ao início</a></div></header>
@@ -64,6 +71,8 @@ function closeIfExpired() {
 }
 if (!closeIfExpired()) form.querySelector('fieldset').disabled = false;
 
+let handoffPending = false;
+window.addEventListener('pageshow', () => { handoffPending = false; });
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   if (closeIfExpired()) return;
@@ -92,7 +101,28 @@ form.addEventListener('submit', (event) => {
   ].join('\n');
 
   status.textContent = 'Reveja a mensagem no WhatsApp e toque em Enviar para finalizar.';
-  window.location.assign('https://wa.me/258870777666?text=' + encodeURIComponent(message));
+  // Send only fixed analytics labels; never the form values or WhatsApp URL.
+  if (handoffPending) return;
+  handoffPending = true;
+  const destination = 'https://wa.me/258870777666?text=' + encodeURIComponent(message);
+  let opened = false;
+  const openWhatsApp = () => {
+    if (opened) return;
+    opened = true;
+    window.location.assign(destination);
+  };
+  // Analytics must not block the application if it is unavailable.
+  setTimeout(openWhatsApp, 500);
+  try {
+    gtag('event', 'whatsapp_click', {
+      service_name: 'Campanha de sites',
+      contact_point: 'formulario_campanha',
+      event_callback: openWhatsApp,
+      event_timeout: 400
+    });
+  } catch (_) {
+    openWhatsApp();
+  }
 });
 </script>
 </body>
