@@ -154,6 +154,29 @@ header.is-scrolled { background-color: #111115e3; }
 .about-purpose-card h3 { font-size: clamp(1.15rem, 2vw, 1.4rem); }
 .about-purpose-card p { margin: .35rem 0 0; color: var(--muted); }
 .about-purpose + .about-process { padding-block-start: clamp(1.8rem, 3.2vw, 2.6rem); }
+
+.about-visual { min-height: 0; aspect-ratio: 1.65; }
+.about-visual img { object-position: center 42%; }
+.about-visual figcaption { font-weight: 700; }
+.about-services { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.about-services .about-service {
+  display: grid;
+  grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+  padding: 0;
+  overflow: hidden;
+  align-items: stretch;
+}
+.about-service-photo { display: block; width: 100%; height: 100%; min-height: 10rem; object-fit: cover; }
+.about-service-copy { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1rem, 2.2vw, 1.4rem); }
+.about-service-copy p { margin: .5rem 0 .75rem; }
+.about-services-cta { margin-top: 1rem; }
+@media (max-width: 760px) {
+  .about-services { grid-template-columns: 1fr; }
+}
+@media (max-width: 450px) {
+  .about-services .about-service { grid-template-columns: 1fr; }
+  .about-service-photo { height: 8rem; min-height: 0; }
+}
 </style>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -173,31 +196,43 @@ gtag('config', 'G-GQ581GVFDG');
 <body>
 <a class="skip" href="#inicio">Saltar para o conteúdo</a>
 <header><div class="wrap nav">
-  <a class="brand" href="./" aria-label="RIGRA, início"><span class="mark"><img src="logo-dark.svg" alt="" width="42" height="42"></span><span>RIGRA<small>SOLUÇÕES INTEGRADAS EM TI</small></span></a>
+  <a class="brand" href="./" aria-label="RIGRA, início"><span class="mark"><img src="logo-dark.svg" alt="" width="42" height="42"></span></a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
-  <nav id="navigation" aria-label="Navegação principal"><a href="./">Início</a><a href="./#servicos">Serviços</a><a href="erp.html">RIGRA ERP</a><a href="quem-somos.html" aria-current="page">Quem Somos</a><a href="#contactos">Contactos</a></nav>
+  <nav id="navigation" aria-label="Navegação principal"><a href="./">Início</a><a href="solucoes/">Soluções</a><a href="modelos/">Modelos</a><a href="erp.html">RIGRA ERP</a><a href="./#aulas">Aulas ao domicílio</a><a href="quem-somos.html" aria-current="page">Quem Somos</a><a href="#contactos">Contactos</a></nav>
 </div></header>
 <main id="inicio">
 <section class="hero about-intro"><div class="wrap hero-grid">
   <div class="hero-copy">
-    <p class="eyebrow">NACALA-PORTO, MOÇAMBIQUE</p>
     <h1>Quem <em>Somos</em></h1>
-    <p>A RIGRA é uma empresa moçambicana de soluções integradas em TI. Ajudamos famílias, profissionais e empresas a manter os seus equipamentos a funcionar, a gerir o trabalho do dia a dia e a desenvolver competências digitais.</p>
+    <p>Somos uma empresa moçambicana de tecnologia, com sede em Nacala-Porto. Ajudamos empresas e particulares com assistência informática, soluções digitais, sistemas de gestão e formação.</p>
     <div class="actions"><a class="button red" href="#areas">Conhecer as nossas áreas</a></div>
   </div>
-  <div class="hero-panel about-panel">
-    <h2>Transformamos tecnologia em soluções</h2>
-    <p>Começamos por entender o que precisa. Depois, indicamos a solução adequada e ajudamos a pô-la em prática, seja uma reparação, um website, um sistema de gestão ou uma formação.</p>
-  </div>
+  <figure class="hero-photo about-visual">
+    <img src="servico-reparacao.webp" alt="Técnico a trabalhar na manutenção de um computador" width="512" height="300" fetchpriority="high">
+    <figcaption>Transformamos tecnologia em soluções.</figcaption>
+  </figure>
 </div></section>
 <section class="section wrap" id="areas">
   <div class="section-head"><h2>O que fazemos</h2></div>
   <div class="services about-services">
-    <article class="service"><h3>Assistência técnica informática</h3><p>Diagnóstico, reparação e manutenção de computadores. Instalação e configuração de redes, Starlink e câmaras de segurança.</p><div class="card-actions"><a href="./#servicos">Ver serviços técnicos</a><a class="card-action-quote" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20Assist%C3%AAncia%20t%C3%A9cnica%20inform%C3%A1tica." target="_blank" rel="noopener" aria-label="Pedir orçamento para Assistência técnica informática" data-about-contact data-quote-service="Assistência técnica informática">Pedir orçamento</a></div></article>
-    <article class="service"><h3>Soluções digitais</h3><p>Criação de websites, configuração de e-mails corporativos e gestão de redes sociais para empresas.</p><div class="card-actions"><a href="./#servicos">Ver soluções digitais</a><a href="websites.html">Ver modelos de websites</a><a class="card-action-quote" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20Solu%C3%A7%C3%B5es%20digitais." target="_blank" rel="noopener" aria-label="Pedir orçamento para Soluções digitais" data-about-contact data-quote-service="Soluções digitais">Pedir orçamento</a></div></article>
-    <article class="service"><h3>RIGRA ERP</h3><p>Sistema integrado de gestão com nove módulos, da gestão comercial e contabilidade à frota, restauração e clínica.</p><div class="card-actions"><a href="erp.html">Conhecer os nove módulos</a><a class="card-action-quote" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20RIGRA%20ERP." target="_blank" rel="noopener" aria-label="Pedir orçamento para RIGRA ERP" data-about-contact data-quote-service="RIGRA ERP">Pedir orçamento</a></div></article>
-    <article class="service"><h3>RIGRA Academy</h3><p>Aulas práticas de informática ao domicílio em Nacala-Porto, com conteúdos adaptados ao seu nível e aos seus objectivos.</p><div class="card-actions"><a href="./#aulas">Ver as opções de formação</a><a class="card-action-quote" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20RIGRA%20Academy." target="_blank" rel="noopener" aria-label="Pedir orçamento para RIGRA Academy" data-about-contact data-quote-service="RIGRA Academy">Pedir orçamento</a></div></article>
+    <article class="service about-service">
+      <img class="about-service-photo" src="servico-reparacao.webp" alt="" loading="lazy" decoding="async">
+      <div class="about-service-copy"><h3>Assistência técnica informática</h3><p>Diagnóstico, reparação e manutenção de computadores. Instalação e configuração de redes, Starlink e câmaras de segurança.</p><div class="card-actions"><a href="solucoes/support/">Ver serviços técnicos</a></div></div>
+    </article>
+    <article class="service about-service">
+      <img class="about-service-photo" src="servico-websites.webp" alt="" loading="lazy" decoding="async">
+      <div class="about-service-copy"><h3>Soluções digitais</h3><p>Criação de websites, configuração de e-mails corporativos e gestão de redes sociais para empresas.</p><div class="card-actions"><a href="modelos/">Ver modelos de websites</a></div></div>
+    </article>
+    <article class="service about-service">
+      <img class="about-service-photo" src="rigra-erp-dashboard.jpg" alt="" loading="lazy" decoding="async">
+      <div class="about-service-copy"><h3>RIGRA ERP</h3><p>Sistema integrado de gestão com nove módulos, da gestão comercial e contabilidade à frota, restauração e clínica.</p><div class="card-actions"><a href="erp.html#modulos">Conhecer os nove módulos</a></div></div>
+    </article>
+    <article class="service about-service">
+      <img class="about-service-photo" src="servico-aulas.webp" alt="" loading="lazy" decoding="async">
+      <div class="about-service-copy"><h3>RIGRA Academy</h3><p>Aulas práticas de informática ao domicílio em Nacala-Porto, com conteúdos adaptados ao seu nível e aos seus objectivos.</p><div class="card-actions"><a href="./#aulas">Ver as opções de formação</a></div></div>
+    </article>
   </div>
+  <div class="actions about-services-cta"><a class="button red" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener" data-about-contact data-quote-service="Contacto geral">Pedir orçamento</a></div>
 </section>
 <section class="section wrap about-purpose" aria-labelledby="about-purpose-title">
   <h2 id="about-purpose-title">Missão e visão</h2>
