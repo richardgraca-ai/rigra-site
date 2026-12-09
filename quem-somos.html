@@ -177,6 +177,36 @@ header.is-scrolled { background-color: #111115e3; }
   .about-services .about-service { grid-template-columns: 1fr; }
   .about-service-photo { height: 8rem; min-height: 0; }
 }
+
+.about-steps li::before { right: auto; left: 3.65rem; top: 1.85rem; }
+.about-steps { gap: clamp(.9rem, 2vw, 1.45rem); }
+.about-steps p { line-height: 1.55; }
+.about-process.section { padding-block-end: clamp(1.75rem, 3vw, 2.5rem); }
+#demonstracoes.section { padding-block-start: clamp(1.8rem, 3.2vw, 2.6rem); }
+#demonstracoes .service { padding: 0; overflow: hidden; }
+#demonstracoes .service > img {
+  width: 100%;
+  aspect-ratio: 1.85;
+  margin: 0;
+  border-radius: 0;
+}
+#demonstracoes .service:last-child > img {
+  object-fit: contain;
+  background: #eeeef3;
+}
+.about-example-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1rem, 2vw, 1.45rem);
+}
+@media (max-width: 960px) {
+  .about-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 540px) {
+  .about-steps { grid-template-columns: 1fr; }
+}
 </style>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -232,7 +262,6 @@ gtag('config', 'G-GQ581GVFDG');
       <div class="about-service-copy"><h3>RIGRA Academy</h3><p>Aulas práticas de informática ao domicílio em Nacala-Porto, com conteúdos adaptados ao seu nível e aos seus objectivos.</p><div class="card-actions"><a href="./#aulas">Ver as opções de formação</a></div></div>
     </article>
   </div>
-  <div class="actions about-services-cta"><a class="button red" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener" data-about-contact data-quote-service="Contacto geral">Pedir orçamento</a></div>
 </section>
 <section class="section wrap about-purpose" aria-labelledby="about-purpose-title">
   <h2 id="about-purpose-title">Missão e visão</h2>
@@ -248,9 +277,10 @@ gtag('config', 'G-GQ581GVFDG');
 <section class="section wrap" id="demonstracoes">
   <div class="section-head"><h2>Veja o que desenvolvemos</h2><p>Explore os modelos de websites e veja capturas do nosso sistema de gestão.</p></div>
   <div class="about-examples">
-    <article class="service"><img src="servico-websites.webp" alt="" width="512" height="300" loading="lazy" decoding="async"><h3>Modelos de websites</h3><p>Experimente três demonstrações navegáveis: site institucional, catálogo online e landing page.</p><div class="card-actions"><a href="websites.html#modelos">Explorar modelos</a></div></article>
-    <article class="service"><img src="rigra-erp-dashboard.jpg" alt="Dashboard de frota do RIGRA ERP com dados de demonstração" width="766" height="372" loading="lazy" decoding="async"><h3>RIGRA ERP em funcionamento</h3><p>Veja exemplos de facturação, ponto de venda e gestão de frota com dados de demonstração.</p><div class="card-actions"><a href="erp.html#demonstracao">Ver capturas do ERP</a></div></article>
+    <article class="service"><img src="servico-websites.webp" alt="" width="512" height="300" loading="lazy" decoding="async"><div class="about-example-copy"><h3>Modelos de websites</h3><p>Experimente três demonstrações navegáveis: site institucional, catálogo online e landing page.</p><div class="card-actions"><a href="websites.html#modelos">Explorar modelos</a></div></div></article>
+    <article class="service"><img src="rigra-erp-venda.jpg" alt="Documento de venda a dinheiro do RIGRA ERP" width="681" height="372" loading="lazy" decoding="async"><div class="about-example-copy"><h3>RIGRA ERP em funcionamento</h3><p>Veja exemplos de facturação, ponto de venda e gestão de frota com dados de demonstração.</p><div class="card-actions"><a href="erp.html#demonstracao">Ver capturas do ERP</a></div></div></article>
   </div>
+  <div class="actions about-services-cta"><a class="button red" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener" data-about-contact data-quote-service="Contacto geral">Pedir orçamento</a></div>
 </section>
 <section class="section about-contact" id="contactos"><div class="wrap">
   <div class="section-head"><h2>Fale com a RIGRA</h2><p>Conte-nos o que pretende resolver e ajudamos a escolher o serviço adequado.</p></div>
