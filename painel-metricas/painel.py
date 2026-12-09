@@ -130,7 +130,7 @@ def dashboard(service, days):
 
 class Handler(BaseHTTPRequestHandler):
     def local_host(self):
-        return self.headers.get("Host") in ("127.0.0.1:8765", "localhost:8765")
+        return self.headers.get("Host") in ("127.0.0.1:8876", "localhost:8876")
 
     def reply(self, body, content_type="text/html; charset=utf-8"):
         self.send_response(200)
@@ -188,5 +188,5 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
 
 if __name__ == "__main__":
-    print("Painel RIGRA disponível em http://127.0.0.1:8765", flush=True)
-    ThreadingHTTPServer(("127.0.0.1", 8765), Handler).serve_forever()
+    print("Painel RIGRA disponível em http://127.0.0.1:8876", flush=True)
+    ThreadingHTTPServer(("127.0.0.1", 8876), Handler).serve_forever()
