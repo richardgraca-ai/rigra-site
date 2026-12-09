@@ -2,7 +2,7 @@
 
 O painel corre apenas no computador onde for iniciado, no endereço http://127.0.0.1:8765.
 
-Em PowerShell, execute `python painel.py`. O registo manual e a exportação CSV funcionam desde o primeiro arranque. No Windows, os dados ficam em `%LOCALAPPDATA%\RIGRA\Metricas\pedidos.sqlite3`.
+Em PowerShell, execute `python painel.py`. O registo manual e a exportação CSV funcionam desde o primeiro arranque. No Windows, os dados ficam em `dados\pedidos.sqlite3`.
 
 ## Ligar o Google Analytics
 
