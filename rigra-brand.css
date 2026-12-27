@@ -256,3 +256,64 @@ header .web-nav-links a:is(:hover, :focus-visible, [aria-current="page"]) {
 @media (max-width: 380px) {
   .rigra-inner .hero h1 { font-size: clamp(2rem, 11vw, 2.65rem); }
 }
+
+/* Identidade editorial das páginas institucionais */
+.rigra-inner .hero,
+.contact-intro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at top right,#f8e4e6,transparent 58%), #f5f5f6;
+}
+.rigra-inner .hero::before,
+.contact-intro::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: min(47vw,42rem);
+  background: url("assets/brand/rigra-simbolo.png") center right / contain no-repeat;
+  filter: grayscale(1);
+  opacity: .045;
+  pointer-events: none;
+}
+.rigra-inner .hero h1,
+.contact-intro h1 {
+  font-weight: 750;
+  letter-spacing: -.045em;
+  line-height: 1.03;
+}
+.rigra-inner .hero h1 em { color: var(--rigra-red-dark); }
+#navigation a, header .web-nav-links a {
+  min-height: 44px;
+  align-content: center;
+}
+header .web-nav-links { justify-content: flex-end; }
+.rigra-package {
+  display: grid;
+  grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
+  align-items: center;
+  gap: clamp(1.25rem,4vw,3.75rem);
+  margin-block: clamp(1.5rem,4vw,3.5rem);
+  padding: clamp(1.25rem,4vw,3.5rem);
+  border-radius: 13px;
+  background: linear-gradient(118deg,#111 40%,#201719 100%);
+  color: white;
+}
+.rigra-package h2 em { color: #ff626b; font-style: normal; }
+.rigra-package p { color: #eee; margin: .85rem 0 1.25rem; max-width: 42ch; }
+.rigra-package-photo {
+  padding: clamp(.32rem,.9vw,.7rem);
+  background: linear-gradient(135deg,#e30613,#850009);
+  border-radius: 18px;
+}
+.rigra-package-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 11px;
+}
+@media (max-width: 760px) {
+  header .web-nav-links { justify-content: flex-start; }
+  .rigra-package { grid-template-columns: minmax(0,1fr); }
+}
