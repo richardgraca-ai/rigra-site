@@ -252,6 +252,46 @@ header.is-scrolled { background-color: #111115e3; }
   .home-landing:hover::before{animation:home-offer-sweep .85s ease-out both}
   @keyframes home-offer-sweep{0%{opacity:0;background-position:100% 50%}20%,75%{opacity:1}100%{opacity:0;background-position:0 50%}}
 }
+
+.industry-section {
+  background: #f2f3f5;
+  border-block: 1px solid #e1e3e6;
+}
+.industry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.industry-grid > li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1rem, 2.6vw, 1.8rem);
+  border: 1px solid #e1e3e6;
+  border-top: 3px solid var(--red);
+  border-radius: 13px;
+  background: white;
+}
+.industry-grid p {
+  margin: .65rem 0 .5rem;
+  color: var(--muted);
+}
+.industry-grid a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  color: #b4000b;
+  font-weight: 700;
+  text-underline-offset: .22em;
+}
+.industry-grid a:hover { color: var(--ink); }
+@media (max-width: 650px) {
+  .industry-grid { grid-template-columns: minmax(0, 1fr); }
+}
 </style>
 <link rel="canonical" href="https://rigra.co.mz/">
 <meta property="og:type" content="website">
@@ -310,6 +350,41 @@ header.is-scrolled { background-color: #111115e3; }
 <section class="section wrap" id="servicos"><div class="section-head"><p class="eyebrow">SERVIÇOS RIGRA</p><h2>O que podemos fazer por si</h2><p>Explore as áreas de formação, assistência técnica e tecnologia para empresas.</p></div>
 <div class="filters" role="group" aria-label="Filtrar serviços"><button type="button" data-filter="todos" aria-pressed="true">Todos</button><button type="button" data-filter="digital" aria-pressed="false">Soluções digitais</button><button type="button" data-filter="infra" aria-pressed="false">Suporte e instalações</button><button type="button" data-filter="formacao" aria-pressed="false">Formação</button></div>
 <div class="services" id="service-list"></div><p class="extra">Tem outro pedido relacionado com informática? <a href="#contactos">Fale com a RIGRA</a>.</p></section>
+
+<section class="section industry-section" id="sectores" aria-labelledby="sectores-titulo">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="sectores-titulo">Soluções para o seu sector</h2>
+      <p>Veja como a RIGRA pode ajudar nas tarefas do dia a dia do seu negócio.</p>
+    </div>
+    <ul class="industry-grid">
+      <li>
+        <h3>Comércio</h3>
+        <p>Registe vendas no ponto de venda, acompanhe o stock e apresente os seus produtos online.</p>
+        <a href="erp.html#pos">Ver ponto de venda <span aria-hidden="true">↗</span></a>
+        <a href="websites.html#precos">Ver catálogo online <span aria-hidden="true">↗</span></a>
+      </li>
+      <li>
+        <h3>Restauração e alojamento</h3>
+        <p>Organize pedidos de mesa e cozinha, acompanhe reservas e consulte a ocupação dos quartos.</p>
+        <a href="erp.html#restauracao">Ver gestão de restauração <span aria-hidden="true">↗</span></a>
+        <a href="erp.html#acomodacao">Ver gestão de alojamento <span aria-hidden="true">↗</span></a>
+      </li>
+      <li>
+        <h3>Transportes e logística</h3>
+        <p>Acompanhe viaturas, abastecimentos e manutenções num só sistema.</p>
+        <a href="erp.html#frota">Ver gestão de frota <span aria-hidden="true">↗</span></a>
+      </li>
+      <li>
+        <h3>Empresas de serviços</h3>
+        <p>Apresente os seus serviços num website, comunique com e-mail profissional e organize a sua presença digital.</p>
+        <a href="websites.html">Ver criação de websites <span aria-hidden="true">↗</span></a>
+        <a href="solucoes/mail/">Ver e-mails corporativos <span aria-hidden="true">↗</span></a>
+        <a href="solucoes/digital/">Ver gestão digital <span aria-hidden="true">↗</span></a>
+      </li>
+    </ul>
+  </div>
+</section>
 <section class="section wrap registration" id="assistencia">
   <div class="assist-visual">
     <p class="eyebrow">ASSISTÊNCIA TÉCNICA</p>
