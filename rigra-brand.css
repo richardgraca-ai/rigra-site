@@ -317,3 +317,52 @@ header .web-nav-links { justify-content: flex-end; }
   header .web-nav-links { justify-content: flex-start; }
   .rigra-package { grid-template-columns: minmax(0,1fr); }
 }
+
+/* Direcção de arte RIGRA: superfícies neutras e ênfase editorial. */
+:root {
+  --rigra-gray: #f4f4f5;
+  --rigra-line: #e2e2e5;
+  --rigra-editorial-red: #cb0010;
+}
+.rigra-hero.hero,
+.rigra-inner .hero,
+.contact-intro {
+  background: linear-gradient(125deg, #fff 35%, var(--rigra-gray) 100%);
+}
+.rigra-hero::before,
+.rigra-inner .hero::before,
+.contact-intro::before { opacity: .035; }
+.rigra-hero h1,
+.rigra-inner .hero h1,
+.contact-intro h1 {
+  font-weight: 800;
+  letter-spacing: -.045em;
+  line-height: 1.04;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.rigra-hero h1 em,
+.rigra-inner .hero h1 em {
+  color: var(--rigra-editorial-red);
+  font-style: normal;
+}
+.rigra-hero .hero-copy > p:not(.eyebrow),
+.rigra-inner .hero .hero-copy > p:not(.eyebrow),
+.contact-intro p { line-height: 1.58; }
+body .button.red { background-color: var(--rigra-editorial-red); border-color: var(--rigra-editorial-red); }
+body .button.red:is(:hover,:focus-visible) { background-color: var(--rigra-red-dark); border-color: var(--rigra-red-dark); }
+.rigra-inner .hero :is(img, .erp-module-panel, .showcase-feature),
+.rigra-hero .hero-window {
+  box-shadow: 0 9px 25px #11111114;
+}
+.rigra-hero .hero-window img,
+.rigra-inner .hero .hero-photo img { box-shadow: none; }
+.rigra-package { background: #171719; }
+.rigra-package-photo { background: var(--rigra-editorial-red); }
+.rigra-package h2 em { color: #ff6871; }
+@media (max-width: 400px) {
+  .rigra-hero h1, .rigra-inner .hero h1, .contact-intro h1 {
+    font-size: clamp(2.05rem, 10vw, 2.65rem);
+    letter-spacing: -.035em;
+  }
+}
