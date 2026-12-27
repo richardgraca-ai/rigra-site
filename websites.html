@@ -129,6 +129,17 @@ gtag('config', 'G-GQ581GVFDG');
   padding-block: clamp(1.35rem, 3vw, 2.65rem) clamp(1.8rem, 4vw, 3.25rem);
 }
 .web-hero .hero-grid { gap: clamp(1.4rem, 4vw, 3rem); }
+@media (min-width: 761px) {
+  .rigra-inner .web-hero .hero-grid {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+    column-gap: clamp(1rem, 2vw, 1.75rem);
+  }
+  .web-hero .hero-grid .web-hero-art { justify-self: start; }
+  .rigra-inner .web-hero .web-hero-art img {
+    object-position: left center;
+    max-height: min(37rem, 72vh);
+  }
+}
 .web-hero .hero-copy { min-width: 0; }
 .web-hero .hero-copy h1 { font-size: clamp(2.5rem, 5.8vw, 5.35rem); }
 .web-hero .web-hero-art {
