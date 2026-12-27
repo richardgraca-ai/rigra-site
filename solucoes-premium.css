@@ -1,0 +1,155 @@
+/* Direcção editorial exclusiva da página Soluções. */
+.solucoes-premium {
+  --sol-red: #e30613;
+  --sol-red-dark: #b6000e;
+  --sol-ink: #151515;
+  --sol-muted: #53565b;
+  --sol-line: #e3e4e7;
+  color: var(--sol-ink);
+  background: #fff;
+  font-family: 'Exo 2', Arial, sans-serif;
+}
+.solucoes-premium h1, .solucoes-premium h2, .solucoes-premium h3 { margin: 0; }
+.solucoes-premium em { color: var(--sol-red); font-style: normal; }
+.solucoes-premium .sol-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(2.25rem, 4vw, 4rem);
+  background: radial-gradient(ellipse at 98% 12%, #f5e6e7 0%, transparent 50%), linear-gradient(110deg, #fff 10%, #f3f4f5 100%);
+  border-bottom: 1px solid #ececee;
+}
+.solucoes-premium .sol-hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: min(48vw, 45rem);
+  aspect-ratio: 1;
+  inset: auto -12% -58% auto;
+  background: url('assets/brand/rigra-simbolo.png') center / contain no-repeat;
+  opacity: .045;
+  filter: grayscale(1);
+  pointer-events: none;
+}
+.solucoes-premium .sol-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .97fr) minmax(0, 1.03fr);
+  gap: clamp(1.5rem, 3.5vw, 3.5rem);
+  align-items: center;
+}
+.solucoes-premium .sol-hero-copy { min-width: 0; }
+.solucoes-premium .sol-hero h1 {
+  font-size: clamp(2.6rem, 4.65vw, 4.6rem);
+  font-weight: 800;
+  letter-spacing: -.044em;
+  line-height: 1.035;
+  max-width: 15ch;
+  text-wrap: balance;
+}
+.solucoes-premium .sol-hero-copy > p {
+  max-width: 40ch;
+  margin: 1.25rem 0 1.65rem;
+  color: var(--sol-muted);
+  line-height: 1.6;
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+}
+.solucoes-premium .sol-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .8rem;
+  min-height: 48px;
+  padding: .72rem 1.25rem;
+  background: var(--sol-red);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 8px;
+  border: 1px solid var(--sol-red);
+  transition: background .2s, box-shadow .2s;
+}
+.solucoes-premium .sol-primary:hover { color: #fff; background: var(--sol-red-dark); border-color: var(--sol-red-dark); box-shadow: 0 6px 20px #b6000e20; }
+.solucoes-premium .sol-hero-media {
+  margin: 0;
+  min-width: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #e9e8eb;
+  box-shadow: 0 18px 42px #24212612;
+}
+.solucoes-premium .sol-hero-media img { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; }
+.solucoes-premium .sol-divisions { padding-block: clamp(2.6rem, 5vw, 5rem); scroll-margin-top: 0; }
+.solucoes-premium .sol-section-heading {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 1.5rem;
+  align-items: end;
+  margin-bottom: clamp(1.4rem, 3vw, 2.4rem);
+}
+.solucoes-premium .sol-section-heading h2 { font-size: clamp(2.1rem, 3.5vw, 3.45rem); font-weight: 800; letter-spacing: -.038em; line-height: 1.08; }
+.solucoes-premium .sol-section-heading > p { color: var(--sol-muted); font-size: 1.06rem; line-height: 1.6; max-width: 35ch; margin: 0 0 .1rem; }
+.solucoes-premium .sol-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.9rem, 1.5vw, 1.35rem); align-items: stretch; }
+.solucoes-premium .sol-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--sol-line);
+  background: linear-gradient(180deg, #fff 45%, #fcfcfd 100%);
+  box-shadow: 0 3px 10px #1b161805;
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.solucoes-premium .sol-card:is(:hover,:focus-within) { transform: translateY(-3px); border-color: #dfb3b7; box-shadow: 0 13px 28px #17141612; }
+.solucoes-premium .sol-card-media { background: #f2f3f4; overflow: hidden; aspect-ratio: 16/10; }
+.solucoes-premium .sol-card-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.solucoes-premium .sol-card:hover .sol-card-media img { transform: scale(1.025); }
+.solucoes-premium .sol-card-copy { display: flex; flex-direction: column; align-items: flex-start; flex: 1; min-width: 0; padding: 1.15rem 1.1rem 1.2rem; }
+.solucoes-premium .sol-card h3 { font-size: clamp(1.2rem, 1.55vw, 1.42rem); font-weight: 800; letter-spacing: -.025em; line-height: 1.12; }
+.solucoes-premium .sol-card h3 span { color: var(--sol-red); margin-left: .10em; }
+.solucoes-premium .sol-benefit { margin: .65rem 0 .35rem; color: #232323; font-size: 1rem; line-height: 1.3; font-weight: 650; }
+.solucoes-premium .sol-description { margin: 0 0 1rem; color: var(--sol-muted); font-size: .96rem; line-height: 1.55; }
+.solucoes-premium .sol-status { margin: .65rem 0 0; color: #7a3c43; font-size: .8rem; font-weight: 650; background: #fae8e9; padding: .2rem .5rem; border-radius: 4px; }
+.solucoes-premium .sol-card-link { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: .45rem; align-self: stretch; min-height: 44px; padding-top: .7rem; border-top: 1px solid #e4e4e7; color: var(--sol-red-dark); text-decoration: none; font-size: .91rem; font-weight: 700; }
+.solucoes-premium .sol-card-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.solucoes-premium .sol-arrow { flex: none; font-size: 1.15em; line-height: 1; }
+.solucoes-premium .sol-feature { grid-column: span 2; }
+.solucoes-premium .sol-feature .sol-card-media { aspect-ratio: 2.05; }
+.solucoes-premium .sol-feature .sol-card-copy { padding: clamp(1.25rem, 2vw, 1.65rem); }
+.solucoes-premium .sol-feature h3 { font-size: clamp(1.65rem, 2.4vw, 2.05rem); }
+.solucoes-premium .sol-feature .sol-benefit { font-size: 1.13rem; }
+.solucoes-premium .sol-feature .sol-description { font-size: 1rem; }
+.solucoes-premium .sol-erp .sol-card-media { background: radial-gradient(ellipse at center, #fff, #e9ebee); padding: clamp(.75rem, 2.5vw, 1.75rem); }
+.solucoes-premium .sol-erp .sol-card-media img { object-fit: contain; filter: drop-shadow(0 6px 9px #00000017); }
+.solucoes-premium .sol-contact { margin-top: clamp(1.5rem, 3.5vw, 3rem); display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: clamp(1.2rem, 2.5vw, 2rem); background: linear-gradient(110deg, #f5f5f6, #fdf6f6); border: 1px solid #e8e4e5; border-radius: 12px; }
+.solucoes-premium .sol-contact h3 { font-size: clamp(1.25rem, 2vw, 1.75rem); }
+.solucoes-premium .sol-contact p { color: var(--sol-muted); margin: .45rem 0 0; }
+.solucoes-premium a:focus-visible { outline: 3px solid #99111a; outline-offset: 4px; }
+@media (max-width: 1000px) {
+  .solucoes-premium .sol-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .solucoes-premium .sol-feature { grid-column: span 1; }
+  .solucoes-premium .sol-feature .sol-card-media { aspect-ratio: 16/10; }
+  .solucoes-premium .sol-feature h3 { font-size: 1.5rem; }
+}
+@media (max-width: 760px) {
+  .solucoes-premium .sol-hero-grid, .solucoes-premium .sol-section-heading { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .solucoes-premium .sol-hero h1 { font-size: clamp(2.25rem, 8.1vw, 3.5rem); max-width: 19ch; text-wrap: initial; }
+  .solucoes-premium .sol-hero-copy > p { margin-block: .95rem 1.25rem; }
+  .solucoes-premium .sol-hero-media { width: min(100%, 36rem); margin-inline: auto; border-radius: 12px; }
+  html:has(.solucoes-premium) { scroll-padding-top: 0; }
+  .solucoes-premium .sol-section-heading > p { margin: 0; }
+  .solucoes-premium .sol-contact { align-items: flex-start; }
+}
+@media (max-width: 520px) {
+  .solucoes-premium .sol-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .solucoes-premium .sol-card-media, .solucoes-premium .sol-feature .sol-card-media { aspect-ratio: 16/9; }
+  .solucoes-premium .sol-card-copy, .solucoes-premium .sol-feature .sol-card-copy { padding: 1.15rem; }
+  .solucoes-premium .sol-card h3 { font-size: 1.45rem; }
+  .solucoes-premium .sol-card .sol-benefit { font-size: 1.03rem; }
+  .solucoes-premium .sol-description { font-size: 1rem; }
+  .solucoes-premium .sol-card-link { font-size: .98rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .solucoes-premium .sol-card, .solucoes-premium .sol-card-media img, .solucoes-premium .sol-primary { transition: none; }
+  .solucoes-premium .sol-card:is(:hover,:focus-within), .solucoes-premium .sol-card:hover .sol-card-media img { transform: none; }
+}
