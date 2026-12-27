@@ -375,18 +375,6 @@ header.is-scrolled { background-color: #111115e3; }
 .rigra-orbit-chart i { flex: 1; height: 37%; border-radius: 2px; background: currentColor; }
 .rigra-orbit-chart i:nth-child(2) { height: 66%; }
 .rigra-orbit-chart i:nth-child(3) { height: 100%; }
-.rigra-orbit-toggle {
-  position: absolute;
-  z-index: 1;
-  right: .25rem;
-  bottom: 0;
-  min-height: 44px;
-  padding: .35rem .65rem;
-  color: var(--ink);
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-}
 @supports (offset-path: ellipse(1px 1px)) {
   @media (prefers-reduced-motion: no-preference) {
     .rigra-hero-portrait.orbit-ready .rigra-orbit-icon {
@@ -395,15 +383,11 @@ header.is-scrolled { background-color: #111115e3; }
       offset-rotate: 0deg;
       animation: rigra-orbit 22s linear infinite;
     }
-    .rigra-hero-portrait.orbit-paused .rigra-orbit-icon { animation-play-state: paused; }
     @keyframes rigra-orbit {
       from { offset-distance: var(--orbit-start); }
       to { offset-distance: var(--orbit-end); }
     }
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .rigra-orbit-toggle { display: none; }
 }
 </style>
 <link rel="canonical" href="https://rigra.co.mz/">
@@ -443,14 +427,13 @@ header.is-scrolled { background-color: #111115e3; }
       <a class="button outline" href="#assistencia">Pedir assistência técnica</a>
     </div>
   </div>
-  <figure class="rigra-hero-portrait">
+  <figure class="rigra-hero-portrait orbit-ready">
     <img src="assets/brand/rigra-hero-retrato.png" alt="Profissional a trabalhar num portátil" width="1448" height="1086" fetchpriority="high" decoding="async">
     <div class="rigra-portrait-orbit" aria-hidden="true">
       <span class="rigra-orbit-icon rigra-orbit-web"><span></span></span>
       <span class="rigra-orbit-icon rigra-orbit-mail"><span></span></span>
       <span class="rigra-orbit-icon rigra-orbit-chart"><span><i></i><i></i><i></i></span></span>
     </div>
-    <button class="rigra-orbit-toggle" type="button" hidden>Pausar animação</button>
   </figure>
 </div>
 <div class="wrap hero-service-links" role="group" aria-label="Soluções RIGRA">
@@ -633,19 +616,5 @@ if(refreshLandingPrice())promoTimer=setInterval(refreshLandingPrice,1000);
 window.addEventListener('pageshow',refreshLandingPrice);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshLandingPrice();});
 for(const link of landingQuotes)link.addEventListener('click',refreshLandingPrice);
-</script><script>
-{
-  const portrait = document.querySelector('.rigra-hero-portrait');
-  const toggle = portrait.querySelector('.rigra-orbit-toggle');
-  if (CSS.supports('offset-path', 'ellipse(1px 1px)')) {
-    portrait.classList.add('orbit-ready');
-    toggle.hidden = false;
-    toggle.addEventListener('click', () => {
-      const paused = portrait.classList.toggle('orbit-paused');
-      toggle.textContent = paused ? 'Retomar animação' : 'Pausar animação';
-    });
-  }
-}
-</script>
-</body></html>
+</script></body></html>
 
