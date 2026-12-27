@@ -1,4 +1,4 @@
-/* RIGRA Design System — home preview | Exo 2, editorial, light-led */
+/* RIGRA Design System — identidade do site | Exo 2 */
 @font-face {
   font-family: "Exo 2";
   src: url("assets/fonts/Exo2-variable.woff2") format("woff2");
@@ -200,3 +200,72 @@ label {font-weight:600}
 @media(min-width:761px) and (max-width:850px){.hero-showcase{aspect-ratio:1.02}.hero-window-mail{bottom:4%}}
 @media(max-width:760px){.hero-showcase{aspect-ratio:1.05}.hero-window-web{bottom:0}.hero-window-mail{bottom:4%}}
 @media(max-width:380px){.hero-showcase{aspect-ratio:.98}}
+
+/* Navegação e apresentação das páginas internas */
+header .web-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem 1.25rem;
+  min-height: 82px;
+  padding-block: .45rem;
+}
+header .web-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem .35rem;
+}
+header .web-nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .45rem .65rem;
+  border-radius: 6px;
+  color: #303235;
+  font-size: .93rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+header .web-nav-links a:is(:hover, :focus-visible, [aria-current="page"]) {
+  background: #FDE8E9;
+  color: var(--rigra-red-dark);
+}
+.rigra-inner .hero {
+  color: var(--rigra-ink);
+  background: radial-gradient(ellipse at 95% 5%, #FBE4E7 0%, transparent 52%), var(--rigra-gray);
+}
+.rigra-inner .hero h1 em,
+.rigra-inner .hero .eyebrow { color: var(--rigra-red-dark); }
+.rigra-inner .hero .hero-copy > p:not(.eyebrow) { color: var(--rigra-muted); }
+.rigra-inner .hero .button.outline {
+  color: var(--rigra-ink);
+  border-color: #A9ADB2;
+  background: white;
+}
+.rigra-inner .hero .button.outline:hover {
+  color: var(--rigra-red-dark);
+  border-color: currentColor;
+}
+.rigra-inner .hero .landing-offer {
+  color: var(--rigra-ink);
+  background: #fff;
+  border-left-color: var(--rigra-red);
+}
+.rigra-inner .hero .landing-label,
+.rigra-inner .hero .landing-deadline,
+.rigra-inner .hero .landing-price del { color: var(--rigra-muted); }
+.rigra-inner .hero .landing-countdown > span { border-color: var(--rigra-line); }
+.rigra-inner .hero :is(.erp-module-panel, .showcase-feature) { color: white; }
+.rigra-inner .erp-hero .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+.rigra-inner .hero h1 { overflow-wrap: anywhere; }
+.rigra-inner .site-footer .footer-link span { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .rigra-inner .erp-hero .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .rigra-inner:has(header .web-nav) > header { position: static; }
+  header .web-nav { align-items: flex-start; }
+  header .web-nav-links { flex: 1 1 100%; }
+  header .web-nav-links a { padding-inline: .55rem; }
+}
+@media (max-width: 380px) {
+  .rigra-inner .hero h1 { font-size: clamp(2rem, 11vw, 2.65rem); }
+}
