@@ -45,7 +45,7 @@ header .menu {color:#111;background:#fff;border-color:#D5D5D6}
 header .nav-cta {white-space:nowrap}
 header .brand .mark img,header .brand:is(:hover,:focus-visible) .mark img {transform:none;filter:none}
 .hero.rigra-hero {isolation:isolate;color:#111;overflow:hidden;position:relative;padding:clamp(3.2rem,6.5vw,6.75rem) 0 0;background:radial-gradient(ellipse at 89% 83%,#ead9dc 0%,transparent 46%),linear-gradient(118deg,#fff 18%,#F6F7F8 70%,#EDEEF0)}
-.rigra-hero::before {content:"";position:absolute;z-index:-1;width:min(58vw,880px);aspect-ratio:1;right:-12vw;top:-9%;background:url("assets/brand/rigra-simbolo.png") center/contain no-repeat;opacity:.075;filter:grayscale(100%);mix-blend-mode:multiply;pointer-events:none}
+.rigra-hero::before {content:"";position:absolute;z-index:-1;width:min(58vw,880px);aspect-ratio:1;right:-12vw;top:-9%;background:url("assets/brand/rigra-simbolo.png") center/contain no-repeat;opacity:.045;filter:grayscale(100%);mix-blend-mode:multiply;pointer-events:none}
 .rigra-hero .hero-grid {grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);column-gap:clamp(2rem,5vw,5rem);align-items:center}
 .rigra-hero .hero-copy {position:relative;z-index:2}
 .rigra-hero .eyebrow {color:#B4000B;margin-bottom:1.1rem}
@@ -56,12 +56,11 @@ header .brand .mark img,header .brand:is(:hover,:focus-visible) .mark img {trans
 .rigra-hero .actions .button {gap:.7rem;min-height:50px;padding:.7rem 1.15rem}
 .rigra-hero .button.outline {color:#202020;border:1px solid #BFC2C6;background:#ffffffba}
 .rigra-hero .button.outline:hover {background:#fff;border-color:#E30613;color:#B4000B}
-.hero-showcase {position:relative;aspect-ratio:1.15;min-width:0;isolation:isolate;animation:appear .65s .07s both}
-.showcase-platform {position:absolute;z-index:-1;inset:auto 0 3% 4%;height:22%;border-radius:50%;background:radial-gradient(ellipse,#6c575a3b,transparent 70%);filter:blur(14px)}
-.hero-window {display:block;position:absolute;background:#fff;border:1px solid #d7d9dc;border-radius:13px;overflow:hidden;text-decoration:none;color:#111;box-shadow:0 16px 34px #21212820,0 2px 7px #0000000c;transition:transform .3s,box-shadow .3s}
+.hero-showcase {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.65rem,1.4vw,1.15rem);min-width:0;animation:appear .65s .07s both}
+.hero-window {display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #d7d9dc;border-radius:13px;overflow:hidden;text-decoration:none;color:#111;box-shadow:0 16px 34px #21212820,0 2px 7px #0000000c;transition:transform .3s,box-shadow .3s}
 .hero-window:hover {transform:translateY(-5px);box-shadow:0 20px 38px #21212830}
 .hero-window:focus-visible {outline-offset:5px}
-.hero-window-main {width:85%;left:1.5%;top:2%;z-index:2}
+.hero-window-main {grid-column:1 / -1}
 .window-title {display:flex;align-items:center;justify-content:space-between;padding:.65rem .8rem;border-bottom:1px solid #EDEDEF;font-size:clamp(.75rem,1.2vw,.96rem);letter-spacing:.04em}
 .window-title em {font-style:normal;color:var(--red)}
 .window-dots {display:flex;gap:4px}
@@ -70,10 +69,8 @@ header .brand .mark img,header .brand:is(:hover,:focus-visible) .mark img {trans
 .window-arrow {color:#B4000B;font-size:1.1rem;line-height:1}
 .hero-window img {display:block;width:100%;height:auto;object-fit:cover}
 .hero-window-main img {aspect-ratio:766/372}
-.window-caption {display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.65rem .85rem;font-size:clamp(.72rem,1.05vw,.95rem);line-height:1.25}
+.window-caption {display:flex;flex:1;justify-content:space-between;align-items:center;gap:.5rem;padding:.65rem .85rem;font-size:clamp(.72rem,1.05vw,.95rem);line-height:1.25}
 .window-caption>span {color:#B4000B;font-size:.8em;font-weight:600}
-.hero-window-web {left:0;bottom:4%;width:45%;z-index:3}
-.hero-window-mail {right:0;bottom:11%;width:47%;z-index:4}
 .hero-window-web img,.hero-window-mail img {aspect-ratio:1.92;object-fit:cover}
 .hero-service-links {position:relative;margin-top:clamp(2.5rem,5vw,4.5rem);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #11111119}
 .hero-service-links a {display:flex;justify-content:center;align-items:center;text-align:center;text-decoration:none;font-size:.94rem;font-weight:650;padding:1.05rem .65rem;line-height:1.25;color:#323437}
@@ -147,10 +144,6 @@ label {font-weight:600}
 @media(max-width:850px){
   .rigra-hero .hero-grid{gap:2rem;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .rigra-hero h1{font-size:clamp(2.5rem,5.6vw,4rem)}
-  .hero-showcase{aspect-ratio:1.04}
-  .hero-window-main{width:90%}
-  .hero-window-web{bottom:1%;width:49%}
-  .hero-window-mail{bottom:9%;width:49%}
   #oferta-landing .actions {grid-column:auto}
 }
 @media(max-width:760px){
@@ -159,11 +152,8 @@ label {font-weight:600}
   .rigra-hero.rigra-hero{padding-top:2.75rem}
   .rigra-hero h1{font-size:clamp(3rem,9vw,4.3rem)}
   .desktop-break{display:none}
-  .hero-showcase{width:min(100%,570px);margin:0 auto;aspect-ratio:1.26}
-  .hero-window-main{width:85%;left:2%;top:0}
-  .hero-window-web{bottom:0;width:45%}
-  .hero-window-mail{bottom:7%;width:47%}
-  .rigra-hero::before{right:-30%;top:15%;width:95vw;opacity:.05}
+  .hero-showcase{width:min(100%,570px);margin-inline:auto}
+  .rigra-hero::before{right:-30%;top:15%;width:95vw;opacity:.035}
   .hero-service-links{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:2rem}
   .hero-service-links a:nth-child(3){border-left:0}
   .hero-service-links a:nth-child(n+3){border-top:1px solid #11111119}
@@ -193,13 +183,10 @@ label {font-weight:600}
   .site-footer .footer-contacts .footer-contact-icons{display:grid;grid-template-columns:1fr}
   .site-footer .footer-social-icons{justify-content:flex-start}
 }
-@media(max-width:380px){.rigra-hero h1{font-size:2.7rem}.rigra-hero .actions .button{width:100%}.hero-showcase{aspect-ratio:1.17}.window-caption>span{font-size:.72em}#oferta-landing .actions{grid-template-columns:1fr}}
+@media(max-width:380px){.rigra-hero h1{font-size:2.7rem}.rigra-hero .actions .button{width:100%}.window-caption>span{font-size:.72em}#oferta-landing .actions{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.hero-showcase,.hero-window{animation:none;transition:none}.hero-window:hover{transform:none}}
 /* Keep the foremost panel captions clear of the floating cards. */
-@media(min-width:851px){.rigra-hero h1{font-size:clamp(3.05rem,4.6vw,4.95rem)}.hero-window-web{bottom:1%}.hero-window-mail{bottom:7%}}
-@media(min-width:761px) and (max-width:850px){.hero-showcase{aspect-ratio:1.02}.hero-window-mail{bottom:4%}}
-@media(max-width:760px){.hero-showcase{aspect-ratio:1.05}.hero-window-web{bottom:0}.hero-window-mail{bottom:4%}}
-@media(max-width:380px){.hero-showcase{aspect-ratio:.98}}
+@media(min-width:851px){.rigra-hero h1{font-size:clamp(3.05rem,4.6vw,4.95rem)}}
 
 /* Navegação e apresentação das páginas internas */
 header .web-nav {
