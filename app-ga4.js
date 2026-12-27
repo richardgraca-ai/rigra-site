@@ -37,12 +37,12 @@ for (const [category,title,description,path,photo] of services) {
  card.innerHTML = '<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="' + path + '"/></svg></span><h3></h3><p></p><a></a>';
  const image = document.createElement('img');
  image.className = 'service-photo';
- image.src = photo === 'reparacao' ? 'servico-reparacao-premium.webp' : 'servico-' + photo + '.webp';
- image.alt = '';
+ image.src = photo === 'gestao' ? 'rigra-erp-pos.jpg' : 'servico-' + photo + '-premium.webp';
+ image.alt = photo === 'gestao' ? 'Interface do RIGRA ERP: ponto de venda e carrinho' : '';
  image.loading = 'lazy';
  image.decoding = 'async';
- image.width = photo === 'reparacao' ? 1200 : 512;
- image.height = photo === 'reparacao' ? 675 : 300;
+ image.width = {gestao:804, websites:1280, reparacao:1200}[photo] || 960;
+ image.height = {gestao:379, websites:720, reparacao:675}[photo] || 540;
  const media = document.createElement('div');
  media.className = 'service-media';
  const copy = document.createElement('div');
