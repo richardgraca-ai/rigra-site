@@ -366,3 +366,46 @@ body .button.red:is(:hover,:focus-visible) { background-color: var(--rigra-red-d
     letter-spacing: -.035em;
   }
 }
+
+/* Faixa de contactos e navegação institucional */
+html:has(.rigra-site-header) { scroll-padding-top: 132px; }
+.rigra-contact-strip { background: #151518; color: #fff; }
+.rigra-contact-strip-inner, .rigra-contact-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.rigra-contact-strip-inner {
+  justify-content: space-between;
+  gap: 0 1rem;
+  min-height: 34px;
+  font-size: .83rem;
+}
+.rigra-contact-tagline { font-weight: 700; letter-spacing: .055em; }
+.rigra-contact-links { gap: 0 clamp(.75rem,2vw,1.5rem); }
+.rigra-contact-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  min-height: 34px;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.rigra-contact-links a:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
+.rigra-contact-links a span { color: #ff878f; }
+.rigra-contact-links a:focus-visible { outline-color: #ff878f; outline-offset: -2px; }
+.rigra-site-header #navigation { margin-inline-start: auto; justify-content: flex-end; }
+.rigra-site-header :is(#navigation,.web-nav-links) a[aria-current="page"] {
+  box-shadow: inset 0 -2px var(--rigra-editorial-red);
+}
+@media(max-width: 760px) {
+  .rigra-contact-tagline { display: none; }
+  .rigra-contact-strip-inner { justify-content: center; }
+  .rigra-contact-links { justify-content: center; }
+}
+@media(max-width: 650px) {
+  .rigra-contact-strip-inner { font-size: .78rem; }
+  .rigra-contact-links a { min-height: 36px; }
+  .rigra-site-header #navigation { margin-inline-start: 0; }
+}
