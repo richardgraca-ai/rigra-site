@@ -292,6 +292,40 @@ header.is-scrolled { background-color: #111115e3; }
 @media (max-width: 650px) {
   .industry-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Abertura inspirada na campanha Tecnologia que Simplifica o Seu Dia. */
+.rigra-hero .rigra-hero-portrait {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--rigra-line);
+  border-radius: clamp(12px,2vw,25px);
+  background: #e9e8eb;
+}
+.rigra-hero-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.rigra-hero .hero-service-links {
+  grid-template-columns: repeat(7,minmax(0,1fr));
+  margin-top: clamp(1.8rem,4vw,3.5rem);
+  gap: 1px;
+  background: var(--rigra-line);
+  border-top: 0;
+}
+.rigra-hero .hero-service-links a {
+  min-height: 52px;
+  border: 0;
+  background: var(--rigra-white);
+}
+.rigra-hero .hero-service-links a:hover { background: #fdf0f1; }
+@media (max-width: 960px) {
+  .rigra-hero .hero-service-links { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
+@media (max-width: 600px) {
+  .rigra-hero .hero-service-links { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
 </style>
 <link rel="canonical" href="https://rigra.co.mz/">
 <meta property="og:type" content="website">
@@ -319,23 +353,14 @@ header.is-scrolled { background-color: #111115e3; }
       <a class="button outline" href="#assistencia">Pedir assistência técnica</a>
     </div>
   </div>
-  <div class="hero-showcase" role="group" aria-label="Soluções RIGRA em destaque">
-    <a class="hero-window hero-window-main" href="erp.html" aria-label="Conhecer o RIGRA ERP">
-      <div class="window-title"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><strong>RIGRA <em>ERP</em></strong><span class="window-arrow" aria-hidden="true">↗</span></div>
-      <img src="rigra-erp-dashboard.jpg" alt="Painel do RIGRA ERP com indicadores de gestão e gráficos" width="766" height="372" fetchpriority="high">
-      <div class="window-caption"><strong>Gestão integrada</strong><span>Conhecer o sistema <span aria-hidden="true">→</span></span></div>
-    </a>
-    <a class="hero-window hero-window-web" href="websites.html">
-      <img src="servico-websites.webp" alt="" width="512" height="300">
-      <div class="window-caption"><strong>Websites</strong><span aria-hidden="true">↗</span></div>
-    </a>
-    <a class="hero-window hero-window-mail" href="solucoes/mail/">
-      <img src="servico-email.webp" alt="" width="512" height="300">
-      <div class="window-caption"><strong>E-mails corporativos</strong><span aria-hidden="true">↗</span></div>
-    </a>
-  </div>
+  <figure class="rigra-hero-portrait">
+    <img src="assets/brand/rigra-tecnologia-hero.png" alt="Profissional a trabalhar num portátil, com símbolos de websites, e-mail e gestão" width="1448" height="1086" fetchpriority="high" decoding="async">
+  </figure>
 </div>
-<div class="wrap hero-service-links" aria-label="Mais soluções">
+<div class="wrap hero-service-links" role="group" aria-label="Soluções RIGRA">
+  <a href="erp.html">RIGRA ERP</a>
+  <a href="websites.html">Websites</a>
+  <a href="solucoes/mail/">E-mails corporativos</a>
   <a href="solucoes/support/">Suporte informático</a>
   <a href="solucoes/digital/">Gestão de redes sociais</a>
   <a href="solucoes/security/">Segurança e CCTV</a>
