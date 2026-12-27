@@ -332,6 +332,79 @@ header.is-scrolled { background-color: #111115e3; }
 @media (max-width: 600px) {
   .rigra-hero .hero-service-links { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+
+.rigra-hero .rigra-hero-portrait { position: relative; }
+.rigra-portrait-orbit { position: absolute; inset: 0; pointer-events: none; }
+.rigra-orbit-icon {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: clamp(29px, 6vw, 58px);
+  aspect-ratio: 1;
+  border: 1px solid #fff;
+  border-radius: 25%;
+  background: linear-gradient(145deg, #fff, #ebe8e9);
+  box-shadow: 0 4px 12px #35151926;
+  color: var(--rigra-editorial-red);
+}
+.rigra-orbit-web { left: 15%; top: 18%; --orbit-start: 56%; --orbit-end: 156%; }
+.rigra-orbit-mail { right: 10%; top: 30%; --orbit-start: 93%; --orbit-end: 193%; }
+.rigra-orbit-chart { left: 12%; top: 58%; --orbit-start: 44%; --orbit-end: 144%; }
+.rigra-orbit-web > span, .rigra-orbit-mail > span {
+  position: relative;
+  width: 56%;
+  height: 43%;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+}
+.rigra-orbit-web > span::after {
+  content: "";
+  position: absolute;
+  top: 25%;
+  inset-inline: 0;
+  border-top: 2px solid currentColor;
+}
+.rigra-orbit-mail > span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  clip-path: polygon(0 12%,50% 58%,100% 12%,100% 28%,50% 75%,0 28%);
+}
+.rigra-orbit-chart > span { display: flex; align-items: end; gap: 12%; width: 56%; height: 48%; }
+.rigra-orbit-chart i { flex: 1; height: 37%; border-radius: 2px; background: currentColor; }
+.rigra-orbit-chart i:nth-child(2) { height: 66%; }
+.rigra-orbit-chart i:nth-child(3) { height: 100%; }
+.rigra-orbit-toggle {
+  position: absolute;
+  z-index: 1;
+  right: .25rem;
+  bottom: 0;
+  min-height: 44px;
+  padding: .35rem .65rem;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+@supports (offset-path: ellipse(1px 1px)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rigra-hero-portrait.orbit-ready .rigra-orbit-icon {
+      inset: 0 auto auto 0;
+      offset-path: ellipse(44% 42% at 50% 48%);
+      offset-rotate: 0deg;
+      animation: rigra-orbit 22s linear infinite;
+    }
+    .rigra-hero-portrait.orbit-paused .rigra-orbit-icon { animation-play-state: paused; }
+    @keyframes rigra-orbit {
+      from { offset-distance: var(--orbit-start); }
+      to { offset-distance: var(--orbit-end); }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rigra-orbit-toggle { display: none; }
+}
 </style>
 <link rel="canonical" href="https://rigra.co.mz/">
 <meta property="og:type" content="website">
@@ -371,7 +444,13 @@ header.is-scrolled { background-color: #111115e3; }
     </div>
   </div>
   <figure class="rigra-hero-portrait">
-    <img src="assets/brand/rigra-tecnologia-hero-transparente.png" alt="Profissional a trabalhar num portátil, com símbolos de websites, e-mail e gestão" width="1448" height="1086" fetchpriority="high" decoding="async">
+    <img src="assets/brand/rigra-hero-retrato.png" alt="Profissional a trabalhar num portátil" width="1448" height="1086" fetchpriority="high" decoding="async">
+    <div class="rigra-portrait-orbit" aria-hidden="true">
+      <span class="rigra-orbit-icon rigra-orbit-web"><span></span></span>
+      <span class="rigra-orbit-icon rigra-orbit-mail"><span></span></span>
+      <span class="rigra-orbit-icon rigra-orbit-chart"><span><i></i><i></i><i></i></span></span>
+    </div>
+    <button class="rigra-orbit-toggle" type="button" hidden>Pausar animação</button>
   </figure>
 </div>
 <div class="wrap hero-service-links" role="group" aria-label="Soluções RIGRA">
@@ -554,5 +633,19 @@ if(refreshLandingPrice())promoTimer=setInterval(refreshLandingPrice,1000);
 window.addEventListener('pageshow',refreshLandingPrice);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshLandingPrice();});
 for(const link of landingQuotes)link.addEventListener('click',refreshLandingPrice);
-</script></body></html>
+</script><script>
+{
+  const portrait = document.querySelector('.rigra-hero-portrait');
+  const toggle = portrait.querySelector('.rigra-orbit-toggle');
+  if (CSS.supports('offset-path', 'ellipse(1px 1px)')) {
+    portrait.classList.add('orbit-ready');
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      const paused = portrait.classList.toggle('orbit-paused');
+      toggle.textContent = paused ? 'Retomar animação' : 'Pausar animação';
+    });
+  }
+}
+</script>
+</body></html>
 
