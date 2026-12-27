@@ -106,7 +106,7 @@
 .solucoes-premium .sol-card:hover .sol-card-media img { transform: scale(1.025); }
 .solucoes-premium .sol-card-copy { display: flex; flex-direction: column; align-items: flex-start; flex: 1; min-width: 0; padding: 1.15rem 1.1rem 1.2rem; }
 .solucoes-premium .sol-card h3 { font-size: clamp(1.2rem, 1.55vw, 1.42rem); font-weight: 800; letter-spacing: -.025em; line-height: 1.12; }
-.solucoes-premium .sol-card h3 span { color: var(--sol-red); }
+.solucoes-premium .sol-card h3 span { color: var(--sol-red); margin-left: .10em; }
 .solucoes-premium .sol-benefit { margin: .65rem 0 .35rem; color: #232323; font-size: 1rem; line-height: 1.3; font-weight: 650; }
 .solucoes-premium .sol-description { margin: 0 0 1rem; color: var(--sol-muted); font-size: .96rem; line-height: 1.55; }
 .solucoes-premium .sol-status { margin: .65rem 0 0; color: #7a3c43; font-size: .8rem; font-weight: 650; background: #fae8e9; padding: .2rem .5rem; border-radius: 4px; }
