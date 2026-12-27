@@ -18,12 +18,12 @@ document.addEventListener('auxclick', event => {
 });
 
 const services = [
- ['infra','Reparação de computadores','Diagnosticamos e reparamos portáteis e computadores de secretária.','M3 4h18v12H3z M7 20h10m-5-4v4 M9 10h6', 'reparacao'],
- ['formacao','Aulas de informática ao domicílio','Aprenda informática em casa com exercícios e apoio individual.','M2 4h20v13H2z M7 21h10m-5-4v4', 'aulas'],
  ['digital','Criação de websites','Criamos sites institucionais, portfólios e páginas comerciais.','M3 4h18v16H3z M3 8h18 M8 13l-2 2 2 2m8-4 2 2-2 2', 'websites'],
+ ['digital','Sistemas de gestão','Organize vendas, stock e clientes com sistemas de gestão.','M3 3h8v8H3z M13 3h8v8h-8z M3 13h8v8H3z M13 13h8v8h-8z', 'gestao'],
  ['digital','E-mails corporativos','Configure e-mails com o domínio da sua empresa.','M2 5h20v14H2z M2 6l10 8L22 6', 'email'],
  ['digital','Gestão de redes sociais','Planeamos conteúdos, criamos publicações e gerimos páginas.','M3 4h18v13H9l-5 4v-4H3z M7 9h10m-10 4h6', 'redes-sociais'],
- ['digital','Sistemas de gestão','Organize vendas, stock e clientes com sistemas de gestão.','M3 3h8v8H3z M13 3h8v8h-8z M3 13h8v8H3z M13 13h8v8h-8z', 'gestao'],
+ ['infra','Reparação de computadores','Diagnosticamos e reparamos portáteis e computadores de secretária.','M3 4h18v12H3z M7 20h10m-5-4v4 M9 10h6', 'reparacao'],
+ ['formacao','Aulas de informática ao domicílio','Aprenda informática em casa com exercícios e apoio individual.','M2 4h20v13H2z M7 21h10m-5-4v4', 'aulas'],
  ['infra','Redes de computadores','Instalamos e mantemos redes por cabo e Wi-Fi.','M9 3h6v5H9z M3 16h6v5H3z M15 16h6v5h-6z M12 8v4m-6 4v-4h12v4', 'redes'],
  ['infra','Instalação de Starlink','Montamos e configuramos a internet por satélite.','M4 4c0 8 6 14 14 14L4 4z M11 14l-3 6m-3 1h10m1-11a4 4 0 0 0-4-4m8 4a8 8 0 0 0-8-8', 'starlink'],
  ['infra','Câmaras de segurança (CCTV)','Instalamos câmaras para casas e empresas.','M3 6h13v11H3z M16 10l5-3v9l-5-3 M7 17v4H3', 'cctv']
@@ -33,21 +33,25 @@ for (const [category,title,description,path,photo] of services) {
  const card = document.createElement('article');
  card.className = 'service';
  card.dataset.category = category;
+ card.dataset.service = photo;
  card.innerHTML = '<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="' + path + '"/></svg></span><h3></h3><p></p><a></a>';
  const image = document.createElement('img');
  image.className = 'service-photo';
- image.src = 'servico-' + photo + '.webp';
- image.alt = '';
+ image.src = photo === 'gestao' ? 'rigra-erp-pos.jpg' : 'servico-' + photo + '-premium.webp';
+ image.alt = photo === 'gestao' ? 'Interface do RIGRA ERP: ponto de venda e carrinho' : '';
  image.loading = 'lazy';
  image.decoding = 'async';
- image.width = 512;
- image.height = 300;
+ image.width = {gestao:804, websites:1280, reparacao:1200}[photo] || 960;
+ image.height = {gestao:379, websites:720, reparacao:675}[photo] || 540;
  const media = document.createElement('div');
  media.className = 'service-media';
  const copy = document.createElement('div');
  copy.className = 'service-photo-copy';
  copy.append(card.querySelector('.icon'), card.querySelector('h3'), card.querySelector('p'));
- media.append(image, copy);
+ const visual = document.createElement('div');
+ visual.className = 'service-visual';
+ visual.append(image);
+ media.append(visual, copy);
  card.prepend(media);
  card.querySelector('h3').textContent = title;
  card.querySelector('p').textContent = description;
@@ -101,6 +105,7 @@ for (const [category,title,description,path,photo] of services) {
 }
 const filters = [...document.querySelectorAll('[data-filter]')];
 for (const filter of filters) filter.addEventListener('click', () => {
+ list.dataset.activeFilter = filter.dataset.filter;
  for (const button of filters) button.setAttribute('aria-pressed', String(button === filter));
  for (const card of list.children) card.hidden = filter.dataset.filter !== 'todos' && card.dataset.category !== filter.dataset.filter;
 });
