@@ -76,3 +76,8 @@ body .site-footer.rigra-footer-v2::before{content:"";position:absolute;top:0;lef
  .rigra-site-header .rigra-contact-links{gap:0 .4rem}
 }
 @media(prefers-reduced-motion:reduce){.rigra-site-header *, .rigra-footer-v2 *{transition:none!important}}
+
+/* Direct contact details in page content follow the same link treatment. */
+body:has(.rigra-site-header) main a:is([href^="tel:"],[href^="mailto:"]){text-decoration:none!important}
+body:has(.rigra-site-header) main a:is([href^="tel:"],[href^="mailto:"]):is(:hover,:focus-visible){text-decoration:none!important}
+body:has(.rigra-site-header) main a:is([href^="tel:"],[href^="mailto:"]):focus-visible{outline:2px solid #e30613;outline-offset:3px;border-radius:3px}
