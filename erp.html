@@ -18,181 +18,6 @@
 <link rel="icon" href="logo.png">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="design.css?v=botoes-compactos">
-<style>
-header .brand .mark, .site-footer .brand .mark { background: transparent; }
-header .brand .mark img, .site-footer .brand .mark img { width: 100%; height: 100%; }
-.erp-hero h1 { max-width: 14ch; }
-.erp-hero h1 em { display: block; }
-.module-index { border: 1px solid #ffffff38; border-radius: 20px; padding: clamp(1rem, 3vw, 2rem); background: #1b191f; }
-.module-index h2 { font-size: 1.24rem; margin-bottom: 1rem; letter-spacing: -.025em; }
-.module-index ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; padding: 0; margin: 0; list-style: none; }
-.module-index a { display: block; height: 100%; padding: .55rem .7rem; border: 1px solid #ffffff25; border-radius: 9px; text-decoration: none; }
-.module-index a:hover, .module-index a:focus-visible { background: #4b2230; border-color: #ffa2ad; }
-.erp-grid { margin-top: 1.65rem; }
-.erp-card { border-top: 3px solid #de9ba6; min-width: 0; }
-.erp-card:target { border-color: var(--red); }
-.erp-card h3 { line-height: 1.15; }
-.erp-card ul { padding-left: 1.15rem; margin: 0 0 1.25rem; }
-.erp-card li + li { margin-top: .35rem; }
-.erp-card li::marker { color: var(--red); }
-.erp-contact { background: #eeeef3; border-top: 1px solid var(--line); }
-.erp-contact .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
-.erp-contact p { margin: .75rem 0 0; color: var(--muted); }
-#navigation { gap: .35rem; }
-#navigation a {
-  display: block;
-  padding: .45rem .7rem;
-  border-radius: 9px;
-  transition: background-color .22s ease, color .22s ease;
-}
-#navigation a:hover, #navigation a:focus-visible {
-  color: #fff;
-  background-color: #56242f;
-  text-decoration: none;
-}
-#navigation a[aria-current] { color: #ffa2ad; text-decoration: none; }
-@media (max-width: 370px) { .module-index ul { grid-template-columns: 1fr; } }
-@media (min-width: 651px) and (max-width: 920px) {
-  #navigation { flex-wrap: wrap; justify-content: flex-end; min-width: 0; }
-  #navigation a { padding-inline: .48rem; }
-}
-.site-footer .footer-grid { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 1.5rem; }
-.site-footer .footer-social { text-align: center; }
-.site-footer .footer-contacts { justify-self: end; }
-.site-footer .footer-link { display: inline-flex; align-items: center; gap: .65rem; min-height: 38px; }
-.site-footer .footer-link svg { color: #ff9ba7; flex: none; }
-.site-footer .footer-contacts address { display: flex; gap: .55rem; font-style: normal; }
-@media (max-width: 680px) {
-  .site-footer .footer-grid { grid-template-columns: 1fr; }
-  .site-footer .footer-social { text-align: left; }
-  .site-footer .footer-contacts { justify-self: start; }
-}
-.footer-social-icons { display: flex; justify-content: center; gap: .55rem; flex-wrap: wrap; }
-.site-footer :is(.footer-social-icons, .footer-contact-icons) .footer-link {
-  width: 44px; height: 44px; justify-content: center;
-  border: 1px solid #ffffff30; border-radius: 50%; background: #ffffff09;
-  transition: background-color .22s ease, border-color .22s ease, transform .22s ease;
-}
-.site-footer :is(.footer-social-icons, .footer-contact-icons) .footer-link:hover,
-.site-footer :is(.footer-social-icons, .footer-contact-icons) .footer-link:focus-visible {
-  background: #551c2b; border-color: #ff9ba7; transform: translateY(-3px);
-}
-@media (max-width: 680px) { .footer-social-icons { justify-content: flex-start; } }
-.site-footer .footer-copyright {
-  margin: 1.5rem auto 0;
-  padding-top: 1rem;
-  border-top: 1px solid #ffffff26;
-  text-align: center;
-  font-size: .875rem;
-}
-.erp-hero .hero-grid { grid-template-columns: 1fr 1.2fr; }
-.erp-preview { margin: 0; min-width: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; color: var(--ink); }
-.erp-preview a { display: block; }
-.erp-preview a:focus-visible { outline-offset: -4px; }
-.erp-preview img { display: block; width: 100%; height: auto; }
-#demonstracao .erp-preview img { aspect-ratio: 1.9; object-fit: contain; background: #f2f1f0; }
-.erp-preview figcaption { padding: .8rem 1rem; }
-.erp-hero .erp-preview { border-color: #ffffff38; background: #1b191f; color: #eee8ef; box-shadow: 0 24px 55px #0005; }
-@media (max-width: 760px) { .erp-hero .hero-grid { grid-template-columns: 1fr; } }
-.site-footer .footer-contact-icons { flex-wrap: wrap; }
-.site-footer .footer-contact-icons .footer-link {
-  width: auto;
-  height: auto;
-  min-height: 44px;
-  padding: .5rem .75rem;
-  border-radius: 12px;
-}
-.site-footer .footer-contact-icons .footer-link span { overflow-wrap: anywhere; }
-header {
-  background-color: #111115;
-  transition: background-color .25s ease;
-}
-header.is-scrolled { background-color: #111115e3; }
-@supports (backdrop-filter: blur(12px)) {
-  header.is-scrolled { background-color: #111115d9; backdrop-filter: blur(12px); }
-}
-.site-footer .footer-contact-icons .footer-link { text-decoration: none; }
-.site-footer .footer-contact-icons .footer-whatsapp {
-  background: #56242f;
-  border-color: #9a5263;
-  font-weight: 700;
-}
-.site-footer .footer-contact-icons .footer-whatsapp:is(:hover, :focus-visible) {
-  background: #743044;
-  border-color: #ff9ba7;
-}
-@media (max-width: 680px) {
-  .site-footer .footer-social { order: 1; }
-  .site-footer .footer-contact-icons { flex-direction: column; align-items: stretch; }
-  .site-footer .footer-contact-icons .footer-link { justify-content: flex-start; }
-}
-.site-footer .footer-contacts .footer-contact-icons { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); align-items: start; }
-.site-footer .footer-contact-icons .footer-whatsapp { grid-column: 1 / -1; justify-self: start; }
-@media (max-width: 680px) {
-  .site-footer .footer-contacts .footer-contact-icons { grid-template-columns: minmax(0, 1fr); }
-  .site-footer .footer-contact-icons .footer-whatsapp { justify-self: stretch; }
-}
-html { scroll-padding-top: calc(var(--erp-header-height, 84px) + 16px); }
-@media (min-width: 761px) {
-  .module-index ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-.module-index a { overflow-wrap: anywhere; }
-.erp-hero .hero-grid { align-items: center; }
-.erp-module-panel {
-  padding: clamp(1rem, 2.8vw, 2rem);
-  background: radial-gradient(ellipse at top right, #542732, transparent 70%), #1b191f;
-  box-shadow: 0 24px 55px #0005;
-}
-.erp-panel-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; margin-bottom: 1rem; }
-.erp-panel-heading h2 { margin: 0; }
-.erp-panel-heading span { color: #ffabb6; font-size: .875rem; }
-.erp-module-panel a {
-  display: flex; align-items: center;
-  min-height: 58px;
-  background: #ffffff0a;
-  font-weight: 650;
-  line-height: 1.3;
-  transition: background-color .2s ease, border-color .2s ease;
-}
-@media (min-width: 761px) and (max-width: 980px) {
-  .erp-module-panel ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (min-width: 651px) {
-  #demonstracao .erp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-#demonstracao { padding-block-end: clamp(1rem, 2vw, 1.75rem); }
-#demonstracao + #modulos { padding-block-start: clamp(1rem, 2vw, 1.75rem); }
-#modulos { padding-block-end: clamp(1.5rem, 3vw, 2.5rem); }
-.section.erp-contact { padding-block: clamp(1.5rem, 3.5vw, 2.75rem); }
-.erp-contact .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 2rem; align-items: center; }
-.erp-contact h2 { font-size: clamp(1.5rem, 3.1vw, 2.35rem); }
-.erp-contact .button { justify-self: start; }
-@media (max-width: 680px) {
-  .erp-contact .wrap { grid-template-columns: minmax(0, 1fr); }
-}
-
-.erp-task-controls { display:flex; flex-wrap:wrap; gap:.5rem; margin:1.4rem 0 1rem; }
-.erp-task-controls button { min-height:44px; padding:.55rem .85rem; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); transition:border-color .18s, background-color .18s; }
-.erp-task-controls button:hover { border-color:var(--red); }
-.erp-task-controls button[aria-pressed="true"] { background:#fde8e9; border-color:var(--red); color:#b4000b; }
-.erp-task-controls[hidden], .erp-task-panel[hidden] { display:none; }
-.erp-task-panel { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2.3fr); align-items:center; gap:clamp(1rem,3vw,2rem); border:1px solid var(--line); border-radius:13px; background:#f5f5f6; padding:clamp(1rem,3vw,2rem); margin-top:1rem; }
-.erp-task-copy p { color:var(--muted); margin:.65rem 0 1rem; }
-.erp-task-preview { margin:0; min-width:0; }
-.erp-task-preview > a { display:grid; place-items:center; background:#fff; aspect-ratio:2 / 1; border:1px solid var(--line); border-radius:8px; }
-.erp-task-preview img { display:block; width:100%; height:100%; max-height:100%; object-fit:contain; }
-.erp-task-preview figcaption { margin-top:.5rem; text-align:right; }
-.erp-task-preview figcaption a { display:inline-flex; align-items:center; gap:.35rem; min-height:44px; color:#b4000b; }
-.erp-task-status { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-@media(max-width:760px) {
-  .erp-task-panel { grid-template-columns:minmax(0,1fr); }
-  .erp-task-copy { min-height:8rem; }
-}
-@media(prefers-reduced-motion:no-preference) {
-  .erp-task-panel.is-entering .erp-task-preview { animation:erp-task-enter .22s ease-out both; }
-  @keyframes erp-task-enter { from { opacity:.7; transform:translateY(4px); } to { opacity:1; transform:none; } }
-}
-</style>
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag() { window.dataLayer.push(arguments); }
@@ -203,8 +28,9 @@ gtag('config', 'G-GQ581GVFDG');
 <link rel="canonical" href="https://rigra.co.mz/erp.html">
 <link rel="stylesheet" href="rigra-brand.css?v=cabecalho-6">
 <link rel="stylesheet" href="rigra-chrome.css?v=20261228-1">
+<link rel="stylesheet" href="erp-page.css?v=20261228-1">
 </head>
-<body class="rigra-inner">
+<body class="rigra-inner erp-page">
 <a class="skip" href="#inicio">Saltar para o conteúdo</a>
 <header class="rigra-site-header">
 <div class="rigra-contact-strip">
@@ -220,47 +46,38 @@ gtag('config', 'G-GQ581GVFDG');
 <div class="wrap nav rigra-header-row">
   <a class="brand" href="./" aria-label="RIGRA, início"><span class="mark"><img src="logo.png" alt="" width="86" height="67"></span></a>
   <button class="menu rigra-header-menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
-  <nav id="navigation" aria-label="Navegação principal" class="rigra-header-nav"><a href="./">Início</a><a href="design-studio/">Design Studio</a><a href="erp.html" aria-current="page">RIGRA ERP</a><a href="#modulos">Módulos</a><a href="quem-somos.html">Quem Somos</a><a href="contactos.html">Contactos</a></nav>
-  <div class="nav-cta"><a class="button red" data-erp-module="Geral" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20marcar%20uma%20demonstra%C3%A7%C3%A3o%20do%20RIGRA%20ERP." target="_blank" rel="noopener">Pedir demonstração</a></div>
+  <nav id="navigation" aria-label="Navegação principal" class="rigra-header-nav"><a href="./">Início</a><a href="solucoes/">Soluções</a><a href="design-studio/">Design Studio</a><a href="modelos/">Modelos</a><a href="erp.html" aria-current="page">RIGRA ERP</a><a href="#modulos">Módulos</a><a href="quem-somos.html">Quem Somos</a><a href="contactos.html">Contactos</a></nav>
 </div></header>
 <main id="inicio">
 <section class="hero erp-hero"><div class="wrap hero-grid">
   <div class="hero-copy">
     <p class="eyebrow">RIGRA ERP · SISTEMA INTEGRADO DE GESTÃO</p>
     <h1>A gestão do seu negócio, <em>num só lugar.</em></h1>
-    <p>Da facturação ao ponto de venda e ao controlo da frota, escolha os módulos que fazem sentido para a sua operação.</p>
-    <div class="actions"><a class="button red" data-erp-module="Geral" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20marcar%20uma%20demonstra%C3%A7%C3%A3o%20do%20RIGRA%20ERP." target="_blank" rel="noopener">Pedir demonstração</a><a class="button outline" href="#demonstracao">Ver o sistema por dentro</a></div>
+    <p>Da facturação ao ponto de venda e ao controlo da frota. Nove módulos de gestão, adaptados às necessidades da sua operação.</p>
+    <div class="actions"><a class="button red" data-erp-module="Geral" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20marcar%20uma%20demonstra%C3%A7%C3%A3o%20do%20RIGRA%20ERP." target="_blank" rel="noopener">Pedir demonstração</a><a class="button outline" href="#modulos">Explorar os 9 módulos</a></div>
   </div>
-<aside class="module-index erp-module-panel" aria-labelledby="indice">
-    <div class="erp-panel-heading"><h2 id="indice">Explore os módulos</h2><span>9 módulos</span></div>
-    <ul><li><a href="#gestao">Gestão comercial</a></li><li><a href="#contabilidade">Contabilidade</a></li><li><a href="#frota">Frota</a></li><li><a href="#salarios">Salários</a></li><li><a href="#pos">POS · Ponto de venda</a></li><li><a href="#restauracao">Restauração</a></li><li><a href="#clinica">Clínica</a></li><li><a href="#acomodacao">Acomodação</a></li><li><a href="#assistencia-tecnica">Assistência Técnica</a></li></ul>
-  </aside>
+<figure class="erp-hero-product">
+  <div class="erp-product-frame">
+    <div class="erp-product-header"><strong>RIGRA <span>ERP</span></strong><span>Gestão de frota</span></div>
+    <a href="rigra-erp-dashboard.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura do painel de frota">
+      <img src="rigra-erp-dashboard.jpg" width="766" height="372" fetchpriority="high" decoding="async" alt="Captura do painel de frota RIGRA ERP, com indicadores e gráficos de distância, combustível e custos">
+    </a>
+    <figcaption><span>Captura real · dados de demonstração</span><a href="#demonstracao">Explorar o sistema <span aria-hidden="true">↘</span></a></figcaption>
+  </div>
+</figure>
 </div></section>
 <section class="section wrap" id="demonstracao" aria-labelledby="erp-demo-heading">
   <div class="section-head">
-    <h2 id="erp-demo-heading">Veja o RIGRA ERP em acção</h2>
-    <p>Explore quatro tarefas do dia a dia. As capturas apresentam dados de demonstração.</p>
+    <h2 id="erp-demo-heading">Veja o sistema <em>em acção.</em></h2>
+    <p>Seleccione uma tarefa para conhecer a interface. As capturas apresentam dados de demonstração.</p>
   </div>
   <div class="erp-task-controls" role="group" aria-label="Tarefas do RIGRA ERP" hidden>
-    <button type="button" aria-pressed="true" aria-controls="erp-demo-venda">Emitir uma venda</button>
-    <button type="button" aria-pressed="false" aria-controls="erp-demo-balcao">Vender ao balcão</button>
+    <button type="button" aria-pressed="true" aria-controls="erp-demo-balcao">Vender ao balcão</button>
+    <button type="button" aria-pressed="false" aria-controls="erp-demo-venda">Emitir uma venda</button>
     <button type="button" aria-pressed="false" aria-controls="erp-demo-indicadores">Analisar custos da frota</button>
     <button type="button" aria-pressed="false" aria-controls="erp-demo-viaturas">Acompanhar viaturas</button>
   </div>
   <p class="erp-task-status" role="status"></p>
-  <article class="erp-task-panel" id="erp-demo-venda" aria-labelledby="erp-demo-title-venda">
-    <div class="erp-task-copy">
-      <h3 id="erp-demo-title-venda">Facturação e vendas</h3>
-      <p>Confira os artigos, o IVA e o pagamento no documento de venda a dinheiro.</p>
-      <a class="button light" href="#gestao">Ver Gestão comercial</a>
-    </div>
-    <figure class="erp-task-preview">
-      <a href="rigra-erp-venda.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de facturação e vendas">
-        <img src="rigra-erp-venda.jpg" alt="Documento de venda a dinheiro com artigos e total" width="681" height="372" loading="lazy" decoding="async">
-      </a>
-      <figcaption><a href="rigra-erp-venda.jpg" target="_blank" rel="noopener">Ampliar captura <span aria-hidden="true">↗</span></a></figcaption>
-    </figure>
-  </article>
   <article class="erp-task-panel" id="erp-demo-balcao" aria-labelledby="erp-demo-title-balcao">
     <div class="erp-task-copy">
       <h3 id="erp-demo-title-balcao">Ponto de venda</h3>
@@ -272,6 +89,19 @@ gtag('config', 'G-GQ581GVFDG');
         <img src="rigra-erp-pos.jpg" alt="Ponto de venda com pesquisa de produtos e carrinho" width="804" height="379" loading="lazy" decoding="async">
       </a>
       <figcaption><a href="rigra-erp-pos.jpg" target="_blank" rel="noopener">Ampliar captura <span aria-hidden="true">↗</span></a></figcaption>
+    </figure>
+  </article>
+  <article class="erp-task-panel" id="erp-demo-venda" aria-labelledby="erp-demo-title-venda">
+    <div class="erp-task-copy">
+      <h3 id="erp-demo-title-venda">Facturação e vendas</h3>
+      <p>Confira os artigos, o IVA e o pagamento no documento de venda a dinheiro.</p>
+      <a class="button light" href="#gestao">Ver Gestão comercial</a>
+    </div>
+    <figure class="erp-task-preview">
+      <a href="rigra-erp-venda.jpg" target="_blank" rel="noopener" aria-label="Ampliar captura de facturação e vendas">
+        <img src="rigra-erp-venda.jpg" alt="Documento de venda a dinheiro com artigos e total" width="681" height="372" loading="lazy" decoding="async">
+      </a>
+      <figcaption><a href="rigra-erp-venda.jpg" target="_blank" rel="noopener">Ampliar captura <span aria-hidden="true">↗</span></a></figcaption>
     </figure>
   </article>
   <article class="erp-task-panel" id="erp-demo-indicadores" aria-labelledby="erp-demo-title-indicadores">
@@ -302,69 +132,70 @@ gtag('config', 'G-GQ581GVFDG');
   </article>
 </section>
 
-<section class="section wrap" id="modulos">
-  <div class="section-head"><h2>Nove módulos de gestão</h2><p>Conheça as funções de cada módulo e peça um orçamento para a sua área.</p></div>
+<section class="section wrap" id="modulos" aria-labelledby="erp-module-heading">
+  <div class="erp-section-heading"><div class="section-head"><h2 id="erp-module-heading">Nove módulos, <em>uma solução.</em></h2><p>Escolha as áreas que fazem sentido para o seu negócio e peça um orçamento por módulo.</p></div>
+    <details class="erp-module-jump"><summary>Ir para um módulo</summary><ul><li><a href="#gestao">Gestão comercial</a></li><li><a href="#contabilidade">Contabilidade</a></li><li><a href="#frota">Frota</a></li><li><a href="#salarios">Salários</a></li><li><a href="#pos">POS · Ponto de venda</a></li><li><a href="#restauracao">Restauração</a></li><li><a href="#clinica">Clínica</a></li><li><a href="#acomodacao">Acomodação</a></li><li><a href="#assistencia-tecnica">Assistência Técnica</a></li></ul></details></div>
     
-  <div class="services erp-grid">
-<article class="service erp-card" id="gestao">
+  <div class="erp-modules-grid">
+<article class="erp-card" id="gestao">
   <h3>Gestão comercial</h3>
   <p>Centralize clientes, fornecedores, produtos e operações comerciais.</p>
   <ul><li>Faturas, proformas, cotações, recibos e guias</li><li>Compras, vendas e movimentos de stock</li></ul>
-  <a aria-label="Pedir orçamento para Gestão comercial" data-erp-module="Gestão comercial" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20o%20m%C3%B3dulo%20de%20Gest%C3%A3o%20comercial%20do%20RIGRA%20ERP." target="_blank" rel="noopener">Pedir orçamento</a>
+  <a aria-label="Pedir orçamento para Gestão comercial" data-erp-module="Gestão comercial" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20o%20m%C3%B3dulo%20de%20Gest%C3%A3o%20comercial%20do%20RIGRA%20ERP." target="_blank" rel="noopener">Pedir orçamento <span aria-hidden="true">↗</span></a>
 </article>
-<article class="service erp-card" id="contabilidade">
+<article class="erp-card" id="contabilidade">
   <h3>Contabilidade</h3>
   <p>Organize a informação financeira de cada empresa.</p>
   <ul><li>Plano de contas e lançamentos contabilísticos</li><li>Contas a receber, contas a pagar e gestão multiempresa</li></ul>
-  <a aria-label="Pedir orçamento para Contabilidade" data-erp-module="Contabilidade" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20o%20m%C3%B3dulo%20de%20Contabilidade%20do%20RIGRA%20ERP." target="_blank" rel="noopener">Pedir orçamento</a>
+  <a aria-label="Pedir orçamento para Contabilidade" data-erp-module="Contabilidade" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20o%20m%C3%B3dulo%20de%20Contabilidade%20do%20RIGRA%20ERP." target="_blank" rel="noopener">Pedir orçamento <span aria-hidden="true">↗</span></a>
 </article>
-<article class="service erp-card" id="frota">
+<article class="erp-card" id="frota">
   <h3>Frota</h3>
   <p>Acompanhe viaturas, motoristas e custos de operação.</p>
   <ul><li>Viagens, quilometragem e abastecimentos</li><li>Manutenção, avarias, reboques e relatórios por viatura</li></ul>
-  <a aria-label="Pedir orçamento para Frota" data-erp-module="Frota" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20o%20m%C3%B3dulo%20de%20Frota%20do%20RIGRA%20ERP." target="_blank" rel="noopener">Pedir orçamento</a>
+  <a aria-label="Pedir orçamento para Frota" data-erp-module="Frota" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20o%20m%C3%B3dulo%20de%20Frota%20do%20RIGRA%20ERP." target="_blank" rel="noopener">Pedir orçamento <span aria-hidden="true">↗</span></a>
 </article>
-<article class="service erp-card" id="salarios">
+<article class="erp-card" id="salarios">
   <h3>Salários</h3>
   <p>Centralize os dados dos colaboradores e as rotinas de processamento salarial.</p>
   <ul><li>Cadastro de colaboradores</li><li>Processamento de salários</li></ul>
-  <a aria-label="Pedir orçamento para Salários" data-erp-module="Salários" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20o%20m%C3%B3dulo%20de%20Sal%C3%A1rios%20do%20RIGRA%20ERP." target="_blank" rel="noopener">Pedir orçamento</a>
+  <a aria-label="Pedir orçamento para Salários" data-erp-module="Salários" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20o%20m%C3%B3dulo%20de%20Sal%C3%A1rios%20do%20RIGRA%20ERP." target="_blank" rel="noopener">Pedir orçamento <span aria-hidden="true">↗</span></a>
 </article>
-<article class="service erp-card" id="pos">
+<article class="erp-card" id="pos">
   <h3>POS · Ponto de venda</h3>
   <p>Registe vendas ao balcão numa interface adaptada a ecrãs tácteis.</p>
   <ul><li>Selecção de produtos por categoria</li><li>Vendas e operações de caixa</li></ul>
-  <a aria-label="Pedir orçamento para POS · Ponto de venda" data-erp-module="POS · Ponto de venda" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20o%20m%C3%B3dulo%20de%20POS%20%C2%B7%20Ponto%20de%20venda%20do%20RIGRA%20ERP." target="_blank" rel="noopener">Pedir orçamento</a>
+  <a aria-label="Pedir orçamento para POS · Ponto de venda" data-erp-module="POS · Ponto de venda" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20o%20m%C3%B3dulo%20de%20POS%20%C2%B7%20Ponto%20de%20venda%20do%20RIGRA%20ERP." target="_blank" rel="noopener">Pedir orçamento <span aria-hidden="true">↗</span></a>
 </article>
-<article class="service erp-card" id="restauracao">
+<article class="erp-card" id="restauracao">
   <h3>Restauração</h3>
   <p>Coordene o atendimento do restaurante, das reservas ao ponto de venda.</p>
   <ul><li>Gestão de mesas e reservas</li><li>Ementa com imagens e POS táctil</li></ul>
-  <a aria-label="Pedir orçamento para Restauração" data-erp-module="Restauração" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20o%20m%C3%B3dulo%20de%20Restaura%C3%A7%C3%A3o%20do%20RIGRA%20ERP." target="_blank" rel="noopener">Pedir orçamento</a>
+  <a aria-label="Pedir orçamento para Restauração" data-erp-module="Restauração" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20o%20m%C3%B3dulo%20de%20Restaura%C3%A7%C3%A3o%20do%20RIGRA%20ERP." target="_blank" rel="noopener">Pedir orçamento <span aria-hidden="true">↗</span></a>
 </article>
-<article class="service erp-card" id="clinica">
+<article class="erp-card" id="clinica">
   <h3>Clínica</h3>
   <p>Organize o percurso do paciente desde a recepção.</p>
   <ul><li>Cadastro de pacientes</li><li>Registo e acompanhamento dos atendimentos</li></ul>
-  <a aria-label="Pedir orçamento para Clínica" data-erp-module="Clínica" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20o%20m%C3%B3dulo%20de%20Cl%C3%ADnica%20do%20RIGRA%20ERP." target="_blank" rel="noopener">Pedir orçamento</a>
+  <a aria-label="Pedir orçamento para Clínica" data-erp-module="Clínica" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20o%20m%C3%B3dulo%20de%20Cl%C3%ADnica%20do%20RIGRA%20ERP." target="_blank" rel="noopener">Pedir orçamento <span aria-hidden="true">↗</span></a>
 </article>
-<article class="service erp-card" id="acomodacao">
+<article class="erp-card" id="acomodacao">
   <h3>Acomodação</h3>
   <p>Consulte a disponibilidade dos quartos antes de receber hóspedes.</p>
   <ul><li>Mapa visual de quartos livres e ocupados</li><li>Identificação do hóspede por quarto</li></ul>
-  <a aria-label="Pedir orçamento para Acomodação" data-erp-module="Acomodação" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20o%20m%C3%B3dulo%20de%20Acomoda%C3%A7%C3%A3o%20do%20RIGRA%20ERP." target="_blank" rel="noopener">Pedir orçamento</a>
+  <a aria-label="Pedir orçamento para Acomodação" data-erp-module="Acomodação" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20o%20m%C3%B3dulo%20de%20Acomoda%C3%A7%C3%A3o%20do%20RIGRA%20ERP." target="_blank" rel="noopener">Pedir orçamento <span aria-hidden="true">↗</span></a>
 </article>
-<article class="service erp-card" id="assistencia-tecnica">
+<article class="erp-card" id="assistencia-tecnica">
   <h3>Assistência Técnica</h3>
   <p>Acompanhe cada reparação desde o diagnóstico até à entrega.</p>
   <ul><li>Diagnósticos e ordens de serviço</li><li>Acompanhamento de reparações e garantias</li></ul>
-  <a aria-label="Pedir orçamento para Assistência Técnica" data-erp-module="Assistência Técnica" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20o%20m%C3%B3dulo%20de%20Assist%C3%AAncia%20T%C3%A9cnica%20do%20RIGRA%20ERP." target="_blank" rel="noopener">Pedir orçamento</a>
+  <a aria-label="Pedir orçamento para Assistência Técnica" data-erp-module="Assistência Técnica" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20o%20m%C3%B3dulo%20de%20Assist%C3%AAncia%20T%C3%A9cnica%20do%20RIGRA%20ERP." target="_blank" rel="noopener">Pedir orçamento <span aria-hidden="true">↗</span></a>
 </article>
   </div>
 </section>
-<section class="section wrap" aria-labelledby="erp-etapas"><h2 id="erp-etapas">Da demonstração à proposta</h2><div class="services erp-grid"><article class="service"><h3>Demonstração</h3><p>Escolha o ramo de actividade e os módulos que quer ver. A sessão foca-se nas operações do seu negócio.</p></article><article class="service"><h3>Instalação e licença</h3><p>A proposta indica os módulos, a modalidade de instalação disponível e as condições da licença.</p></article><article class="service"><h3>Acompanhamento</h3><p>A proposta detalha a configuração inicial e as condições de formação e suporte aplicáveis.</p></article></div></section>
+<section class="section erp-process" aria-labelledby="erp-etapas"><div class="wrap"><h2 id="erp-etapas">Da demonstração <em>à proposta.</em></h2><div class="erp-process-grid"><article><h3>Demonstração</h3><p>Escolha o ramo de actividade e os módulos que quer ver. A sessão foca-se nas operações do seu negócio.</p></article><article><h3>Instalação e licença</h3><p>A proposta indica os módulos, a modalidade de instalação disponível e as condições da licença.</p></article><article><h3>Acompanhamento</h3><p>A proposta detalha a configuração inicial e as condições de formação e suporte aplicáveis.</p></article></div></div></section>
 <section class="section erp-contact"><div class="wrap">
-  <div><h2>Agende uma demonstração do RIGRA ERP</h2><p>Diga-nos o seu ramo de actividade e mostramos como os módulos podem funcionar no seu negócio.</p></div>
+  <div><h2>Veja como o ERP pode funcionar <em>no seu negócio.</em></h2><p>Diga-nos o seu ramo de actividade e mostramos como os módulos podem funcionar no seu negócio.</p></div>
   <a class="button red" data-erp-module="Geral" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20marcar%20uma%20demonstra%C3%A7%C3%A3o%20do%20RIGRA%20ERP." target="_blank" rel="noopener">Pedir demonstração</a>
 </div></section>
 </main>
@@ -412,6 +243,7 @@ function updateNavigation() {
 }
 window.addEventListener('hashchange', updateNavigation);
 updateNavigation();
+document.querySelectorAll('.erp-module-jump a').forEach(link => link.addEventListener('click', () => { link.closest('details').open = false; }));
 for (const link of navigationLinks) link.addEventListener('click', () => {
   setMenu(false);
   updateErpAnchorOffset();
