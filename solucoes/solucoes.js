@@ -3,17 +3,20 @@
   const buttons=[...document.querySelectorAll('.solutions-filters [data-filter]')];
   const cards=[...document.querySelectorAll('.solution-card')];
   const count=document.querySelector('.solutions-count');
+  const select=document.querySelector('.solutions-mobile-filter select');
   const advisor=document.querySelector('.solutions-advisor');
   if(toolbar && cards.length){
     toolbar.hidden=false;
-    buttons.forEach(button=>button.addEventListener('click',()=>{
-      const filter=button.dataset.filter;
-      buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    const applyFilter=filter=>{
+      buttons.forEach(item=>item.setAttribute('aria-pressed',String(item.dataset.filter===filter)));
+      if(select)select.value=filter;
       cards.forEach(card=>card.hidden=filter!=='all'&&card.dataset.category!==filter);
       const visible=cards.filter(card=>!card.hidden).length;
       count.textContent=visible+' '+(visible===1?'divisão':'divisões');
       advisor.classList.toggle('is-filtered',filter!=='all');
-    }));
+    };
+    buttons.forEach(button=>button.addEventListener('click',()=>applyFilter(button.dataset.filter)));
+    if(select)select.addEventListener('change',()=>applyFilter(select.value));
   }
   const menu=document.querySelector('.solutions-menu');
   const nav=document.getElementById('solutions-nav');

@@ -87,3 +87,16 @@
  .solutions-page .solutions-advisor.is-filtered{flex-direction:column;align-items:flex-start;gap:.6rem}
 }
 @media(prefers-reduced-motion:reduce){.solutions-page :is(.solution-card,.solution-media>img,.solutions-button,.solutions-filters button){transition:none!important}.solutions-page .solution-card:hover,.solutions-page .solution-card:hover .solution-media img{transform:none}}
+
+.solutions-page .solutions-mobile-filter{display:none}
+@media(max-width:540px){
+ .solutions-page .solutions-toolbar{display:flex;align-items:flex-end;justify-content:space-between;gap:.65rem;margin-bottom:1rem}
+ .solutions-page .solutions-filters{display:none}
+ .solutions-page .solutions-mobile-filter{display:flex;flex-direction:column;gap:.32rem;flex:1;min-width:0}
+ .solutions-page .solutions-filter-label{font-size:.81rem;color:#555;font-weight:650}
+ .solutions-page .solutions-mobile-filter select{appearance:auto;min-height:44px;padding:.45rem .5rem;border:1px solid #d4d4d8;background:#fff;color:#151515;border-radius:6px;font:650 .88rem/1.25 "Exo 2",Arial,sans-serif;width:100%}
+ .solutions-page .solutions-count{margin:0 0 .75rem;font-size:.83rem}
+ .solutions-page .solutions-section{padding-block:1.35rem}
+ .solutions-page .solutions-hero-grid{padding-block:1.25rem}
+}
+.solutions-page .solutions-mobile-filter select:focus-visible{outline:3px solid #d5000b;outline-offset:2px}
