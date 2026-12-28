@@ -10,7 +10,7 @@
 .erp-page .erp-hero.hero { padding-block:clamp(2rem,3.5vw,3.65rem); }
 .erp-page .erp-hero .hero-grid { grid-template-columns:minmax(0,1fr) minmax(0,1.22fr); gap:clamp(1.5rem,3.5vw,3.75rem); align-items:center; }
 .erp-page .erp-hero .hero-copy { min-width:0; }
-.erp-page .erp-hero .hero-copy h1 { font-size:clamp(2.5rem,4.3vw,4.55rem); max-width:13ch; line-height:1.04; text-wrap:initial; overflow-wrap:normal; }
+.erp-page .erp-hero .hero-copy h1 { font-size:clamp(2.5rem,4.3vw,4.55rem); max-width:none; line-height:1.04; text-wrap:initial; overflow-wrap:normal; }
 .erp-page .erp-hero .hero-copy h1 em { display:block; }
 .erp-page .erp-hero .eyebrow { font-size:.76rem; letter-spacing:.11em; line-height:1.4; margin-bottom:.75rem; }
 .erp-page .erp-hero .hero-copy>p:not(.eyebrow) { max-width:45ch; margin:1rem 0 1.25rem; font-size:1.04rem; line-height:1.55; }
