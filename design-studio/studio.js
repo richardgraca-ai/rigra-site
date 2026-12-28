@@ -63,3 +63,26 @@
     window.open('https://wa.me/258870777666?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
   });
 })();
+
+/* Compact navigation, only on the Studio page. Navigation remains visible without JS. */
+(() => {
+ const button = document.querySelector('.studio-menu-toggle');
+ const nav = document.querySelector('#studio-nav-links');
+ if (!button || !nav) return;
+ const label = button.querySelector('span');
+ const icon = button.querySelector('span[aria-hidden]');
+ const setOpen = open => {
+   button.setAttribute('aria-expanded', String(open));
+   label.textContent = open ? 'Fechar' : 'Menu';
+   icon.textContent = open ? '×' : '☰';
+ };
+ document.body.classList.add('studio-nav-ready');
+ button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+ nav.addEventListener('click', e => {if (e.target.closest('a')) setOpen(false);});
+ document.addEventListener('keydown', e => {
+   if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true' && getComputedStyle(button).display !== 'none') {
+     setOpen(false);
+     button.focus();
+   }
+ });
+})();
