@@ -1,0 +1,89 @@
+/* RIGRA — directory visual rhythm, scoped to the solutions page. */
+.solutions-page{--sol-red:#e30613;--sol-ink:#131315;--sol-muted:#55575b;--sol-line:#dedee1}
+.solutions-page .solutions-main{color:var(--sol-ink);background:#fff}
+.solutions-page .solutions-shell{width:min(1220px,calc(100% - 8vw));margin-inline:auto}
+.solutions-page .solutions-hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(110deg,#fff 10%,#f1f1f3 100%);border-bottom:1px solid #e5e5e8}
+.solutions-page .solutions-hero::after{content:"";position:absolute;right:-4%;top:-125%;width:min(49vw,620px);aspect-ratio:1;background:url("../assets/brand/rigra-simbolo.png") center/contain no-repeat;opacity:.045;z-index:-1;pointer-events:none}
+.solutions-page .solutions-hero-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:end;gap:clamp(1.5rem,5vw,4.5rem);padding-block:clamp(1.8rem,3.15vw,3.25rem)}
+.solutions-page .solutions-kicker{font-size:.78rem;letter-spacing:.14em;color:#b4000b;font-weight:750;margin:0 0 .55rem}
+.solutions-page .solutions-main :is(h1,h2,h3){font-family:"Exo 2",Arial,sans-serif;letter-spacing:-.04em;color:var(--sol-ink);margin:0;line-height:1.07}
+.solutions-page .solutions-main :is(h1,h2,h3) em{font-style:normal;color:var(--sol-red)}
+.solutions-page .solutions-hero h1{font-size:clamp(2.7rem,4.05vw,4.25rem);font-weight:850;max-width:17ch}
+.solutions-page .solutions-intro{padding-bottom:.13rem}
+.solutions-page .solutions-intro p{font-size:clamp(1rem,1.35vw,1.15rem);font-weight:500;line-height:1.5;color:var(--sol-muted);max-width:42ch;margin:0 0 1rem}
+.solutions-page .solutions-button{display:inline-flex;align-items:center;justify-content:space-between;gap:1rem;min-height:44px;padding:.65rem .93rem;background:#d5000b;color:#fff;font-size:.9rem;font-weight:700;line-height:1.25;white-space:normal;text-decoration:none;border-radius:6px;border:1px solid #d5000b;transition:background .18s ease}
+.solutions-page .solutions-button:hover{background:#b5000a;border-color:#b5000a;color:#fff}
+.solutions-page .solutions-section{padding-block:clamp(1.6rem,2.7vw,2.7rem);scroll-margin-top:0}
+.solutions-page .solutions-heading{margin-bottom:.95rem}
+.solutions-page .solutions-heading h2{font-size:clamp(2rem,3vw,2.85rem);font-weight:800}
+.solutions-page .solutions-toolbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 1rem}
+.solutions-page .solutions-toolbar[hidden],.solutions-page [hidden]{display:none!important}
+.solutions-page .solutions-filters{display:flex;flex-wrap:wrap;gap:.45rem}
+.solutions-page .solutions-filters button{font:650 .89rem/1.25 "Exo 2",Arial,sans-serif;background:#fff;color:#202023;border:1px solid #d4d4d8;padding:.6rem .8rem;min-height:42px;cursor:pointer;border-radius:6px;transition:background .18s,border .18s,color .18s;text-align:left}
+.solutions-page .solutions-filters button[aria-pressed="true"]{background:#d5000b;border-color:#d5000b;color:#fff}
+.solutions-page .solutions-filters button:not([aria-pressed="true"]):hover{border-color:#d5000b;color:#ba000b}
+.solutions-page .solutions-count{font-size:.85rem;font-weight:600;white-space:nowrap;color:#5f6063;margin:0}
+.solutions-page .solutions-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.75rem,1.5vw,1.25rem)}
+.solutions-page .solution-card{position:relative;display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--sol-line);border-radius:8px;overflow:hidden;transition:box-shadow .2s,border-color .2s,transform .2s}
+.solutions-page .solution-card:hover,.solutions-page .solution-card:focus-within{border-color:#d5000b;box-shadow:0 8px 24px #1111110c;transform:translateY(-2px)}
+.solutions-page .solution-media{position:relative;aspect-ratio:16/8.3;overflow:hidden;background:#e9e9eb}
+.solutions-page .solution-media>img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.solutions-page .solution-media-studio>img{object-position:center 29%}
+.solutions-page .solution-card:hover .solution-media img{transform:scale(1.035)}
+.solutions-page .solution-status{position:absolute;top:.55rem;left:.55rem;display:inline-flex;border:1px solid #ffffff5e;border-radius:4px;box-shadow:0 2px 8px #0002;background:#141416f2;color:#fff;font-size:.73rem;line-height:1.15;font-weight:650;padding:.4rem .5rem}
+.solutions-page .solution-content{display:flex;flex-direction:column;flex:1;align-items:flex-start;padding:.83rem .93rem .6rem}
+.solutions-page .solution-content h3{font-size:clamp(1.06rem,1.45vw,1.25rem);line-height:1.14;font-weight:800;letter-spacing:-.025em;margin:0 0 .52rem}
+.solutions-page .solution-content h3 span{color:#b9000b}
+.solutions-page .solution-content p{font-size:.94rem;line-height:1.46;color:var(--sol-muted);margin:0 0 .52rem}
+.solutions-page .solution-link{display:flex;align-items:center;gap:.45rem;margin-top:auto;min-height:40px;color:#b3000b;text-decoration:none;font-size:.88rem;font-weight:750}
+.solutions-page .solution-link::after{position:absolute;content:"";inset:0;z-index:1}
+.solutions-page .solution-link:hover{text-decoration:underline;color:#980007}
+.solutions-page .solution-link span{font-size:1.13em}
+.solutions-page .solutions-advisor{min-width:0;display:flex;align-items:flex-start;justify-content:center;flex-direction:column;padding:1.35rem;background:radial-gradient(ellipse at 100% 100%,#59161d,#141416 65%);color:#fff;border-radius:8px;overflow:hidden;border:1px solid #171717}
+.solutions-page .solutions-advisor h3{color:#fff;font-size:clamp(1.65rem,2.35vw,2.35rem);font-weight:800;margin:0 0 .6rem}
+.solutions-page .solutions-advisor h3 em{color:#ff535e}
+.solutions-page .solutions-advisor p{font-size:.95rem;color:#e8e8ea;line-height:1.45;margin:0 0 1rem}
+.solutions-page .solutions-advisor .solutions-button{font-size:.86rem;gap:.7rem}
+.solutions-page .solutions-advisor.is-filtered{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:1.25rem;padding:1.15rem 1.4rem}
+.solutions-page .solutions-advisor.is-filtered h3,.solutions-page .solutions-advisor.is-filtered p{margin:0}
+.solutions-page .solutions-advisor.is-filtered h3{font-size:1.55rem;max-width:18ch}
+.solutions-page .solutions-advisor.is-filtered p{max-width:42ch}
+.solutions-page .solutions-advisor.is-filtered .solutions-button{flex-shrink:0}
+.solutions-page :is(main,header) :is(a,button):focus-visible{outline:3px solid #d5000b;outline-offset:3px}
+.solutions-page .solution-card:focus-within{outline:2px solid #b3000b;outline-offset:2px}
+.solutions-page .solutions-menu{display:none}
+@media(max-width:1180px){.solutions-page .solutions-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){
+ .solutions-page .solutions-shell{width:calc(100% - 2.5rem)}
+ .solutions-page .solutions-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .solutions-page .solutions-hero-grid{grid-template-columns:1fr;gap:1rem;padding-block:1.9rem}
+ .solutions-page .solutions-hero h1{font-size:clamp(2.5rem,6.1vw,3.7rem);max-width:19ch}
+ .solutions-page .solutions-intro p{max-width:58ch;margin-bottom:.85rem}
+ .solutions-page .solutions-toolbar{align-items:flex-start}
+ .solutions-page .solutions-advisor.is-filtered{flex-wrap:wrap;justify-content:flex-start}
+ .solutions-page .solutions-advisor.is-filtered h3{max-width:none}
+ .solutions-page.solutions-nav-ready .rigra-site-header{position:static}
+ .solutions-page.solutions-nav-ready .web-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem;padding-block:.45rem}
+ .solutions-page.solutions-nav-ready .solutions-menu{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;border:1px solid #d9d9dc;border-radius:6px;padding:.5rem .7rem;background:#fff;color:#151515;font:700 .95rem/1 "Exo 2",Arial,sans-serif;cursor:pointer}
+ .solutions-page.solutions-nav-ready .web-nav-links{display:none;flex:1 1 100%;width:100%}
+ .solutions-page.solutions-nav-ready .web-nav-links.is-open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;padding:.4rem 0 .55rem}
+ .solutions-page.solutions-nav-ready .web-nav-links a{min-height:44px}
+}
+@media(max-width:540px){
+ .solutions-page .solutions-shell{width:calc(100% - 2rem)}
+ .solutions-page .solutions-hero-grid{padding-block:1.45rem;gap:.85rem}
+ .solutions-page .solutions-hero h1{font-size:clamp(2.1rem,9vw,2.8rem);max-width:18ch}
+ .solutions-page .solutions-hero::after{width:84vw;right:-26%;top:-30%}
+ .solutions-page .solutions-toolbar{display:block;margin-bottom:.85rem}
+ .solutions-page .solutions-count{margin:.5rem 0 0}
+ .solutions-page .solutions-filters{gap:.4rem}
+ .solutions-page .solutions-filters button{font-size:.82rem;min-height:42px;padding:.4rem .6rem}
+ .solutions-page .solutions-grid{grid-template-columns:1fr;gap:.8rem}
+ .solutions-page .solution-media{aspect-ratio:16/7.1}
+ .solutions-page .solution-content{padding:.78rem .9rem .4rem}
+ .solutions-page .solution-content h3{font-size:1.16rem}
+ .solutions-page .solution-content p{font-size:.95rem;line-height:1.43}
+ .solutions-page .solutions-advisor{padding:1.25rem}
+ .solutions-page .solutions-advisor.is-filtered{flex-direction:column;align-items:flex-start;gap:.6rem}
+}
+@media(prefers-reduced-motion:reduce){.solutions-page :is(.solution-card,.solution-media>img,.solutions-button,.solutions-filters button){transition:none!important}.solutions-page .solution-card:hover,.solutions-page .solution-card:hover .solution-media img{transform:none}}
