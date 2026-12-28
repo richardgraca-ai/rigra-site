@@ -1,0 +1,78 @@
+/* RIGRA institutional header and footer: one visual system for every official page.
+   Contact links stay clickable; never use underlines as a hover or active indicator.
+   Maintain optical symmetry, equal spacing, visible keyboard focus, and compact mobile layout. */
+html:has(.rigra-site-header){scroll-padding-top:122px}
+body .rigra-site-header{background:#fff;color:#161619;border-bottom:1px solid #e6e6e8}
+.rigra-site-header .rigra-contact-strip{background:#151518;color:#fff}
+.rigra-site-header .rigra-contact-strip-inner{min-height:36px;display:flex;align-items:center;justify-content:space-between;gap:0 1rem;font-size:.83rem;padding:0}
+.rigra-site-header .rigra-contact-tagline{font-weight:700;letter-spacing:.025em}
+.rigra-site-header .rigra-contact-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:0 clamp(.75rem,2.3vw,1.8rem)}
+.rigra-site-header .rigra-contact-links a{display:inline-flex;align-items:center;gap:.28rem;min-height:36px;padding:0;color:#f5f5f6;font-weight:550;text-decoration:none!important;border:0;box-shadow:none;white-space:nowrap;transition:color .18s ease}
+.rigra-site-header .rigra-contact-links a:is(:hover,:focus-visible){color:#ff929a;text-decoration:none!important}
+.rigra-site-header .rigra-contact-links a:focus-visible{outline:2px solid #ff919a;outline-offset:1px;border-radius:3px}
+.rigra-site-header .rigra-contact-links a span{color:inherit}
+.rigra-site-header .rigra-header-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:1rem;min-height:76px;padding:.4rem 0}
+.rigra-site-header .rigra-header-row .brand{flex:none;text-decoration:none}
+.rigra-site-header .rigra-header-row .brand .mark{width:75px;height:59px}
+.rigra-site-header .rigra-header-row .rigra-header-menu{display:none!important}
+.rigra-site-header .rigra-header-row :is(#navigation,.rigra-header-nav){display:flex;flex:0 1 auto;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:.18rem .23rem;margin:0 0 0 auto;padding:0;width:auto;min-width:0}
+.rigra-site-header .rigra-header-row :is(#navigation,.rigra-header-nav) a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:.5rem .65rem;font-size:.94rem;line-height:1.16;font-weight:650;white-space:normal;border-radius:6px;border:0;box-shadow:none;text-decoration:none!important;color:#303235;background:transparent}
+.rigra-site-header .rigra-header-row :is(#navigation,.rigra-header-nav) a:is(:hover,:focus-visible,[aria-current="page"],[aria-current="location"]){color:#ae000a;background:#fdebec;box-shadow:none;text-decoration:none!important}
+.rigra-site-header :is(a,button):focus-visible{outline:2px solid #d5000b;outline-offset:3px}
+.rigra-site-header .nav-cta a{text-decoration:none!important}
+body .site-footer.rigra-footer-v2{position:relative;isolation:isolate;overflow:visible;background:linear-gradient(115deg,#151518 55%,#201719 100%);color:#fff;padding:1.5rem 0 .85rem;text-align:center}
+body .site-footer.rigra-footer-v2::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:#e30613}
+.rigra-footer-v2 .rigra-footer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;justify-items:center;gap:clamp(1rem,2.8vw,2.4rem)}
+.rigra-footer-v2 .rigra-footer-grid>*{min-width:0;width:100%}
+.rigra-footer-v2 .rigra-footer-brand{display:flex;flex-direction:column;align-items:center;gap:.2rem}
+.rigra-footer-v2 .rigra-footer-logo{display:flex;align-items:center;justify-content:center;text-decoration:none!important;width:115px;height:90px}
+.rigra-footer-v2 .rigra-footer-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.rigra-footer-v2 .rigra-footer-brand p{margin:0;line-height:1.35}
+.rigra-footer-v2 .rigra-footer-tagline{color:#f2f2f3;font-size:.93rem;font-weight:650}
+.rigra-footer-v2 .rigra-footer-location{color:#c0c0c4;font-size:.85rem}
+.rigra-footer-v2 .rigra-footer-section{display:flex;flex-direction:column;align-items:center;gap:.58rem}
+.rigra-footer-v2 .rigra-footer-section h2{font-family:"Exo 2",Arial,sans-serif;font-size:1.06rem;line-height:1.24;font-weight:750;letter-spacing:0;margin:0;color:#fff}
+.rigra-footer-v2 .rigra-footer-contact-list{display:grid;grid-template-columns:1fr;gap:.16rem;width:max-content;max-width:100%;font-style:normal;margin:0}
+.rigra-footer-v2 .rigra-footer-contact-link{display:flex;align-items:center;justify-content:flex-start;gap:.65rem;min-height:39px;padding:.4rem .55rem;color:#f2f2f3;font-size:.94rem;line-height:1.3;border-radius:6px;background:transparent;border:0;text-decoration:none!important;box-shadow:none;transition:background .18s ease,color .18s ease}
+.rigra-footer-v2 .rigra-footer-contact-link svg{width:19px;height:19px;flex:none;color:#ff747e}
+.rigra-footer-v2 .rigra-footer-contact-link span{min-width:0;overflow-wrap:anywhere;text-align:left;text-decoration:none!important}
+.rigra-footer-v2 .rigra-footer-contact-link:is(:hover,:focus-visible){background:#ffffff13;color:#fff;text-decoration:none!important}
+.rigra-footer-v2 .rigra-footer-social-list{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem}
+.rigra-footer-v2 .rigra-footer-social-link{display:grid;place-items:center;width:44px;height:44px;border:1px solid #ffffff35;border-radius:50%;color:#f8f8f8;background:#ffffff0a;text-decoration:none!important;transition:background .18s,border-color .18s}
+.rigra-footer-v2 .rigra-footer-social-link svg{width:20px;height:20px;color:inherit}
+.rigra-footer-v2 .rigra-footer-social-link:is(:hover,:focus-visible){background:#a7000a;border-color:#ff747e;color:#fff;text-decoration:none!important}
+.rigra-footer-v2 a:focus-visible{outline:2px solid #ff828b;outline-offset:3px;text-decoration:none!important}
+.rigra-footer-v2 .rigra-footer-copyright{width:min(1220px,calc(100% - 8vw));color:#bdbdc2;font-size:.81rem;line-height:1.4;margin:1.15rem auto 0;padding:0;border:0;text-align:center}
+@media(max-width:1050px){
+ html:has(.rigra-site-header){scroll-padding-top:12px}
+ body .rigra-site-header{position:static}
+ .rigra-site-header .rigra-contact-strip-inner{justify-content:center}
+ .rigra-site-header .rigra-contact-tagline{display:none}
+ .rigra-site-header .rigra-contact-links{justify-content:center}
+ .rigra-site-header .rigra-header-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem;min-height:66px;padding:.4rem 0;width:min(1220px,calc(100% - 8vw))}
+ .rigra-site-header .rigra-header-row .brand .mark{width:66px;height:53px}
+ body.rigra-header-ready .rigra-site-header .rigra-header-row .rigra-header-menu:not([hidden]){display:inline-flex!important;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:.48rem .78rem;border:1px solid #d6d6d9;border-radius:6px;color:#19191b;background:#fff;box-shadow:none;font:700 .92rem/1.2 "Exo 2",Arial,sans-serif}
+ body.rigra-header-ready .rigra-site-header .rigra-header-row .rigra-header-menu[aria-expanded="true"]{color:#b3000b;border-color:#b3000b;background:#fff4f4}
+ .rigra-site-header .rigra-header-row :is(#navigation,.rigra-header-nav){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));flex:0 0 100%;width:100%;gap:.3rem;margin:0;padding:.35rem 0 .5rem}
+ body.rigra-header-ready .rigra-site-header .rigra-header-row:has(.rigra-header-menu[aria-expanded="false"]) :is(#navigation,.rigra-header-nav){display:none!important}
+ .rigra-site-header .rigra-header-row :is(#navigation,.rigra-header-nav) a{min-height:44px;justify-content:flex-start;text-align:left;padding:.6rem .7rem;white-space:normal}
+ .rigra-site-header .rigra-header-row .nav-cta{display:none}
+}
+@media(max-width:700px){
+ .rigra-site-header .rigra-contact-strip-inner{width:calc(100% - 1.2rem);font-size:.76rem}
+ .rigra-site-header .rigra-contact-links{gap:0 .68rem;justify-content:center;width:100%}
+ .rigra-site-header .rigra-contact-links a{min-height:35px;line-height:1.2;white-space:nowrap}
+ .rigra-site-header .rigra-header-row{width:calc(100% - 2rem)}
+ body .site-footer.rigra-footer-v2{padding:1.25rem 0 .9rem}
+ .rigra-footer-v2 .rigra-footer-grid{width:calc(100% - 2rem);grid-template-columns:1fr;gap:1.2rem}
+ .rigra-footer-v2 .rigra-footer-logo{width:96px;height:75px}
+ .rigra-footer-v2 .rigra-footer-section{gap:.5rem}
+ .rigra-footer-v2 .rigra-footer-contact-list{gap:.1rem}
+ .rigra-footer-v2 .rigra-footer-contact-link{min-height:44px}
+ .rigra-footer-v2 .rigra-footer-copyright{margin:1rem auto 0;width:calc(100% - 2rem)}
+}
+@media(max-width:350px){
+ .rigra-site-header .rigra-contact-strip-inner{font-size:.73rem}
+ .rigra-site-header .rigra-contact-links{gap:0 .4rem}
+}
+@media(prefers-reduced-motion:reduce){.rigra-site-header *, .rigra-footer-v2 *{transition:none!important}}

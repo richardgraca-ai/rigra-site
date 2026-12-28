@@ -117,6 +117,7 @@ header.is-scrolled { background-color: #111115e3; }
 @media(max-width: 400px) { .contact-channels, .contact-message .fields { grid-template-columns: minmax(0,1fr); } }
 </style>
 <link rel="stylesheet" href="rigra-brand.css?v=cabecalho-6">
+<link rel="stylesheet" href="rigra-chrome.css?v=20261228-1">
 </head>
 <body>
 <a class="skip" href="#inicio">Saltar para o conteúdo</a>
@@ -131,9 +132,9 @@ header.is-scrolled { background-color: #111115e3; }
     </div>
   </div>
 </div>
-<div class="wrap nav"><a class="brand" href="./" aria-label="RIGRA, início"><span class="mark"><img src="logo.png" alt="" width="86" height="67"></span></a>
-<button class="menu" aria-expanded="false" aria-controls="navigation">Menu</button>
-<nav id="navigation" aria-label="Navegação principal"><a href="./">Início</a><a href="solucoes/">Soluções</a><a href="design-studio/">Design Studio</a><a href="modelos/">Modelos</a><a href="erp.html">RIGRA ERP</a><a href="./#aulas">Aulas ao domicílio</a><a href="quem-somos.html">Quem Somos</a><a href="contactos.html" aria-current="page">Contactos</a></nav>
+<div class="wrap nav rigra-header-row"><a class="brand" href="./" aria-label="RIGRA, início"><span class="mark"><img src="logo.png" alt="" width="86" height="67"></span></a>
+<button class="menu rigra-header-menu" aria-expanded="false" aria-controls="navigation">Menu</button>
+<nav id="navigation" aria-label="Navegação principal" class="rigra-header-nav"><a href="./">Início</a><a href="solucoes/">Soluções</a><a href="design-studio/">Design Studio</a><a href="modelos/">Modelos</a><a href="erp.html">RIGRA ERP</a><a href="./#aulas">Aulas ao domicílio</a><a href="quem-somos.html">Quem Somos</a><a href="contactos.html" aria-current="page">Contactos</a></nav>
 </div></header>
 <main id="inicio">
   <section class="section contact-intro">
@@ -185,23 +186,27 @@ header.is-scrolled { background-color: #111115e3; }
     <a class="button light" href="https://www.google.com/maps/search/?api=1&amp;query=Nacala-Porto%2C%20Mo%C3%A7ambique" target="_blank" rel="noopener">Ver Nacala-Porto no Google Maps</a>
   </section>
 </main>
-<footer id="contactos" class="site-footer"><div class="wrap footer-grid">
-  <div><a class="brand" href="./"><span class="mark"><img src="logo-dark.svg" alt="RIGRA" width="86" height="67"></span><span><small>SOLUÇÕES INTEGRADAS EM TI</small></span></a><p>Nacala-Porto, Moçambique</p></div>
-  <section class="footer-social"><h2>Redes sociais</h2>
-    <div class="footer-social-icons">
-    <a class="footer-link" aria-label="Facebook" title="Facebook" href="https://www.facebook.com/rigra.mz/" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 21v-8h3l.5-3H14V8c0-1 .4-2 2-2h2V3.3c-.6-.2-1.7-.3-2.8-.3C12.5 3 11 4.7 11 7.6V10H8v3h3v8z"/></svg></a>
-    <a class="footer-link" aria-label="Instagram" title="Instagram" href="https://www.instagram.com/rigra_mz/" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-    <a class="footer-link" aria-label="TikTok" title="TikTok" href="https://www.tiktok.com/@rigra.mz" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3c.3 2.2 1.8 3.7 4 4v3a8 8 0 0 1-4-1.3V16a5 5 0 1 1-5-5v3a2 2 0 1 0 2 2V3z"/></svg></a>
-    
-      </div>
-  </section>
-  <section class="footer-contacts"><h2>Fale com a RIGRA</h2><address class="footer-contact-icons">
-    <a class="footer-link footer-whatsapp" aria-label="Falar no WhatsApp" href="https://wa.me/258870777666" data-whatsapp-service="Contacto geral" data-contact-point="rodape" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.4-4.2A8 8 0 1 1 20 11.5Z"/><path d="M9 11.5h6"/></svg><span>Falar no WhatsApp</span></a>
-    <a class="footer-link" href="mailto:geral@rigra.co.mz" aria-label="Enviar e-mail para geral@rigra.co.mz" title="geral@rigra.co.mz"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>geral@rigra.co.mz</span></a>
-    <a class="footer-link" href="tel:+258870777666" aria-label="Ligar para +258 87 077 7666" title="+258 87 077 7666"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 18 18 0 0 1-7.9-2.8 18 18 0 0 1-5.5-5.5 18 18 0 0 1-2.8-8A2 2 0 0 1 5.6 3h3a2 2 0 0 1 2 1.7l.6 2.9a2 2 0 0 1-.5 2.1L9.4 11a14 14 0 0 0 5.5 5.5l1.3-1.3a2 2 0 0 1 2.1-.5l2.1.4a2 2 0 0 1 1.6 1.8z"/></svg><span>+258 87 077 7666</span></a>
+<footer id="contactos" class="site-footer rigra-footer-v2">
+  <div class="wrap rigra-footer-grid">
+    <div class="rigra-footer-brand">
+      <a class="rigra-footer-logo" href="./" aria-label="RIGRA, início"><img src="logo-dark.svg" alt="RIGRA" width="112" height="88" loading="lazy"></a>
+      <p class="rigra-footer-tagline">Soluções integradas em TI</p>
+      <p class="rigra-footer-location">Nacala-Porto, Moçambique</p>
+    </div>
+    <section class="rigra-footer-section rigra-footer-contact"><h2>Fale com a RIGRA</h2><address class="rigra-footer-contact-list">
+    <a class="rigra-footer-contact-link rigra-footer-wa" aria-label="Falar no WhatsApp" href="https://wa.me/258870777666" data-whatsapp-service="Contacto geral" data-contact-point="rodape" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.4-4.2A8 8 0 1 1 20 11.5Z"/><path d="M9 11.5h6"/></svg><span>Falar no WhatsApp</span></a>
+    <a class="rigra-footer-contact-link" href="mailto:geral@rigra.co.mz" aria-label="Enviar e-mail para geral@rigra.co.mz" title="geral@rigra.co.mz"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>geral@rigra.co.mz</span></a>
+    <a class="rigra-footer-contact-link" href="tel:+258870777666" aria-label="Ligar para +258 87 077 7666" title="+258 87 077 7666"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 18 18 0 0 1-7.9-2.8 18 18 0 0 1-5.5-5.5 18 18 0 0 1-2.8-8A2 2 0 0 1 5.6 3h3a2 2 0 0 1 2 1.7l.6 2.9a2 2 0 0 1-.5 2.1L9.4 11a14 14 0 0 0 5.5 5.5l1.3-1.3a2 2 0 0 1 2.1-.5l2.1.4a2 2 0 0 1 1.6 1.8z"/></svg><span>+258 87 077 7666</span></a>
   </address></section>
-</div>
-<p class="wrap footer-copyright">© 2026 RIGRA. Todos os direitos reservados.</p>
+    <section class="rigra-footer-section rigra-footer-social"><h2>Redes sociais</h2>
+    <div class="rigra-footer-social-list">
+    <a class="rigra-footer-social-link" aria-label="Facebook" title="Facebook" href="https://www.facebook.com/rigra.mz/" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 21v-8h3l.5-3H14V8c0-1 .4-2 2-2h2V3.3c-.6-.2-1.7-.3-2.8-.3C12.5 3 11 4.7 11 7.6V10H8v3h3v8z"/></svg></a>
+    <a class="rigra-footer-social-link" aria-label="Instagram" title="Instagram" href="https://www.instagram.com/rigra_mz/" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a class="rigra-footer-social-link" aria-label="TikTok" title="TikTok" href="https://www.tiktok.com/@rigra.mz" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3c.3 2.2 1.8 3.7 4 4v3a8 8 0 0 1-4-1.3V16a5 5 0 1 1-5-5v3a2 2 0 1 0 2 2V3z"/></svg></a>
+  </div>
+  </section>
+  </div>
+  <p class="wrap rigra-footer-copyright">© 2026 RIGRA. Todos os direitos reservados.</p>
 </footer>
 <script>
 const menu = document.querySelector('.menu');
@@ -236,5 +241,6 @@ form.addEventListener('submit', (event) => {
 });
 form.addEventListener('input', (event) => event.target.setCustomValidity(''));
 </script>
+<script src="rigra-chrome.js?v=20261228-1" defer></script>
 </body>
 </html>
