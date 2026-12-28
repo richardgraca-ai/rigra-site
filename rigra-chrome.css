@@ -22,9 +22,9 @@ body .rigra-site-header{background:#fff;color:#161619;border-bottom:1px solid #e
 .rigra-site-header .nav-cta a{text-decoration:none!important}
 body .site-footer.rigra-footer-v2{position:relative;isolation:isolate;overflow:visible;background:linear-gradient(115deg,#151518 55%,#201719 100%);color:#fff;padding:1.5rem 0 .85rem;text-align:center}
 body .site-footer.rigra-footer-v2::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:#e30613}
-.rigra-footer-v2 .rigra-footer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;justify-items:center;gap:clamp(1rem,2.8vw,2.4rem)}
+.rigra-footer-v2 .rigra-footer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;justify-items:center;gap:clamp(1rem,2.8vw,2.4rem)}
 .rigra-footer-v2 .rigra-footer-grid>*{min-width:0;width:100%}
-.rigra-footer-v2 .rigra-footer-brand{display:flex;flex-direction:column;align-items:center;gap:.2rem}
+.rigra-footer-v2 .rigra-footer-brand{align-self:center;display:flex;flex-direction:column;align-items:center;gap:.2rem}
 .rigra-footer-v2 .rigra-footer-logo{display:flex;align-items:center;justify-content:center;text-decoration:none!important;width:115px;height:90px}
 .rigra-footer-v2 .rigra-footer-logo img{display:block;width:100%;height:100%;object-fit:contain}
 .rigra-footer-v2 .rigra-footer-brand p{margin:0;line-height:1.35}
