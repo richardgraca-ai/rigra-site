@@ -8,9 +8,10 @@
 .studio-page .studio-main h1,.studio-page .studio-main h2,.studio-page .studio-main h3{margin-top:0;line-height:1.04;letter-spacing:-.045em;font-family:"Exo 2",Arial,sans-serif}
 .studio-page .studio-main h2{font-size:clamp(2.25rem,4vw,3.6rem);font-weight:800;max-width:21ch;margin-bottom:0}
 .studio-page .studio-main h2 em,.studio-page .studio-main h1 em{color:var(--studio-red);font-style:normal}
-.studio-page .studio-hero{position:relative;color:white;background:radial-gradient(ellipse at 78% 55%,#3a1118 0%,#181415 38%,#121212 70%);isolation:isolate}
+.studio-page .studio-hero{position:relative;overflow:clip;color:white;background:radial-gradient(ellipse at 78% 55%,#3a1118 0%,#181415 38%,#121212 70%);isolation:isolate}
 .studio-page .studio-hero-grid{display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);align-items:center;gap:clamp(1.5rem,3vw,3rem);padding-block:clamp(2rem,3.2vw,3.25rem)}
 .studio-page .studio-hero .studio-kicker{color:#fff;font-size:.9rem;letter-spacing:.14em}
+.studio-page .studio-hero .studio-kicker strong{color:#ff5660}
 .studio-page .studio-hero-copy{position:relative;z-index:2}
 .studio-page .studio-hero h1{font-size:clamp(2.75rem,4.65vw,4.85rem);font-weight:850;line-height:1.01;max-width:none;margin:0 0 1rem;letter-spacing:-.048em;color:#fff}
 .studio-page .studio-hero h1 em{color:#ff3b46}
@@ -46,10 +47,10 @@
 .studio-page .studio-work-image:hover img,.studio-page .studio-work-image:focus-visible img{transform:scale(1.025)}
 .studio-page .studio-expand{position:absolute;right:10px;top:10px;width:38px;height:38px;background:#fff;color:#101010;border:1px solid #e0e0e2;display:grid;place-items:center;border-radius:50%;font-size:1.2rem;line-height:1;box-shadow:0 6px 16px #0001;transition:background .2s,color .2s}
 .studio-page .studio-work-image:hover .studio-expand{color:#fff;background:#d9000c;border-color:#d9000c}
-.studio-page .studio-work-caption{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-top:.65rem}
+.studio-page .studio-work-caption{display:flex;justify-content:space-between;align-items:flex-start;gap:.6rem;margin-top:.65rem}
 .studio-page .studio-work-caption h3{font-size:clamp(1.1rem,1.6vw,1.4rem);letter-spacing:-.022em;margin:0 0 .3rem;font-weight:750}
 .studio-page .studio-work-caption p{margin:0;color:#666;font-size:.91rem}
-.studio-page .studio-work-open{font-size:.82rem;font-weight:700;color:#ad0008;border:0;background:transparent;padding:.65rem .1rem;cursor:pointer;white-space:nowrap;}
+.studio-page .studio-work-open{font-size:.82rem;font-weight:700;color:#ad0008;border:0;background:transparent;padding:.18rem .1rem;cursor:pointer;white-space:nowrap;}
 .studio-page .studio-portfolio-note{font-size:.83rem;color:#707070;margin:1.15rem 0 0}
 .studio-page .studio-services{background:#f3f3f4}
 .studio-page .studio-service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1rem,1.8vw,1.5rem)}
@@ -69,7 +70,7 @@
 .studio-page .studio-steps h3{font-size:1.25rem;letter-spacing:-.02em;margin:0 0 .35rem}
 .studio-page .studio-steps p{color:#555;margin:0;font-size:.98rem}
 .studio-page .studio-brief{background:#131313;color:#fff;isolation:isolate}
-.studio-page .studio-brief-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:start}
+.studio-page .studio-brief-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:center}
 .studio-page .studio-brief h2{color:white}
 .studio-page .studio-brief h2 em{color:#ff3b46}
 .studio-page .studio-brief .studio-kicker{color:#ff7079}
@@ -111,6 +112,14 @@
 .studio-page .studio-brief h2{max-width:17ch}
 .studio-page .studio-brief h2+p{margin:.85rem 0 1.1rem}
 .studio-page .studio-steps li:last-child{padding-bottom:0;border-bottom:0}
+@media(min-width:1050px){
+ .studio-page .studio-form{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.9rem;row-gap:.55rem}
+ .studio-page .studio-form label[for="studio-name"]{grid-column:1;grid-row:1}
+ .studio-page .studio-form #studio-name{grid-column:1;grid-row:2}
+ .studio-page .studio-form label[for="studio-service"]{grid-column:2;grid-row:1}
+ .studio-page .studio-form #studio-service{grid-column:2;grid-row:2;min-width:0}
+ .studio-page .studio-form :is(label[for="studio-message"],#studio-message,.studio-btn,p){grid-column:1/-1}
+}
 @media(max-width:1100px){
  .studio-page .studio-work-open{display:none}
  .studio-page .studio-service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem 2rem}
