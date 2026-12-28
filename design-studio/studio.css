@@ -76,13 +76,13 @@
 .studio-page .studio-brief p{color:#ddd;max-width:40ch;font-size:1.1rem}
 .studio-page .studio-contact-direct{display:block;max-width:max-content;color:#fff;font-weight:650;font-size:1.07rem;text-decoration:none;margin:.6rem 0;overflow-wrap:anywhere}
 .studio-page .studio-contact-direct:hover{color:#ff777d}
-.studio-page .studio-form{display:grid;gap:.65rem}
-.studio-page .studio-form label{color:#f4f4f4;font-weight:650;font-size:.95rem;margin:.3rem 0 0}
-.studio-page .studio-form label span{font-weight:400;color:#c4c4c4;font-size:.82rem}
+.studio-page .studio-form{display:grid;gap:.65rem;background:#fff;color:#161616}
+.studio-page .studio-form label{color:#161616;font-weight:650;font-size:.95rem;margin:.3rem 0 0}
+.studio-page .studio-form label span{font-weight:400;color:#626262;font-size:.82rem}
 .studio-page .studio-form :is(input,select,textarea){width:100%;font-family:inherit;font-size:1rem;color:#111;background:#fff;border:1px solid #ceced1;border-radius:6px;padding:.82rem;box-sizing:border-box}
 .studio-page .studio-form textarea{resize:vertical}
 .studio-page .studio-form .studio-btn{margin-top:.75rem;justify-self:start}
-.studio-page .studio-form>p{font-size:.84rem;color:#c6c6c6;margin:.35rem 0}
+.studio-page .studio-form>p{font-size:.84rem;color:#626262;margin:.35rem 0}
 .studio-page .studio-main :is(a,button,input,textarea,select):focus-visible,.studio-page .studio-lightbox :is(a,button):focus-visible{outline:3px solid #e30613;outline-offset:4px}
 .studio-page .studio-lightbox{box-sizing:border-box;border:0;border-radius:10px;background:#fff;padding:1rem;width:min(760px,94vw);max-height:94dvh;overflow:auto;color:#111;box-shadow:0 10px 55px #0006}
 .studio-page .studio-lightbox::backdrop{background:rgba(0,0,0,.85)}
