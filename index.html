@@ -705,8 +705,8 @@ for(const link of landingQuotes)link.addEventListener('click',refreshLandingPric
       <button type="button" class="rigra-assistant-close" aria-label="Fechar assistente">×</button>
     </div>
     <div class="rigra-assistant-body">
-      <p>Olá! Escolha um serviço e eu ajudo a preparar o seu pedido para o WhatsApp.</p>
-      <form class="rigra-chat-free" hidden>
+      <p>Olá! Escreva a sua pergunta ou escolha um serviço abaixo.</p>
+      <form class="rigra-chat-free">
         <div class="rigra-chat-log" role="log" aria-label="Conversa"></div>
         <label for="rigra-chat-question">Escreva a sua pergunta</label>
         <textarea id="rigra-chat-question" rows="2" maxlength="500" required placeholder="Ex.: Quanto custa criar um website?"></textarea>
@@ -747,11 +747,12 @@ for(const link of landingQuotes)link.addEventListener('click',refreshLandingPric
     support: ['Assistência técnica', 'Diga-nos qual é o equipamento e descreva o problema para podermos orientar o atendimento.', '#assistencia']
   };
   let selected;
+  let question = '';
   function updateMessage() {
     const message = selected
       ? 'Olá, RIGRA! Gostaria de informações sobre ' + selected[0] + '.'
       : 'Olá, RIGRA! Gostaria de solicitar informações.';
-    whatsapp.href = 'https://wa.me/258870777666?text=' + encodeURIComponent(message + (note.value.trim() ? '\n' + note.value.trim() : ''));
+    whatsapp.href = 'https://wa.me/258870777666?text=' + encodeURIComponent([message, question, note.value.trim()].filter(Boolean).join('\n'));
     whatsapp.dataset.whatsappService = selected ? selected[0] : 'Contacto geral';
   }
   function setOpen(open) {
@@ -768,6 +769,7 @@ for(const link of landingQuotes)link.addEventListener('click',refreshLandingPric
     button.setAttribute('aria-pressed', 'false');
     button.addEventListener('click', () => {
       selected = topics[button.dataset.topic];
+      question = '';
       for (const option of options) option.setAttribute('aria-pressed', String(button === option));
       answer.textContent = selected[1];
       info.href = selected[2];
@@ -779,6 +781,14 @@ for(const link of landingQuotes)link.addEventListener('click',refreshLandingPric
     if (info.getAttribute('href').startsWith('#')) setOpen(false);
   });
   note.addEventListener('input', updateMessage);
+  widget.addEventListener('rigra-question', event => {
+    selected = undefined;
+    question = event.detail;
+    for (const option of options) option.setAttribute('aria-pressed', 'false');
+    answer.textContent = '';
+    info.hidden = true;
+    updateMessage();
+  });
   updateMessage();
   launch.hidden = false;
 })();
@@ -788,57 +798,70 @@ for(const link of landingQuotes)link.addEventListener('click',refreshLandingPric
   const widget = document.querySelector('.rigra-assistant');
   const form = widget.querySelector('.rigra-chat-free');
   const field = form.querySelector('textarea');
-  const button = form.querySelector('button');
   const log = form.querySelector('.rigra-chat-log');
-  const status = form.querySelector('.rigra-chat-status');
-  const endpoint = 'https://rigra-assistente.onrender.com';
-  const history = [];
-  let checking = false;
-  widget.querySelector('.rigra-assistant-launch').addEventListener('click', async () => {
-    if (!form.hidden || checking) return;
-    checking = true;
-    try {
-      const result = await fetch(endpoint + '/healthz', {signal: AbortSignal.timeout(12000)});
-      if (result.ok && (await result.json()).ready) form.hidden = false;
-    } catch {
-      // The original guided chat remains available.
-    } finally { checking = false; }
-  });
-  function add(role, content) {
+  const answers = [
+    { id:'web', match:/\b(?:websites?|sites?|landing pages?|lojas? online|portefolios?|catalogos? online|paginas? web)\b/, reply:'Criamos websites institucionais, lojas online, catálogos e páginas de campanha. Para escolher, diga-me o que quer que os clientes consigam fazer no site.', link:'websites.html', extra:'Uma landing page começa em 7.500 MT. Um site institucional até quatro páginas começa em 15.000 MT e uma loja online em 35.000 MT. Domínio e alojamento são cobrados à parte. Consulte a tabela para ver as restantes opções.', priceLink:'websites.html#precos' },
+    { id:'mail', match:/\b(?:e mails?|emails?|correio corporativo|caixas? de correio)\b/, reply:'Configuramos e-mail com o domínio da sua empresa, como nome@suaempresa.co.mz. Para uma proposta, diga-nos quantas contas pretende.', link:'solucoes/mail/' },
+    { id:'erp', match:/\b(?:erp|facturacao|faturacao|pos|ponto de venda|gestao de stock|frota|contabilidade)\b/, reply:'O RIGRA ERP reúne módulos de gestão, facturação, contabilidade, ponto de venda e frota, entre outros. Pode consultar os módulos e as demonstrações e pedir uma proposta para o seu negócio.', link:'erp.html#demonstracao' },
+    { id:'starlink', match:/\b(?:starlink|internet por satelite|antena|perdeu o sinal)\b/, reply:'A RIGRA instala e configura Starlink. Para instalação ou problemas de sinal, indique a localidade e o que está a acontecer para a equipa avaliar.', link:'#servicos' },
+    { id:'security', match:/\b(?:cctv|camaras?(?: de seguranca)?|videovigilancia)\b/, reply:'Instalamos câmaras de segurança para casas e empresas. Para pedir uma proposta, indique a localidade e quantos espaços pretende cobrir.', link:'solucoes/security/' },
+    { id:'network', match:/\b(?:wi fi|wifi|cabos? de rede|rede de computadores|router)\b/, reply:'Instalamos e mantemos redes por cabo e Wi-Fi. Indique se precisa de uma instalação nova ou de ajuda com uma rede existente.', link:'solucoes/support/' },
+    { id:'support', match:/\b(?:assistencia|reparacao|reparar|portatil|computador|nao liga|ecran partido)\b/, reply:'A assistência técnica da RIGRA faz diagnóstico e reparação de computadores e portáteis. Indique o modelo do equipamento e o sintoma, por exemplo se não liga ou se o ecrã fica preto.', link:'#assistencia' },
+    { id:'academy', match:/\b(?:aulas?|formacao|cursos?|academy|aprender)\b/, reply:'A RIGRA Academy tem aulas de informática ao domicílio. Na secção de formação pode consultar os pacotes e indicar o horário que prefere.', link:'#aulas' },
+    { id:'design', match:/\b(?:flyers?|design grafico|logotipos?|identidade visual)\b/, reply:'O RIGRA Design Studio cria materiais visuais para empresas e campanhas. Para uma proposta, indique o tipo de peça, o formato e a data pretendida.', link:'design-studio/' },
+    { id:'social', match:/\b(?:redes sociais|facebook|instagram|tiktok|marketing digital|gestao digital)\b/, reply:'A RIGRA planeia conteúdos, cria publicações e gere páginas de redes sociais. Indique as plataformas e o objectivo da sua empresa.', link:'solucoes/digital/' },
+    { id:'ai', match:/\b(?:ia|inteligencia artificial|chatbot|agente virtual)\b/, reply:'A RIGRA desenvolve soluções de IA e automação. Explique que tarefa quer automatizar para a equipa avaliar a melhor opção.', link:'solucoes/ai/' },
+    { id:'contact', match:/\b(?:contactos?|contactar|telefone|localizacao|onde fica|onde estao|morada)\b/, reply:'A RIGRA está em Nacala-Porto. Pode falar connosco pelo WhatsApp +258 87 077 7666 ou escrever para geral@rigra.co.mz.', link:'contactos.html' }
+  ];
+  function findAnswer(input, previous) {
+    const text = input.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, ' ').trim();
+    const price = /\b(?:precos?|cust[ao]|quanto|valores?|orcamento)\b/.test(text);
+    const matches = answers.filter(item => item.match.test(text));
+    const specific = matches.filter(item => item.id !== 'support' && item.id !== 'contact');
+    const candidates = specific.length ? specific : matches;
+    const chosen = candidates.length === 1 ? candidates[0] : (!candidates.length && price ? previous : undefined);
+    if (chosen) {
+      if (price && chosen.extra) return { ...chosen, reply:chosen.extra, link:chosen.priceLink };
+      if (price && chosen.id !== 'contact') return { ...chosen, reply:chosen.reply + ' Para confirmar o preço aplicável, pode pedir uma proposta pelo WhatsApp.' };
+      return chosen;
+    }
+    if (/^(?:ola|oi|bom dia|boa tarde|boa noite)$/.test(text)) return {reply:'Olá! Pergunte-me sobre websites, e-mail corporativo, ERP, assistência técnica, Starlink ou outro serviço da RIGRA.'};
+    if (/^(?:obrigad[oa]|muito obrigad[oa]|valeu)$/.test(text)) return {reply:'De nada! Se precisar de mais alguma informação, estou por aqui.'};
+    return {reply:candidates.length > 1
+      ? 'Identifiquei mais de um serviço. Pode indicar qual quer tratar primeiro? Também pode continuar pelo WhatsApp com a sua pergunta.'
+      : 'Ainda não tenho informação suficiente para responder a essa pergunta. Se quiser, continue pelo WhatsApp e a equipa da RIGRA poderá ajudar.'};
+  }
+
+  let previous;
+  function add(role, content, href) {
     const line = document.createElement('p');
     line.dataset.role = role;
     line.textContent = (role === 'user' ? 'Você: ' : 'RIGRA: ') + content;
+    if (href) {
+      const link = document.createElement('a');
+      link.href = href;
+      link.textContent = 'Ver detalhes';
+      link.addEventListener('click', () => {
+        if (href.startsWith('#')) widget.querySelector('.rigra-assistant-close').click();
+      });
+      line.append(document.createElement('br'), link);
+    }
     log.append(line);
+    if (log.children.length > 20) log.firstElementChild.remove();
     log.scrollTop = log.scrollHeight;
   }
-  form.addEventListener('submit', async event => {
+  form.addEventListener('submit', event => {
     event.preventDefault();
     const content = field.value.trim();
-    if (!content || button.disabled) return;
-    button.disabled = true;
-    field.readOnly = true;
-    status.textContent = 'A preparar a resposta…';
-    const messages = [...history.slice(-8), {role:'user', content}];
-    try {
-      const response = await fetch(endpoint + '/chat', {
-        method:'POST', headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({messages}), signal:AbortSignal.timeout(55000)
-      });
-      const data = await response.json();
-      if (!response.ok || !data.reply) throw Error(data.error || 'Resposta indisponível.');
-      add('user', content);
-      add('assistant', data.reply);
-      history.push({role:'user', content}, {role:'assistant', content:data.reply});
-      if (history.length > 8) history.splice(0, 2);
-      field.value = '';
-      status.textContent = '';
-    } catch {
-      status.textContent = 'Não foi possível responder agora. Pode tentar novamente ou continuar no WhatsApp.';
-    } finally {
-      button.disabled = false;
-      field.readOnly = false;
-      if (!widget.querySelector('.rigra-assistant-panel').hidden && form.contains(document.activeElement)) field.focus();
-    }
+    if (!content) return;
+    const answer = findAnswer(content, previous);
+    previous = answer.id ? answer : undefined;
+    add('user', content);
+    add('assistant', answer.reply, answer.link);
+    widget.dispatchEvent(new CustomEvent('rigra-question', {detail:content}));
+    field.value = '';
+    field.focus();
   });
 })();
 </script>
