@@ -5,6 +5,14 @@
  const nav=header?.querySelector('.rigra-header-nav');
  if(!menu||!nav)return;
  document.body.classList.add('rigra-header-ready');
+ const spacer=document.createElement('div');
+ spacer.className='rigra-mobile-header-spacer';
+ spacer.setAttribute('aria-hidden','true');
+ header.after(spacer);
+ const fitHeader=()=>document.documentElement.style.setProperty('--rigra-header-height',header.offsetHeight+'px');
+ fitHeader();
+ if(typeof ResizeObserver==='function') new ResizeObserver(fitHeader).observe(header);
+ else window.addEventListener('resize',fitHeader);
  const setOpen=open=>{menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open)};
  if(menu.classList.contains('rigra-menu-new')){
    menu.addEventListener('click',()=>setOpen(menu.getAttribute('aria-expanded')!=='true'));
@@ -26,7 +34,7 @@
   const widget = document.querySelector('.rigra-assistant');
   const launch = widget.querySelector('.rigra-assistant-launch');
   const panel = widget.querySelector('.rigra-assistant-panel');
-  const close = widget.querySelector('.rigra-assistant-close');
+  const close = widget.querySelector('.rigra-assistant-close:not(.rigra-assistant-reset)');
   const form = widget.querySelector('.rigra-chat-free');
   const field = form.querySelector('textarea');
   const send = form.querySelector('button');
@@ -45,7 +53,8 @@
     state.topic = typeof saved.topic === 'string' ? saved.topic : null;
     state.messages = Array.isArray(saved.messages) ? saved.messages.filter(item =>
       item && ['user', 'assistant'].includes(item.role) && typeof item.content === 'string'
-    ).slice(-20) : [];
+    ).slice(-20).map(({question, ...message}) => question && !message.whatsappText
+      ? {...message, whatsappText:'Gostaria de falar com a equipa da RIGRA.'} : message) : [];
   } catch {
     // A conversa continua a funcionar se o armazenamento estiver desactivado.
   }
@@ -159,17 +168,16 @@
     const countMatch = text.match(/\b(\d+|uma|um|duas|dois|tres|quatro|cinco|seis|sete|oito|nove|dez) (?:contas?|caixas?|e mails?|emails?)\b/);
     const lastServiceReply = previous?.id === 'mail' && state.messages.slice().reverse().find(item =>
       item.role === 'assistant' && item.content !== regras.semResposta);
+    const explicitDomain = /\b(?:nao|ainda nao) (?:tenho|temos) (?:um )?dominio\b/.test(text) ? false
+      : /\b(?:ja )?(?:tenho|temos) (?:um )?dominio\b/.test(text) ? true : null;
     const waitingForAccounts = lastServiceReply && /Quantas contas precisa\?$/i.test(lastServiceReply.content);
     const requestedAccounts = countMatch ? Number(countMatch[1]) || accountNumbers[countMatch[1]]
       : waitingForAccounts ? Number(text) || accountNumbers[text] || 0 : 0;
     if (asksForPerson(text, regras)) {
-      const recent = state.messages.slice(0, -1).filter(item => item.role === 'user')
-        .map(item => item.content).filter(message => {
-          const value = normalizeMessage(message, knowledge);
-          return !confirms(value, regras) && !regras.cumprimentos.some(term => normalize(term) === value);
-        }).slice(-3);
-      return {reply:'Claro. Pode falar com a equipa da RIGRA pelo WhatsApp. A mensagem fica pronta para rever e enviar.',
-        handoff:true, question:[input, ...recent].join('\n')};
+      return {reply:'Claro. Pode falar com a equipa da RIGRA pelo WhatsApp. O pedido fica pronto para rever e enviar.', handoff:true};
+    }
+    if (/^(?:(?:quero|como posso|como faco para) )?(?:apagar|limpar|reiniciar|eliminar) (?:esta |a |o )?(?:conversa|chat|historico)$/.test(text)) {
+      return {reply:'Toque em ↻, no cabeçalho, para começar uma nova conversa. O chat fica aberto.'};
     }
     const price = regras.termosDePreco.some(term => contains(text, term));
     const score = item => Math.max(0, ...item.termos
@@ -186,6 +194,9 @@
       const pendingQuantity = lastReply && /(?:Tem muitos produtos para publicar|Quantos produtos pretende publicar, aproximadamente)\?$/i.test(lastReply.content);
       if (pendingQuantity) {
         const count = text.match(/^(?:(?:sim|nao|tenho|temos|sao|uns|umas|cerca de|mais de|menos de|aproximadamente|por volta de) )*(\d+)(?: (?:produtos|artigos|itens))?$/);
+        if (/\b(?:nao sei|ainda nao sei|nao tenho a certeza|nao tenho nocao)\b/.test(text)) {
+          return {topic:previous, reply:'Pode começar pelos produtos principais. Já tem os nomes, fotos e preços dos primeiros produtos?'};
+        }
         if (count) return {topic:previous,
           reply:'Com essa quantidade, vale a pena organizar o catálogo por categorias. Já tem uma lista dos produtos com nomes, fotos e preços?'};
         if (!/\b(?:nao|nem|sem)\b/.test(text) &&
@@ -235,6 +246,27 @@
     const website = temas.find(item => item.id === 'web');
     const webMention = score(website) > 0;
     const mailMention = score(temas.find(item => item.id === 'mail')) > 0;
+    if (mailMention && explicitDomain !== null && requestedAccounts > 0) {
+      const quantity = requestedAccounts === 1 ? 'uma conta' : requestedAccounts + ' contas';
+      return {topic:temas.find(item => item.id === 'mail'), mailAccounts:requestedAccounts, mailDomain:explicitDomain,
+        reply:'O e-mail corporativo para ' + quantity + ' é sob proposta. ' +
+          (explicitDomain ? 'Podemos usar o domínio que já tem.' : 'Podemos incluir um domínio na proposta.') +
+          ' Quer falar com a equipa para pedir um orçamento?'};
+    }
+    if ((previous?.id === 'starlink' || /\bstarlink\b/.test(text)) &&
+        /\b(?:cancelar|cancelamento|suspender|pausar)\b/.test(text)) {
+      return {reply:'A suspensão ou o cancelamento da subscrição deve ser tratado com a Starlink. Se precisa de ajuda com a instalação ou configuração, a equipa da RIGRA pode orientar.'};
+    }
+    if (previous?.id === 'starlink' && /^(?:e )?(?:qual (?:e )?)?(?:o )?(?:prazo|quanto tempo|demora quanto tempo)(?: de instalacao)?$/.test(text)) {
+      return {topic:previous, reply:'O prazo de instalação depende da localidade e da disponibilidade da equipa. Podemos confirmar pelo WhatsApp.', handoff:true};
+    }
+    if (/\b(?:so|apenas) (?:quero|preciso de) (?:o )?(?:alojamento|hospedagem)\b/.test(text)) {
+      return {topic:temas.find(item => item.id === 'cloud'), reply:'A RIGRA Cloud pode avaliar o alojamento do seu site existente. Já tem domínio próprio?'};
+    }
+    if (mailMention && /\b(?:usar|ligar|configurar) (?:o |meu |o meu )?dominio (?:no|para o) (?:e mail|email)\b/.test(text)) {
+      return {topic:temas.find(item => item.id === 'mail'), mailDomain:true,
+        reply:'Podemos avaliar a configuração do e-mail com o domínio que já usa no site. Quantas contas precisa?'};
+    }
     const socialMention = score(temas.find(item => item.id === 'social')) > 0;
     if (webMention && !mailMention && !socialMention && price &&
         /\b(?:alojamento|hospedagem)\b/.test(text) && /\b(?:site|sites|website|websites) e\b/.test(text)) {
@@ -279,7 +311,7 @@
     }
     const waitingForDomain = lastServiceReply && /Já tem domínio próprio\?$/i.test(lastServiceReply.content);
     const domainReply = /^(?:(?:sim|nao) )?(?:ja )?(?:tenho|temos|nao tenho|nao temos|ainda nao tenho|ainda nao temos) (?:um )?dominio(?: proprio)?$/;
-    const shortDomainReply = /^(?:sim|s|sim tenho|sim ja tenho|ja tenho|temos|nao|nao tenho|nao temos|ainda nao)$/;
+    const shortDomainReply = /^(?:sim|s|sim tenho|sim ja tenho|ja tenho|temos|nao|nao tenho|nao temos|ainda nao|ainda nao tenho|nao ainda nao)$/;
     if (previous?.id === 'mail' && (domainReply.test(text) || (waitingForDomain && shortDomainReply.test(text)))) {
       const hasDomain = !/\bnao\b/.test(text);
       const detail = hasDomain ? 'Podemos usar o domínio que já tem.' : 'Podemos incluir um domínio na proposta.';
@@ -305,7 +337,7 @@
     const [faq, nextFaq] = ranked((knowledge.perguntas || []).filter(item => price || !item.soPreco));
     if (faq && (!nextFaq || faq.score > nextFaq.score)) {
       const {tema, resposta, pagina} = faq.item;
-      return {topic:temas.find(item => item.id === tema), reply:resposta, link:pagina, linkLabel:faq.item.rotuloLink,
+      return {topic:tema === 'contact' && previous ? undefined : temas.find(item => item.id === tema), reply:resposta, link:pagina, linkLabel:faq.item.rotuloLink,
         ...(faq.item.soPreco && tema === 'web' ? {webFormat:faq.item.termos[0]} : {})};
     }
     const matches = ranked(temas);
@@ -469,12 +501,28 @@
     send.disabled = true;
     log.replaceChildren();
     add('assistant', 'Olá! Como posso ajudar?', undefined, undefined, false);
-    saveState();
-    field.focus();
+    setOpen(true, false);
+    reset.focus();
   });
-  function add(role, content, href, question, remember = true, linkLabel) {
+  function handoffText(answer, technical) {
+    const topic = answer.topic?.id || state.topic;
+    if (technical || state.diagnostico || topic === 'support') return 'Preciso de ajuda com assistência técnica.';
+    if (topic === 'mail' && Number.isSafeInteger(state.mailAccounts) && state.mailAccounts > 0) {
+      const count = state.mailAccounts === 1 ? 'uma conta' : state.mailAccounts + ' contas';
+      const domain = state.mailDomain === true ? ' Já tenho domínio próprio.' :
+        state.mailDomain === false ? ' Preciso de incluir um domínio.' : '';
+      return 'Gostaria de uma proposta de e-mail corporativo para ' + count + '.' + domain;
+    }
+    const services = {web:'websites', showcase:'modelos de websites', digital360:'Digital 360', mail:'e-mail corporativo',
+      starlink:'instalação ou configuração de Starlink', academy:'formação', design:'Design Studio', cloud:'RIGRA Cloud',
+      network:'redes', security:'CCTV', apps:'aplicações', social:'gestão de redes sociais'};
+    const service = /^erp(?:-|$)/.test(topic || '') ? 'RIGRA ERP' : Object.hasOwn(services, topic) ? services[topic] : null;
+    return service ? 'Gostaria de falar sobre ' + service + '.' : 'Gostaria de falar com a equipa da RIGRA.';
+  }
+
+  function add(role, content, href, whatsappText, remember = true, linkLabel) {
     if (remember) {
-      state.messages.push({role, content, href, question, linkLabel});
+      state.messages.push({role, content, href, whatsappText, linkLabel});
       if (state.messages.length > 20) state.messages.shift();
       saveState();
     }
@@ -490,9 +538,9 @@
         line.append(document.createElement('br'), link);
       }
     }
-    if (typeof question === 'string' && question) {
+    if (typeof whatsappText === 'string' && whatsappText) {
       const link = document.createElement('a');
-      link.href = 'https://wa.me/258870777666?text=' + encodeURIComponent('Olá, RIGRA! ' + question);
+      link.href = 'https://wa.me/258870777666?text=' + encodeURIComponent('Olá, RIGRA! ' + whatsappText);
       link.target = '_blank';
       link.rel = 'noopener';
       link.dataset.whatsappService = 'Contacto geral';
@@ -504,7 +552,9 @@
     if (log.children.length > 21) log.firstElementChild.remove();
     log.scrollTop = log.scrollHeight;
   }
-  for (const {role, content, href, question, linkLabel} of state.messages) add(role, content, href, question, false, linkLabel);
+  for (const {role, content, href, whatsappText, question, linkLabel} of state.messages) {
+    add(role, content, href, whatsappText || (question ? 'Gostaria de falar com a equipa da RIGRA.' : undefined), false, linkLabel);
+  }
   setOpen(state.open, false);
   form.addEventListener('submit', async event => {
     event.preventDefault();
@@ -523,11 +573,12 @@
     log.append(typing);
     log.scrollTop = log.scrollHeight;
     const delay = new Promise(resolve => setTimeout(resolve, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 520));
-    let answer;
+    let answer, technical;
     try {
       const [knowledge] = await Promise.all([loadKnowledge(), delay]);
       const previous = knowledge.temas.find(topic => topic.id === state.topic);
-      answer = technicalAnswer(content, knowledge) || findAnswer(content, previous, knowledge);
+      technical = technicalAnswer(content, knowledge);
+      answer = technical || findAnswer(content, previous, knowledge);
       if (answer.mailAccounts) state.mailAccounts = answer.mailAccounts;
       if (typeof answer.mailDomain === 'boolean') state.mailDomain = answer.mailDomain;
       if (answer.topic) {
@@ -545,6 +596,6 @@
       reset.disabled = false;
       send.disabled = !field.value.trim();
     }
-    add('assistant', answer.reply, answer.link, answer.handoff ? (answer.question || content) : undefined, true, answer.linkLabel);
+    add('assistant', answer.reply, answer.link, answer.handoff ? handoffText(answer, technical) : undefined, true, answer.linkLabel);
   });
 })();

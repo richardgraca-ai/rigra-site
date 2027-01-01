@@ -316,7 +316,10 @@
         "contacto da rigra",
         "onde ficam",
         "onde vocês ficam",
-        "onde fica a rigra"
+        "onde fica a rigra",
+        "onde posso encontrar a rigra",
+        "onde encontro a rigra",
+        "onde posso encontrar vos"
       ],
       "resposta": "Estamos em Nacala-Porto. Pode falar connosco pelo WhatsApp +258 87 077 7666 ou pelo e-mail geral@rigra.co.mz.",
       "pagina": "contactos.html"
@@ -379,7 +382,11 @@
         "sites que fizeram",
         "sk corporation",
         "sk decor",
-        "dj briffeiro"
+        "dj briffeiro",
+        "modelos para hotel",
+        "modelo para hotel",
+        "modelo para alojamento",
+        "modelos para alojamento"
       ],
       "resposta": "Pode experimentar dez modelos no RIGRA Showcase, incluindo comércio, restauração, hotelaria, saúde, logística e imobiliário. Também encontra projectos publicados, como SK Corporation e SK Decor e o portefólio do DJ Briffeiro.",
       "pagina": "modelos/"
@@ -584,7 +591,16 @@
           "está a sair fumo",
           "saiu fumo",
           "começou a deitar fumo",
-          "ficou a cheirar a queimado"
+          "ficou a cheirar a queimado",
+          "saiu fumaça",
+          "sai fumaça",
+          "está a sair fumaça",
+          "saiu fumo do carregador",
+          "bateria inchou",
+          "bateria do laptop inchou",
+          "bateria do portátil inchou",
+          "bateria do computador inchou",
+          "bateria começou a inchar"
         ],
         "inicio": "seguranca"
       },
@@ -600,7 +616,14 @@
           "água caiu no",
           "caiu líquido",
           "caiu café",
-          "derramei café"
+          "derramei café",
+          "entornou água",
+          "entornei água",
+          "entornou líquido",
+          "derramou água",
+          "caiu água no pc",
+          "molhou o computador",
+          "molhou o portátil"
         ],
         "inicio": "liquido"
       },
@@ -818,7 +841,15 @@
           "laptop está lento",
           "computador demora a arrancar",
           "pc demora a arrancar",
-          "computador está muito lento"
+          "computador está muito lento",
+          "pc está travando",
+          "pc tá travando",
+          "está a travar",
+          "computador está a travar",
+          "computador trava",
+          "pc travando",
+          "pc trava",
+          "laptop travando"
         ],
         "inicio": "lentidao"
       },
@@ -1668,7 +1699,8 @@
       "info": "informação",
       "orc": "orçamento",
       "tlm": "telemóvel",
-      "lptop": "laptop"
+      "lptop": "laptop",
+      "ta": "está"
     },
     "gralhas": {
       "comptador": "computador",
@@ -1700,7 +1732,8 @@
       "mtos": "muitos",
       "mutios": "muitos",
       "muintos": "muitos",
-      "prdutos": "produtos"
+      "prdutos": "produtos",
+      "trvando": "travando"
     },
     "vocabulario": [
       "computador",

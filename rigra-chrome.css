@@ -43,9 +43,12 @@ body .site-footer.rigra-footer-v2::before{content:"";position:absolute;top:0;lef
 .rigra-footer-v2 .rigra-footer-social-link:is(:hover,:focus-visible){background:#a7000a;border-color:#ff747e;color:#fff;text-decoration:none!important}
 .rigra-footer-v2 a:focus-visible{outline:2px solid #ff828b;outline-offset:3px;text-decoration:none!important}
 .rigra-footer-v2 .rigra-footer-copyright{width:min(1220px,calc(100% - 8vw));color:#bdbdc2;font-size:.81rem;line-height:1.4;margin:1.15rem auto 0;padding:0;border:0;text-align:center}
+.rigra-mobile-header-spacer{display:none}
 @media(max-width:1050px){
- html:has(.rigra-site-header){scroll-padding-top:12px}
+ html:has(body.rigra-header-ready .rigra-site-header){scroll-padding-top:calc(var(--rigra-header-height, 102px) + 12px)}
  body .rigra-site-header{position:static}
+ body.rigra-header-ready .rigra-site-header{position:fixed;inset:0 0 auto;z-index:50;width:100%;overflow:visible}
+ .rigra-mobile-header-spacer{display:block;height:var(--rigra-header-height, 102px)}
  .rigra-site-header .rigra-contact-strip-inner{justify-content:center}
  .rigra-site-header .rigra-contact-tagline{display:none}
  .rigra-site-header .rigra-contact-links{justify-content:center}
@@ -153,3 +156,10 @@ body:has(.rigra-site-header) main a:is([href^="tel:"],[href^="mailto:"]):focus-v
 
 .rigra-assistant-controls { display:flex; align-items:center; flex:none; }
 .rigra-assistant-reset:disabled { opacity:.5; cursor:default; }
+
+@media(max-width:1050px){
+ body.rigra-header-ready .rigra-site-header .rigra-header-row:has(.rigra-header-menu[aria-expanded="true"]) :is(#navigation,.rigra-header-nav){
+  position:absolute;inset:100% 0 auto;width:100%;max-height:max(0px,calc(100dvh - var(--rigra-header-height, 102px)));
+  overflow:auto;overscroll-behavior:contain;background:white;padding:.5rem 4vw .8rem;border-bottom:1px solid #e6e6e8;box-shadow:0 8px 14px #1112
+ }
+}
