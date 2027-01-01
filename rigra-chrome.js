@@ -188,10 +188,31 @@
       .sort((left, right) => right.score - left.score);
     const questions = knowledge.perguntas || [];
     const formats = ranked(questions.filter(item => item.tema === 'web' && item.soPreco));
+    const productCategory = (knowledge.categoriasCatalogo || []).find(category =>
+      category.termos.some(term => contains(text, term)));
+    if (productCategory && /\b(?:vender|venda)\b/.test(text) && /\b(?:online|na internet|pelo site)\b/.test(text) &&
+        !/\b(?:nao|nem|sem)\b/.test(text)) {
+      return {topic:temas.find(item => item.id === 'web'), webFormat:'loja online',
+        reply:'Podemos criar um site para vender ' + productCategory.nome +
+          '. Quer receber pagamentos no site ou receber pedidos pelo WhatsApp?'};
+    }
+
     if (previous?.id === 'web' && state.webFormat === 'catálogo online') {
       const lastReply = state.messages.slice().reverse().find(item =>
         item.role === 'assistant' && item.content !== regras.semResposta);
       const pendingQuantity = lastReply && /(?:Tem muitos produtos para publicar|Quantos produtos pretende publicar, aproximadamente)\?$/i.test(lastReply.content);
+      const pendingMaterials = lastReply &&
+        /(?:Já tem uma lista dos produtos com nomes, fotos e preços|Já tem os nomes, fotos e preços dos primeiros produtos|Já tem as fotos e os preços das peças que pretende publicar|Já tem as fotos e os preços dos produtos que pretende publicar)\?$/i.test(lastReply.content);
+      if ((pendingQuantity || pendingMaterials) && /\b(?:so tenho|tenho apenas|apenas tenho) fotos\b/.test(text)) {
+        return {topic:previous, reply:'Podemos começar pelas fotos que já tem. Para preparar o catálogo, faltam os nomes e os preços dos artigos que quer publicar primeiro.'};
+      }
+      if ((pendingQuantity || pendingMaterials) && productCategory &&
+          !regras.termosDePreco.some(term => contains(text, term)) && !/\b(?:nao|nem|sem)\b/.test(text)) {
+        const item = productCategory.nome === 'roupas' ? 'peças' : 'produtos';
+        return {topic:previous, reply:'Para um catálogo de ' + productCategory.nome +
+          ', podemos organizar por ' + productCategory.exemplos +
+          '. Já tem as fotos e os preços ' + (item === 'peças' ? 'das peças' : 'dos produtos') + ' que pretende publicar?'};
+      }
       if (pendingQuantity) {
         const count = text.match(/^(?:(?:sim|nao|tenho|temos|sao|uns|umas|cerca de|mais de|menos de|aproximadamente|por volta de) )*(\d+)(?: (?:produtos|artigos|itens))?$/);
         if (/\b(?:nao sei|ainda nao sei|nao tenho a certeza|nao tenho nocao)\b/.test(text)) {
@@ -209,7 +230,7 @@
           return {topic:previous, reply:'Pode começar com os produtos principais e acrescentar outros depois. Já tem os nomes, fotos e preços dos primeiros produtos?'};
         }
       }
-      if (lastReply && /(?:Já tem uma lista dos produtos com nomes, fotos e preços|Já tem os nomes, fotos e preços dos primeiros produtos)\?$/i.test(lastReply.content)) {
+      if (pendingMaterials) {
         if (/^(?:sim|s|ja tenho|tenho tudo|ja tenho tudo|esta tudo pronto)$/.test(text)) return {topic:previous,
           reply:'Óptimo. Pode partilhar a lista com a equipa para prepararmos a proposta do catálogo.', handoff:true};
         if (/^(?:nao|n|ainda nao|nao tenho|ainda nao tenho|so tenho fotos|so tenho os nomes)$/.test(text)) return {topic:previous,

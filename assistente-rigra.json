@@ -1733,7 +1733,9 @@
       "mutios": "muitos",
       "muintos": "muitos",
       "prdutos": "produtos",
-      "trvando": "travando"
+      "trvando": "travando",
+      "rupas": "roupas",
+      "ropas": "roupas"
     },
     "vocabulario": [
       "computador",
@@ -1768,7 +1770,11 @@
       "muitos",
       "produtos",
       "aproximadamente",
-      "categorias"
+      "categorias",
+      "vestuario",
+      "calcados",
+      "cosmeticos",
+      "roupas"
     ]
   },
   "objectivosWebsite": [
@@ -1807,6 +1813,75 @@
         "apresentar a sua empresa"
       ],
       "resposta": "Um site institucional pode apresentar a empresa, os serviços e os contactos. Que informação quer destacar?"
+    }
+  ],
+  "categoriasCatalogo": [
+    {
+      "nome": "roupas",
+      "termos": [
+        "roupas",
+        "roupa",
+        "vestuário",
+        "moda",
+        "camisolas",
+        "vestidos",
+        "calças",
+        "t shirts"
+      ],
+      "exemplos": "tipo de peça, tamanho e cor"
+    },
+    {
+      "nome": "calçado",
+      "termos": [
+        "calçados",
+        "calçado",
+        "sapatos",
+        "sapatilhas",
+        "sandálias"
+      ],
+      "exemplos": "tipo de calçado, tamanho e cor"
+    },
+    {
+      "nome": "peças de automóvel",
+      "termos": [
+        "peças de carros",
+        "peças para carros",
+        "peças de automóvel",
+        "peças auto",
+        "autopeças"
+      ],
+      "exemplos": "tipo de peça, marca e modelo"
+    },
+    {
+      "nome": "cosméticos",
+      "termos": [
+        "cosméticos",
+        "maquilhagem",
+        "perfumes",
+        "produtos de beleza"
+      ],
+      "exemplos": "tipo de produto e marca"
+    },
+    {
+      "nome": "electrónica",
+      "termos": [
+        "electrónica",
+        "eletrónica",
+        "telemóveis",
+        "celulares",
+        "acessórios de telemóvel"
+      ],
+      "exemplos": "tipo de produto, marca e modelo"
+    },
+    {
+      "nome": "alimentos",
+      "termos": [
+        "alimentos",
+        "produtos alimentares",
+        "bebidas",
+        "comida"
+      ],
+      "exemplos": "tipo de produto, formato e peso"
     }
   ]
 }
