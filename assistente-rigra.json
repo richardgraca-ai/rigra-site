@@ -128,7 +128,10 @@
         "caixas de correio",
         "e-mail da empresa",
         "email da empresa",
-        "email com domínio"
+        "email com domínio",
+        "email empresarial",
+        "e mail empresarial",
+        "emails empresariais"
       ],
       "resposta": "Configuramos e-mails com o domínio da sua empresa, Outlook, migração, assinaturas e autenticação do domínio. Quantas contas precisa?",
       "pagina": "solucoes/mail/",
@@ -578,7 +581,10 @@
           "carregador faz faíscas",
           "carregador está a fazer faíscas",
           "carregador está a deitar fumo",
-          "está a sair fumo"
+          "está a sair fumo",
+          "saiu fumo",
+          "começou a deitar fumo",
+          "ficou a cheirar a queimado"
         ],
         "inicio": "seguranca"
       },
@@ -1610,6 +1616,32 @@
         "website para restaurante"
       ],
       "resposta": "O modelo Mesa do Bairro, para restaurantes, começa em 15.000 MZN. Inclui menu, horários e pedidos de reserva."
+    },
+    {
+      "tema": "contact",
+      "pagina": "contactos.html",
+      "termos": [
+        "vosso email",
+        "vosso e mail",
+        "email da rigra",
+        "e mail da rigra",
+        "qual o contacto eletrónico"
+      ],
+      "resposta": "O e-mail geral da RIGRA é geral@rigra.co.mz."
+    },
+    {
+      "tema": "web",
+      "pagina": "websites.html",
+      "termos": [
+        "melhorar meu site",
+        "melhorar o meu site",
+        "tenho um site conseguem melhorar",
+        "refazer meu site",
+        "refazer o meu site",
+        "modernizar meu site",
+        "modernizar o meu site"
+      ],
+      "resposta": "Podemos avaliar melhorias no seu website. O que quer mudar primeiro: o visual, o conteúdo ou alguma funcionalidade?"
     }
   ],
   "correcao": {

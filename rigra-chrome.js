@@ -154,6 +154,9 @@
     if (confirms(text, regras)) return {reply: state.diagnostico
       ? 'Certo. Quando puder, diga-me o que observou para continuarmos.'
       : 'Certo. Se precisar de mais alguma coisa, estou por aqui.'};
+    const accountNumbers = {uma:1, um:1, duas:2, dois:2, tres:3, quatro:4, cinco:5, seis:6, sete:7, oito:8, nove:9, dez:10};
+    const countMatch = text.match(/\b(\d+|uma|um|duas|dois|tres|quatro|cinco|seis|sete|oito|nove|dez) (?:contas?|caixas?|e mails?|emails?)\b/);
+    const requestedAccounts = countMatch ? Number(countMatch[1]) || accountNumbers[countMatch[1]] : 0;
     if (asksForPerson(text, regras)) {
       const recent = state.messages.slice(0, -1).filter(item => item.role === 'user')
         .map(item => item.content).filter(message => {
@@ -174,6 +177,46 @@
     const formats = ranked(questions.filter(item => item.tema === 'web' && item.soPreco));
     const previousFormat = questions.find(item => item.tema === 'web' && item.soPreco && item.termos[0] === state.webFormat);
     const website = temas.find(item => item.id === 'web');
+    const webMention = score(website) > 0;
+    const mailMention = score(temas.find(item => item.id === 'mail')) > 0;
+    const socialMention = score(temas.find(item => item.id === 'social')) > 0;
+    if (webMention && !mailMention && !socialMention && price &&
+        /\b(?:alojamento|hospedagem)\b/.test(text) && /\b(?:site|sites|website|websites) e\b/.test(text)) {
+      return {topic:website, reply:'O desenvolvimento depende do formato. Uma landing page começa em 7.500 MZN, e domínio e alojamento custam 2.500 MZN por ano, à parte.', link:'websites.html#precos'};
+    }
+    if (webMention && (mailMention || socialMention) &&
+        /\b(?:e|tambem|mais|com)\b/.test(text)) {
+      const digital = temas.find(item => item.id === 'digital360');
+      const base = formats.length === 1 ? formats[0].item.resposta : 'Uma landing page começa em 7.500 MZN.';
+      const extra = mailMention ? 'O e-mail corporativo é sob proposta.' : 'A gestão de redes sociais é sob proposta.';
+      return {topic:digital, reply:price
+        ? base + ' ' + extra + ' A RIGRA também pode preparar uma proposta Digital 360.'
+        : 'Sim. Podemos combinar esses serviços numa proposta. O Digital 360 reúne website, e-mail corporativo e gestão de redes sociais num pacote.', link:digital.pagina};
+    }
+    if (previous?.id === 'digital360' && /^(?:os dois|ambos|todos|quero os dois|quero ambos)$/.test(text)) {
+      return {topic:previous, reply:'Podemos preparar uma proposta conjunta. Diga-me o tipo de negócio e o que pretende alcançar com estes serviços.', link:previous.pagina};
+    }
+    if (previous?.id === 'web' || previous?.id === 'showcase') {
+      const maintenance = /\bmanutencao\b/.test(text);
+      const hosting = /^(?:e )?(?:(?:o|sobre|quanto custa o|qual (?:e )?o preco do) )?(?:alojamento|dominio|dominio e alojamento|alojamento e dominio)\b/.test(text);
+      if ((maintenance && (price || /^(?:e )?(?:a )?manutencao$/.test(text))) || hosting) {
+        const detail = questions.find(item => item.termos[0] === (maintenance ? 'manutenção do site' : 'domínio e alojamento'));
+        if (detail) return {topic:previous, reply:detail.resposta, link:detail.pagina};
+      }
+    }
+    if (previous?.id === 'erp' || previous?.id?.startsWith('erp-')) {
+      if (/\b(?:demonstracao|demo)\b/.test(text)) {
+        return {topic:previous, reply:'Pode pedir uma demonstração do RIGRA ERP. Indique o ramo de actividade e os módulos que quer ver.', link:'erp.html#demonstracao'};
+      }
+    }
+    if (previous?.id === 'mail' && /^(?:sim )?(?:ja )?(?:tenho|temos|nao tenho|nao temos|ainda nao tenho|ainda nao temos) (?:um )?dominio(?: proprio)?$/.test(text)) {
+      const hasDomain = !/\bnao\b/.test(text);
+      return {topic:previous, reply:(hasDomain
+        ? 'Podemos avaliar a configuração com o domínio que já tem.'
+        : 'Podemos incluir a configuração de um domínio na proposta.') + (state.mailAccounts
+        ? ' A equipa pode preparar uma proposta para ' + (state.mailAccounts === 1 ? 'uma conta.' : state.mailAccounts + ' contas.')
+        : ' Quantas contas precisa?'), link:previous.pagina};
+    }
     const webContext = (previous?.id === 'web' || previous?.id === 'showcase') &&
       /^(?:e )?(?:qual (?:e )?)?(?:o )?(?:prazo|demora|tempo de entrega|quanto tempo|pagamento|como pago|como pagar)\b/.test(text);
     if (webContext) {
@@ -199,7 +242,7 @@
     const specific = matches.filter(match => !regras.temasGerais.includes(match.item.id));
     const candidates = specific.length ? specific : matches;
     const [first, second] = candidates;
-    const mailFollowup = previous?.id === 'mail' && /\b\d+ (?:contas?|caixas?|e mails?|emails?)\b/.test(text);
+    const mailFollowup = previous?.id === 'mail' && requestedAccounts > 0;
     const chosen = first && (!second || first.score > second.score)
       ? first.item : (!first && (price || mailFollowup) ? previous : undefined);
     if (!chosen && candidates.length > 1) return {reply:regras.ambiguidade};
@@ -212,7 +255,7 @@
       return {topic:chosen, webFormat:format.termos[0], reply:'Sim, desenvolvemos esse tipo de site. ' + format.resposta, link:format.pagina};
     }
     if (chosen.id === 'mail') {
-      const count = Number(text.match(/\b(\d+) (?:contas?|caixas?|e mails?|emails?)\b/)?.[1]);
+      const count = requestedAccounts;
       const accounts = Number.isSafeInteger(count) && count > 0 ? count : state.mailAccounts;
       if (accounts) {
         const quantity = accounts === 1 ? 'uma conta' : accounts + ' contas';
@@ -276,7 +319,7 @@
         const before = (' ' + clause + ' ').split(' ' + phrase + ' ')[0].trim();
         // An explicit affirmative predicate after "e" starts a separate observation.
         if (/\be(?: (?:a bateria|o portatil|o pc|o carregador|o|a))?$/.test(before) &&
-            /^(?:(?:carregador|bateria) )?(?:cheira|sai|apanhou|molhou|faz|esta a fazer)\b/.test(phrase)) return true;
+            /^(?:(?:carregador|bateria) )?(?:cheira|sai|saiu|comecou|ficou|apanhou|molhou|faz|esta a fazer)\b/.test(phrase)) return true;
         return !/\b(?:nao|nem|sem|nunca)(?: \w+){0,4}$/.test(before);
       })));
     const route = flow.percursos.find(item => !urgentPaths.has(item.inicio) &&
@@ -297,6 +340,12 @@
     if ((knowledge.perguntas || []).some(item => item.tema === 'support' &&
         item.termos.some(term => contains(text, term)))) return;
     if (active) {
+      if (/\b(?:como descubro|como vejo|onde vejo|onde encontro|onde esta) (?:o )?modelo\b/.test(text)) {
+        return {reply:'Veja se há uma etiqueta na parte inferior ou traseira do equipamento. A marca e o modelo costumam estar junto de «Model». Pode enviar o modelo e depois retomamos o diagnóstico.'};
+      }
+      if (/\b(?:nao sei|nao encontro|nao consigo ver) (?:o )?modelo\b/.test(text)) {
+        return {reply:'Podemos continuar com o sintoma. ' + active.texto};
+      }
       const recovery = /^(?:ja respondi|eu ja respondi|acabei de responder|ja disse|eu ja disse)$/.test(text);
       const lastReply = recovery && state.messages.slice(0, -1).reverse().find(item => item.role === 'user');
       const reply = lastReply ? lastReply.content : input;
