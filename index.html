@@ -450,6 +450,13 @@ header.is-scrolled { background-color: #111115e3; }
 .rigra-assistant-launch .rigra-assistant-robot { transform:scale(.82); margin-inline:-2px; }
 .rigra-assistant-launch:focus-visible { outline:2px solid #171719; outline-offset:3px; }
 
+
+.rigra-chat-free { margin-bottom:1rem; }
+.rigra-chat-log:empty, .rigra-chat-status:empty { display:none; }
+.rigra-chat-log { display:grid; gap:.45rem; max-height:14rem; overflow:auto; }
+.rigra-chat-log p { margin:0; padding:.55rem .65rem; border-radius:8px; background:#f2f2f4; white-space:pre-wrap; overflow-wrap:anywhere; }
+.rigra-chat-log p[data-role="user"] { background:#fff0f1; }
+.rigra-chat-status:not(:empty) { margin-top:.55rem; }
 </style>
 <link rel="canonical" href="https://rigra.co.mz/">
 <meta property="og:type" content="website">
@@ -699,6 +706,13 @@ for(const link of landingQuotes)link.addEventListener('click',refreshLandingPric
     </div>
     <div class="rigra-assistant-body">
       <p>Olá! Escolha um serviço e eu ajudo a preparar o seu pedido para o WhatsApp.</p>
+      <form class="rigra-chat-free" hidden>
+        <div class="rigra-chat-log" role="log" aria-label="Conversa"></div>
+        <label for="rigra-chat-question">Escreva a sua pergunta</label>
+        <textarea id="rigra-chat-question" rows="2" maxlength="500" required placeholder="Ex.: Quanto custa criar um website?"></textarea>
+        <button class="button red" type="submit">Enviar pergunta</button>
+        <p class="rigra-chat-status" role="status"></p>
+      </form>
       <div class="rigra-assistant-options" role="group" aria-label="Escolher um serviço">
         <button type="button" data-topic="websites">Websites</button>
         <button type="button" data-topic="email">E-mail corporativo</button>
@@ -767,6 +781,65 @@ for(const link of landingQuotes)link.addEventListener('click',refreshLandingPric
   note.addEventListener('input', updateMessage);
   updateMessage();
   launch.hidden = false;
+})();
+</script>
+<script>
+(() => {
+  const widget = document.querySelector('.rigra-assistant');
+  const form = widget.querySelector('.rigra-chat-free');
+  const field = form.querySelector('textarea');
+  const button = form.querySelector('button');
+  const log = form.querySelector('.rigra-chat-log');
+  const status = form.querySelector('.rigra-chat-status');
+  const endpoint = 'https://rigra-assistente.onrender.com';
+  const history = [];
+  let checking = false;
+  widget.querySelector('.rigra-assistant-launch').addEventListener('click', async () => {
+    if (!form.hidden || checking) return;
+    checking = true;
+    try {
+      const result = await fetch(endpoint + '/healthz', {signal: AbortSignal.timeout(12000)});
+      if (result.ok && (await result.json()).ready) form.hidden = false;
+    } catch {
+      // The original guided chat remains available.
+    } finally { checking = false; }
+  });
+  function add(role, content) {
+    const line = document.createElement('p');
+    line.dataset.role = role;
+    line.textContent = (role === 'user' ? 'Você: ' : 'RIGRA: ') + content;
+    log.append(line);
+    log.scrollTop = log.scrollHeight;
+  }
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const content = field.value.trim();
+    if (!content || button.disabled) return;
+    button.disabled = true;
+    field.readOnly = true;
+    status.textContent = 'A preparar a resposta…';
+    const messages = [...history.slice(-8), {role:'user', content}];
+    try {
+      const response = await fetch(endpoint + '/chat', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({messages}), signal:AbortSignal.timeout(55000)
+      });
+      const data = await response.json();
+      if (!response.ok || !data.reply) throw Error(data.error || 'Resposta indisponível.');
+      add('user', content);
+      add('assistant', data.reply);
+      history.push({role:'user', content}, {role:'assistant', content:data.reply});
+      if (history.length > 8) history.splice(0, 2);
+      field.value = '';
+      status.textContent = '';
+    } catch {
+      status.textContent = 'Não foi possível responder agora. Pode tentar novamente ou continuar no WhatsApp.';
+    } finally {
+      button.disabled = false;
+      field.readOnly = false;
+      if (!widget.querySelector('.rigra-assistant-panel').hidden && form.contains(document.activeElement)) field.focus();
+    }
+  });
 })();
 </script>
 </body></html>
