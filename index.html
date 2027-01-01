@@ -421,6 +421,27 @@ header.is-scrolled { background-color: #111115e3; }
 .rigra-assistant-body label { display:block; margin:.75rem 0 .3rem; }
 .rigra-assistant-body textarea { display:block; width:100%; resize:vertical; max-height:8rem; margin-bottom:.7rem; }
 .rigra-assistant-wa { display:flex; justify-content:center; }
+
+.rigra-assistant-launch:not([hidden]), .rigra-assistant-brand { display:flex; align-items:center; gap:.55rem; }
+.rigra-assistant-robot {
+  position:relative; display:grid; place-items:center; flex:none; width:32px; height:24px;
+  margin-top:4px; border-radius:9px; background:#fff; border:1px solid #e5e5e7;
+}
+.rigra-assistant-robot::before {
+  content:""; position:absolute; width:5px; height:5px; top:-5px; left:calc(50% - 2.5px);
+  background:#fff; border-radius:50%;
+}
+.rigra-assistant-robot i {
+  position:relative; width:22px; height:14px; background:#171719; border-radius:5px;
+}
+.rigra-assistant-robot i::before {
+  content:""; position:absolute; width:4px; height:4px; top:4px; left:5px;
+  border-radius:50%; background:#ff717a; box-shadow:8px 0 #ff717a;
+}
+.rigra-assistant-robot i::after {
+  content:""; position:absolute; width:5px; height:3px; top:8px; left:8.5px;
+  border-bottom:1px solid #ff717a; border-radius:50%;
+}
 </style>
 <link rel="canonical" href="https://rigra.co.mz/">
 <meta property="og:type" content="website">
@@ -662,14 +683,14 @@ for(const link of landingQuotes)link.addEventListener('click',refreshLandingPric
 </script><script src="rigra-chrome.js?v=20261228-1" defer></script>
 
 <aside class="rigra-assistant" aria-label="Assistente RIGRA">
-  <button class="rigra-assistant-launch" type="button" aria-expanded="false" aria-controls="rigra-assistant-panel" hidden>Assistente RIGRA</button>
+  <button class="rigra-assistant-launch" type="button" aria-expanded="false" aria-controls="rigra-assistant-panel" hidden><span class="rigra-assistant-robot" aria-hidden="true"><i></i></span><span>Fale com a RIGRA</span></button>
   <section id="rigra-assistant-panel" class="rigra-assistant-panel" aria-labelledby="rigra-assistant-title" hidden>
     <div class="rigra-assistant-heading">
-      <h2 id="rigra-assistant-title">Assistente RIGRA</h2>
+      <div class="rigra-assistant-brand"><span class="rigra-assistant-robot" aria-hidden="true"><i></i></span><h2 id="rigra-assistant-title">Assistente RIGRA</h2></div>
       <button type="button" class="rigra-assistant-close" aria-label="Fechar assistente">×</button>
     </div>
     <div class="rigra-assistant-body">
-      <p>Olá! Em que podemos ajudar?</p>
+      <p>Olá! Sou o assistente da RIGRA. Escolha abaixo o serviço em que posso ajudar.</p>
       <div class="rigra-assistant-options" role="group" aria-label="Escolher um serviço">
         <button type="button" data-topic="websites">Websites</button>
         <button type="button" data-topic="email">E-mail corporativo</button>
