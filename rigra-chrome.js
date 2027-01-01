@@ -175,6 +175,32 @@
       .sort((left, right) => right.score - left.score);
     const questions = knowledge.perguntas || [];
     const formats = ranked(questions.filter(item => item.tema === 'web' && item.soPreco));
+    if (previous?.id === 'web' && ['loja online', 'catálogo online'].includes(state.webFormat) &&
+        /^(?:(?:sim|quero|os pedidos) )?(?:(?:por|pelo|via|no) )?whatsapp$/.test(text)) {
+      return {topic:previous, webFormat:'catálogo online',
+        reply:'Se a ideia é mostrar os produtos e fechar os pedidos pelo WhatsApp, um catálogo online pode chegar. Começa em 20.000 MZN. Tem muitos produtos para publicar?'};
+    }
+    if (previous?.id === 'web' && state.webFormat === 'loja online' &&
+        /^(?:quero )?(?:receber )?(?:pagamento|pagamentos|pagar) (?:no site|online)$/.test(text)) {
+      return {topic:previous,
+        reply:'Nesse caso, faz sentido uma loja online. Começa em 35.000 MZN. A RIGRA confirma os meios de pagamento e a integração na proposta.'};
+    }
+    if (previous?.id === 'web' && formats.length === 0) {
+      const clauses = input.split(/[.!?,;\n]+|\b(?:mas|apenas|s[oó])\b/i)
+        .map(clause => normalizeMessage(clause, knowledge));
+      const objectives = (knowledge.objectivosWebsite || []).filter(item => item.termos.some(term =>
+        clauses.some(clause => {
+          if (!contains(clause, term)) return false;
+          const prefix = (' ' + clause + ' ').split(' ' + normalize(term) + ' ')[0];
+          return !/\b(?:nao|nem|sem)(?: \w+){0,3}\s*$/.test(prefix);
+        })));
+      if (objectives.length === 1) {
+        const objective = objectives[0];
+        const format = questions.find(item => item.soPreco && item.termos[0] === objective.formato);
+        if (format) return {topic:temas.find(item => item.id === 'web'), webFormat:objective.formato,
+          reply:price ? format.resposta : objective.resposta};
+      }
+    }
     const previousFormat = questions.find(item => item.tema === 'web' && item.soPreco && item.termos[0] === state.webFormat);
     const website = temas.find(item => item.id === 'web');
     const webMention = score(website) > 0;

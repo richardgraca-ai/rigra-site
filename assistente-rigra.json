@@ -1729,5 +1729,43 @@
       "instalacao",
       "catalogo"
     ]
-  }
+  },
+  "objectivosWebsite": [
+    {
+      "formato": "loja online",
+      "termos": [
+        "vender online",
+        "vender na internet",
+        "vender produtos online",
+        "vender pelo site",
+        "receber pagamentos online"
+      ],
+      "resposta": "Para vender online, recomendo uma loja online. Quer receber pagamentos no site ou receber os pedidos pelo WhatsApp?"
+    },
+    {
+      "formato": "catálogo online",
+      "termos": [
+        "mostrar produtos",
+        "apresentar produtos",
+        "mostrar os meus produtos",
+        "mostrar os produtos",
+        "mostrar o catálogo",
+        "pedidos de cotação"
+      ],
+      "resposta": "Um catálogo online permite mostrar os produtos e receber pedidos de cotação. Quer que os pedidos cheguem pelo WhatsApp?"
+    },
+    {
+      "formato": "site institucional",
+      "termos": [
+        "apresentar a empresa",
+        "apresentar a minha empresa",
+        "apresentar a nossa empresa",
+        "mostrar a minha empresa",
+        "mostrar os meus serviços",
+        "apresentar os serviços",
+        "apresentar a sua empresa"
+      ],
+      "resposta": "Um site institucional pode apresentar a empresa, os serviços e os contactos. Que informação quer destacar?"
+    }
+  ]
 }
