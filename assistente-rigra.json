@@ -265,21 +265,16 @@
     "percursos": [
       {
         "termos": [
-          "ecrã partido",
-          "tela partida",
-          "ecrã rachado",
-          "tela quebrada"
-        ],
-        "inicio": "partido"
-      },
-      {
-        "termos": [
           "cheiro a queimado",
           "cheiro de queimado",
           "sai fumo",
           "sai fumaça",
           "faísca",
-          "bateria inchada"
+          "bateria inchada",
+          "carregador queimado",
+          "carregador a fazer faíscas",
+          "ficha a fazer faíscas",
+          "cheiro a queimado no carregador"
         ],
         "inicio": "seguranca"
       },
@@ -292,6 +287,109 @@
           "portátil molhado"
         ],
         "inicio": "liquido"
+      },
+      {
+        "inicio": "carga-ficha",
+        "termos": [
+          "so carrega quando mexo",
+          "só carrega quando mexo",
+          "ficha folgada",
+          "entrada de carga folgada",
+          "mexo na ficha"
+        ]
+      },
+      {
+        "inicio": "carga-usbc",
+        "termos": [
+          "usb c não carrega",
+          "usb-c não carrega",
+          "não carrega por usb c",
+          "carregador do telemóvel",
+          "usb c não dá carga"
+        ]
+      },
+      {
+        "inicio": "carga-parada",
+        "termos": [
+          "ligado mas não carrega",
+          "conectado sem carregar",
+          "ligado à corrente sem carregar",
+          "bateria não sobe",
+          "bateria nos 0"
+        ]
+      },
+      {
+        "inicio": "carga-limite",
+        "termos": [
+          "só carrega até 80",
+          "para nos 80",
+          "só carrega até 60"
+        ]
+      },
+      {
+        "inicio": "bateria-tecnico",
+        "termos": [
+          "só funciona na tomada",
+          "só funciona com carregador",
+          "desliga quando tiro o carregador",
+          "bateria vicia"
+        ]
+      },
+      {
+        "inicio": "bluetooth",
+        "termos": [
+          "bluetooth não funciona",
+          "bluetooth não liga",
+          "não emparelha",
+          "não conecta por bluetooth"
+        ]
+      },
+      {
+        "inicio": "webcam",
+        "termos": [
+          "webcam não funciona",
+          "câmara do portátil não funciona",
+          "câmera não funciona",
+          "sem webcam",
+          "câmara no teams não funciona"
+        ]
+      },
+      {
+        "inicio": "hora",
+        "termos": [
+          "data errada",
+          "hora errada",
+          "relógio atrasa",
+          "hora muda sozinha"
+        ]
+      },
+      {
+        "inicio": "atualizacao",
+        "termos": [
+          "falha na actualização",
+          "falha na atualização",
+          "windows update",
+          "erro ao actualizar",
+          "actualização parada"
+        ]
+      },
+      {
+        "inicio": "espaco",
+        "termos": [
+          "disco cheio",
+          "pouco espaço",
+          "sem espaço",
+          "armazenamento cheio"
+        ]
+      },
+      {
+        "termos": [
+          "ecrã partido",
+          "tela partida",
+          "ecrã rachado",
+          "tela quebrada"
+        ],
+        "inicio": "partido"
       },
       {
         "termos": [
@@ -316,7 +414,11 @@
           "sem imagem",
           "não dá imagem",
           "não aparece imagem",
-          "ecrã fica escuro"
+          "ecrã fica escuro",
+          "ecrã negro",
+          "tela escura",
+          "monitor sem sinal",
+          "no signal"
         ],
         "inicio": "imagem"
       },
@@ -324,7 +426,10 @@
         "termos": [
           "não liga",
           "sem energia",
-          "não acende nada"
+          "não acende nada",
+          "pc morto",
+          "laptop não liga",
+          "não arranca nada"
         ],
         "inicio": "energia"
       },
@@ -333,7 +438,15 @@
           "não carrega",
           "não está a carregar",
           "bateria dura pouco",
-          "carregador não funciona"
+          "carregador não funciona",
+          "laptop não carrega",
+          "portátil não carrega",
+          "não pega carga",
+          "não mete carga",
+          "sem carregar",
+          "não dá carga",
+          "bateria não carrega",
+          "não quer carregar"
         ],
         "inicio": "carga"
       },
@@ -344,7 +457,10 @@
           "windows não inicia",
           "preso no logótipo",
           "reparação automática",
-          "não entra no windows"
+          "não entra no windows",
+          "fica no logo",
+          "erro a iniciar",
+          "reboot and select proper boot device"
         ],
         "inicio": "arranque"
       },
@@ -389,7 +505,10 @@
           "sem som",
           "não sai som",
           "não tem áudio",
-          "microfone não funciona"
+          "microfone não funciona",
+          "áudio sumiu",
+          "sem áudio",
+          "não ouço nada no computador"
         ],
         "inicio": "som"
       },
@@ -552,9 +671,24 @@
         "encaminhar": true
       },
       "carga": {
-        "texto": "O portátil funciona ligado a um carregador compatível e em bom estado?",
-        "sim": "bateria-tecnico",
-        "nao": "energia-tecnico"
+        "texto": "Quando liga o carregador, acende alguma luz de carga ou aparece o símbolo da bateria a carregar?",
+        "sim": "carga-percentagem",
+        "nao": "carga-tomada",
+        "simFrases": [
+          "acende",
+          "tem luz",
+          "acende luz",
+          "sim acende a luz",
+          "aparece o simbolo",
+          "mostra que carrega"
+        ],
+        "naoFrases": [
+          "não acende",
+          "não tem luz",
+          "não aparece nada",
+          "nem luz",
+          "não acontece nada"
+        ]
       },
       "bateria-tecnico": {
         "texto": "Se funciona com o carregador, mas perde carga ou desliga ao retirar o cabo, podemos verificar a bateria e a alimentação. Envie-nos o modelo.",
@@ -660,6 +794,214 @@
       },
       "programa-tecnico": {
         "texto": "Diga-nos o nome do programa e a mensagem que aparece. Se puder, indique também quando começou a falhar.",
+        "encaminhar": true
+      },
+      "carga-percentagem": {
+        "texto": "Deixe o portátil ligado ao carregador por alguns minutos e veja a percentagem. A bateria sobe?",
+        "sim": "carga-autonomia",
+        "nao": "carga-parada",
+        "simFrases": [
+          "a percentagem sobe",
+          "esta a subir",
+          "subiu"
+        ],
+        "naoFrases": [
+          "fica na mesma",
+          "não sobe",
+          "a percentagem não sobe",
+          "fica no mesmo numero",
+          "fica a zero",
+          "fica nos 0"
+        ]
+      },
+      "carga-tomada": {
+        "texto": "Ligue o carregador directamente a uma tomada que sabe que funciona e encaixe bem a ficha. Apareceu alguma luz ou símbolo de carga?",
+        "sim": "carga-percentagem",
+        "nao": "carga-carregador",
+        "simFrases": [
+          "agora acende",
+          "agora carrega",
+          "apareceu a luz"
+        ],
+        "naoFrases": [
+          "continua sem luz",
+          "continua a não carregar",
+          "não aparece nada",
+          "continua igual"
+        ]
+      },
+      "carga-carregador": {
+        "texto": "Tem acesso a outro carregador compatível com o seu modelo, em bom estado, para testar?",
+        "sim": "carga-teste",
+        "nao": "carga-tecnico",
+        "simFrases": [
+          "tenho",
+          "tenho outro",
+          "posso testar"
+        ],
+        "naoFrases": [
+          "não tenho outro",
+          "só tenho este",
+          "não tenho carregador"
+        ]
+      },
+      "carga-teste": {
+        "texto": "Teste o outro carregador compatível na mesma tomada. Com esse carregador, o portátil começa a carregar?",
+        "sim": "carga-fonte",
+        "nao": "carga-tecnico",
+        "simFrases": [
+          "carregou",
+          "agora carrega",
+          "funcionou"
+        ],
+        "naoFrases": [
+          "continua igual",
+          "continua sem carregar",
+          "não carrega com nenhum",
+          "não funcionou"
+        ]
+      },
+      "carga-fonte": {
+        "texto": "Como o portátil carrega com outro carregador, o carregador original ou o cabo é o primeiro a ser verificado. Envie-nos o modelo do portátil para avaliarmos uma substituição compatível.",
+        "encaminhar": true
+      },
+      "carga-tecnico": {
+        "texto": "O portátil ainda não dá sinal de carga. A equipa pode testar o carregador e a entrada de alimentação. Envie-nos o modelo e diga se chegou a experimentar outro carregador.",
+        "encaminhar": true
+      },
+      "carga-autonomia": {
+        "texto": "A percentagem já sobe. Quando retira o carregador, o portátil desliga logo ou perde carga muito depressa?",
+        "sim": "bateria-tecnico",
+        "nao": "resolvido",
+        "simFrases": [
+          "desliga logo",
+          "desliga quando tiro",
+          "dura pouco",
+          "perde carga rápido"
+        ],
+        "naoFrases": [
+          "fica ligado",
+          "dura normalmente",
+          "já funciona"
+        ]
+      },
+      "carga-parada": {
+        "texto": "Alguns portáteis têm um limite de carga configurado. A percentagem fica sempre perto de 80% ou de outro valor alto?",
+        "sim": "carga-limite",
+        "nao": "bateria-tecnico",
+        "simFrases": [
+          "fica nos 80",
+          "só carrega até 80",
+          "para nos 80",
+          "fica nos 60"
+        ],
+        "naoFrases": [
+          "fica no zero",
+          "fica a zero",
+          "fica nos 0",
+          "fica muito baixo"
+        ]
+      },
+      "carga-limite": {
+        "texto": "Pode estar activo um limite de carga na aplicação do fabricante. Envie-nos o modelo e a percentagem exacta para confirmarmos onde verificar essa opção.",
+        "encaminhar": true
+      },
+      "carga-usbc": {
+        "texto": "Está a usar a porta USB-C indicada para carregar e um carregador próprio para o portátil?",
+        "sim": "carga",
+        "nao": "carga-usbc-teste",
+        "simFrases": [
+          "uso o original",
+          "sim uso o original"
+        ],
+        "naoFrases": [
+          "uso carregador do telemóvel",
+          "uso cabo do telemóvel",
+          "não sei qual a porta"
+        ]
+      },
+      "carga-usbc-teste": {
+        "texto": "Veja no manual do modelo qual porta USB-C aceita carga e use um carregador compatível com a potência indicada. Conseguiu testar e apareceu o sinal de carga?",
+        "sim": "carga-percentagem",
+        "nao": "carga-tecnico",
+        "simFrases": [],
+        "naoFrases": []
+      },
+      "carga-ficha": {
+        "texto": "Se só carrega quando mexe na ficha, evite forçá-la. A equipa pode verificar o cabo e a entrada de carga. Diga-nos o modelo e se a ficha fica folgada.",
+        "encaminhar": true
+      },
+      "bluetooth": {
+        "texto": "O acessório aparece na lista de dispositivos Bluetooth do computador?",
+        "sim": "bluetooth-parear",
+        "nao": "bluetooth-detectar",
+        "simFrases": [],
+        "naoFrases": []
+      },
+      "bluetooth-parear": {
+        "texto": "Remova o emparelhamento antigo e tente ligar novamente. O problema continua?",
+        "sim": "acessorio-tecnico",
+        "nao": "resolvido",
+        "simFrases": [],
+        "naoFrases": []
+      },
+      "bluetooth-detectar": {
+        "texto": "Confirme se o acessório tem carga e coloque-o em modo de emparelhamento. Já aparece na lista?",
+        "sim": "bluetooth-parear",
+        "nao": "acessorio-tecnico",
+        "simFrases": [],
+        "naoFrases": []
+      },
+      "webcam": {
+        "texto": "A câmara funciona na aplicação Câmara do computador?",
+        "sim": "webcam-permissao",
+        "nao": "webcam-tecnico",
+        "simFrases": [],
+        "naoFrases": []
+      },
+      "webcam-permissao": {
+        "texto": "Se funciona na aplicação Câmara, veja se o programa de chamadas tem permissão para usar a câmara e se seleccionou o dispositivo certo. Se continuar, diga-nos o nome do programa.",
+        "encaminhar": true
+      },
+      "webcam-tecnico": {
+        "texto": "Confirme se a tampa de privacidade da câmara está aberta, caso exista. Se a aplicação Câmara continuar sem imagem, envie o modelo e a mensagem que aparece.",
+        "encaminhar": true
+      },
+      "hora": {
+        "texto": "A data ou hora volta a ficar errada depois de desligar e ligar o computador?",
+        "sim": "hora-tecnico",
+        "nao": "hora-ajuste",
+        "simFrases": [],
+        "naoFrases": []
+      },
+      "hora-tecnico": {
+        "texto": "Diga-nos o modelo e se a hora se perde quando o computador fica desligado da tomada. A equipa pode verificar as definições e a alimentação do relógio.",
+        "encaminhar": true
+      },
+      "hora-ajuste": {
+        "texto": "Confira o fuso horário e active a sincronização automática da hora no sistema. Se a data voltar a mudar, diga-nos quando acontece.",
+        "encaminhar": true
+      },
+      "atualizacao": {
+        "texto": "A actualização mostra um código de erro?",
+        "sim": "erro-tecnico",
+        "nao": "atualizacao-contexto",
+        "simFrases": [],
+        "naoFrases": []
+      },
+      "atualizacao-contexto": {
+        "texto": "Diga-nos qual sistema usa, se a percentagem fica parada e há quanto tempo. Se o computador já não inicia, indique o que aparece no ecrã.",
+        "encaminhar": true
+      },
+      "espaco": {
+        "texto": "Consegue iniciar o sistema e abrir as definições de armazenamento?",
+        "sim": "espaco-limpeza",
+        "nao": "dados",
+        "simFrases": [],
+        "naoFrases": []
+      },
+      "espaco-limpeza": {
+        "texto": "Veja que categorias ocupam mais espaço e faça uma cópia dos ficheiros importantes antes de os mover ou apagar. Diga-nos quanto espaço livre aparece para orientarmos o próximo passo.",
         "encaminhar": true
       }
     }
