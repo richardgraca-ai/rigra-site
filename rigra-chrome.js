@@ -105,6 +105,36 @@
     return {topic:chosen, reply:chosen.resposta, link:chosen.pagina};
   }
 
+  function nearWord(left, right) {
+    if (left === right) return true;
+    if (Math.min(left.length, right.length) < 5 || Math.abs(left.length - right.length) > 1) return false;
+    if (left.length > right.length) [left, right] = [right, left];
+    let i = 0, j = 0, edits = 0;
+    while (i < left.length && j < right.length) {
+      if (left[i] !== right[j]) {
+        if (++edits > 1) return false;
+        if (left.length !== right.length) { j++; continue; }
+      }
+      i++;
+      j++;
+    }
+    return edits + right.length - j <= 1;
+  }
+  function matchesTechnicalPhrase(text, phrase) {
+    const words = text.split(' ');
+    const pattern = normalize(phrase).split(' ');
+    return words.some((_, index) =>
+      index + pattern.length <= words.length &&
+      pattern.every((word, offset) => nearWord(word, words[index + offset])));
+  }
+  function technicalDirection(text, active, flow) {
+    const equals = list => (list || []).some(term => normalize(term) === text);
+    if (equals(flow.negativas) || (active.naoFrases || []).some(term => matchesTechnicalPhrase(text, term))) return 'nao';
+    if (equals(flow.afirmativas)) return 'sim';
+    if (!/\b(?:nao|nem|sem|nunca)\b/.test(text) &&
+        (active.simFrases || []).some(term => matchesTechnicalPhrase(text, term))) return 'sim';
+  }
+
   function technicalAnswer(input, knowledge) {
     const flow = knowledge.diagnostico;
     if (!flow) return;
@@ -127,9 +157,12 @@
     }
     if (urgent) return step(route.inicio, [input]);
     if (active) {
-      const context = [...session.resumo, active.texto + ' → ' + input].slice(-6);
-      if (matches(active.simFrases) || matches(flow.afirmativas)) return step(active.sim, context);
-      if (matches(active.naoFrases) || matches(flow.negativas)) return step(active.nao, context);
+      const recovery = /^(?:ja respondi|eu ja respondi|acabei de responder|ja disse|eu ja disse)$/.test(text);
+      const lastReply = recovery && state.messages.slice(0, -1).reverse().find(item => item.role === 'user');
+      const reply = lastReply ? lastReply.content : input;
+      const direction = technicalDirection(normalize(reply), active, flow);
+      const context = [...session.resumo, active.texto + ' → ' + reply].slice(-6);
+      if (direction) return step(active[direction], context);
       if (route && route.inicio !== session.passo) return step(route.inicio, [...session.resumo, input].slice(-6));
       const newTopic = knowledge.temas.some(item =>
         !item.id.startsWith('support') && !knowledge.regras.temasGerais.includes(item.id) &&
@@ -140,7 +173,7 @@
       }
       if (matches(knowledge.regras.cumprimentos) || matches(knowledge.regras.agradecimentos)) return;
       return {
-        reply:'Para avançarmos, diga-me só: ' + active.texto,
+        reply:active.esclarecer || 'Pode responder com «sim» ou «não», ou descrever o que observou?',
         handoff:true,
         question:context.join('\n')
       };

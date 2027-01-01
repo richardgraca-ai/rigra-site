@@ -680,15 +680,31 @@
           "acende luz",
           "sim acende a luz",
           "aparece o simbolo",
-          "mostra que carrega"
+          "mostra que carrega",
+          "símbolo de bateria a carregar",
+          "símbolo da bateria a carregar",
+          "símbolo da bateria",
+          "ícone de bateria a carregar",
+          "ícone da bateria a carregar",
+          "símbolo de carregamento",
+          "aparece o símbolo da bateria a carregar",
+          "aparece a indicação de carga",
+          "vejo o símbolo"
         ],
         "naoFrases": [
           "não acende",
           "não tem luz",
           "não aparece nada",
           "nem luz",
-          "não acontece nada"
-        ]
+          "não acontece nada",
+          "não aparece o símbolo de bateria a carregar",
+          "símbolo de bateria não aparece",
+          "não aparece símbolo de bateria",
+          "sem símbolo de carregamento",
+          "não aparece o ícone da bateria",
+          "não aparece o símbolo"
+        ],
+        "esclarecer": "Aparece algum símbolo de carga ou fica sem indicação nenhuma?"
       },
       "bateria-tecnico": {
         "texto": "Se funciona com o carregador, mas perde carga ou desliga ao retirar o cabo, podemos verificar a bateria e a alimentação. Envie-nos o modelo.",
@@ -803,7 +819,11 @@
         "simFrases": [
           "a percentagem sobe",
           "esta a subir",
-          "subiu"
+          "subiu",
+          "a bateria aumenta",
+          "a porcentagem aumentou",
+          "a percentagem aumentou",
+          "a carga está a subir"
         ],
         "naoFrases": [
           "fica na mesma",
@@ -811,8 +831,14 @@
           "a percentagem não sobe",
           "fica no mesmo numero",
           "fica a zero",
-          "fica nos 0"
-        ]
+          "fica nos 0",
+          "a percentagem fica igual",
+          "a porcentagem não sobe",
+          "a bateria não sobe",
+          "continua no mesmo valor",
+          "mantém a percentagem"
+        ],
+        "esclarecer": "A percentagem aumentou ou ficou igual?"
       },
       "carga-tomada": {
         "texto": "Ligue o carregador directamente a uma tomada que sabe que funciona e encaixe bem a ficha. Apareceu alguma luz ou símbolo de carga?",
