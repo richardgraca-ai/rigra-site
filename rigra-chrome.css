@@ -199,20 +199,22 @@ body:has(.rigra-site-header) main a:is([href^="tel:"],[href^="mailto:"]):focus-v
 @media (prefers-reduced-motion: no-preference) {
   .rigra-assistant-launch[aria-expanded="false"] .rigra-assistant-robot {
     transform-origin:50% 78%;
-    animation:rigra-robot-head 8s ease-in-out .8s infinite both;
+    animation:rigra-robot-head 5.4s ease-in-out .35s infinite both;
   }
   .rigra-assistant-launch[aria-expanded="false"] .rigra-assistant-robot i::before {
-    animation:rigra-robot-eyes 8s ease-in-out .8s infinite both;
+    animation:rigra-robot-eyes 5.4s ease-in-out .35s infinite both;
   }
   @keyframes rigra-robot-head {
-    0%, 15%, 41%, 62%, 100% { transform:scale(.82); }
-    24%, 30% { transform:translateY(-1px) rotate(-9deg) scale(.82); }
-    47%, 52% { transform:rotate(7deg) scale(.82); }
+    0%, 10%, 35%, 56%, 76%, 100% { transform:scale(.82); }
+    18%, 24% { transform:translateY(-2px) rotate(-12deg) scale(.82); }
+    43%, 49% { transform:translateY(-1px) rotate(10deg) scale(.82); }
+    63% { transform:translateY(1px) rotate(-4deg) scale(.80,.84); }
+    69% { transform:translateY(-1px) scale(.84,.82); }
   }
   @keyframes rigra-robot-eyes {
-    0%, 12%, 14%, 38%, 62%, 78%, 80%, 100% { transform:none; }
-    13%, 79% { transform:scaleY(.15); }
-    22%, 30% { transform:translateX(-2px); }
-    46%, 53% { transform:translateX(2px); }
+    0%, 7%, 11%, 35%, 56%, 73%, 77%, 100% { transform:none; }
+    9%, 75% { transform:scaleY(.15); }
+    18%, 24% { transform:translateX(-2.5px); }
+    43%, 49% { transform:translateX(2.5px); }
   }
 }
