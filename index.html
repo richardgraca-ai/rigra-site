@@ -444,15 +444,12 @@ header.is-scrolled { background-color: #111115e3; }
 }
 
 .rigra-assistant-launch:not([hidden]) {
-  justify-content:center; min-height:46px; gap:.45rem; padding:.4rem .8rem;
+  justify-content:center; width:52px; height:52px; min-height:52px; padding:0;
   border-radius:999px; font-size:.9rem; box-shadow:0 3px 12px #1112;
 }
 .rigra-assistant-launch .rigra-assistant-robot { transform:scale(.82); margin-inline:-2px; }
 .rigra-assistant-launch:focus-visible { outline:2px solid #171719; outline-offset:3px; }
-@media (max-width:600px) {
-  .rigra-assistant-launch:not([hidden]) { width:50px; height:50px; padding:0; }
-  .rigra-assistant-label { display:none; }
-}
+
 </style>
 <link rel="canonical" href="https://rigra.co.mz/">
 <meta property="og:type" content="website">
@@ -694,7 +691,7 @@ for(const link of landingQuotes)link.addEventListener('click',refreshLandingPric
 </script><script src="rigra-chrome.js?v=20261228-1" defer></script>
 
 <aside class="rigra-assistant" aria-label="Assistente RIGRA">
-  <button class="rigra-assistant-launch" type="button" aria-expanded="false" aria-controls="rigra-assistant-panel" aria-label="Assistente RIGRA" hidden><span class="rigra-assistant-robot" aria-hidden="true"><i></i></span><span class="rigra-assistant-label">Assistente RIGRA</span></button>
+  <button class="rigra-assistant-launch" type="button" aria-expanded="false" aria-controls="rigra-assistant-panel" aria-label="Assistente RIGRA" hidden><span class="rigra-assistant-robot" aria-hidden="true"><i></i></span></button>
   <section id="rigra-assistant-panel" class="rigra-assistant-panel" aria-labelledby="rigra-assistant-title" hidden>
     <div class="rigra-assistant-heading">
       <div class="rigra-assistant-brand"><span class="rigra-assistant-robot" aria-hidden="true"><i></i></span><h2 id="rigra-assistant-title">Assistente RIGRA</h2></div>
