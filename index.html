@@ -464,6 +464,12 @@ header.is-scrolled { background-color: #111115e3; }
 }
 .rigra-chat-free .button { min-height:44px; margin:0; }
 .rigra-chat-free .button:disabled { opacity:.55; cursor:default; }
+
+.rigra-chat-log .rigra-chat-typing { color:#55585b; }
+@media (prefers-reduced-motion: no-preference) {
+  .rigra-chat-typing { animation:rigra-chat-typing .95s ease-in-out infinite alternate; }
+  @keyframes rigra-chat-typing { from { opacity:.55; } to { opacity:1; } }
+}
 </style>
 <link rel="canonical" href="https://rigra.co.mz/">
 <meta property="og:type" content="website">
@@ -741,7 +747,7 @@ for(const link of landingQuotes)link.addEventListener('click',refreshLandingPric
   widget.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !panel.hidden) setOpen(false);
   });
-  field.addEventListener('input', () => { send.disabled = !field.value.trim(); });
+  field.addEventListener('input', () => { send.disabled = pending || !field.value.trim(); });
   field.addEventListener('keydown', event => {
     if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
       event.preventDefault();
@@ -749,41 +755,43 @@ for(const link of landingQuotes)link.addEventListener('click',refreshLandingPric
     }
   });
   launch.hidden = false;
-  const answers = [
-    { id:'web', match:/\b(?:websites?|sites?|landing pages?|lojas? online|portefolios?|catalogos? online|paginas? web)\b/, reply:'Criamos websites institucionais, lojas online, catálogos e páginas de campanha. Para escolher, diga-me o que quer que os clientes consigam fazer no site.', link:'websites.html', extra:'Uma landing page começa em 7.500 MT. Um site institucional até quatro páginas começa em 15.000 MT e uma loja online em 35.000 MT. Domínio e alojamento são cobrados à parte. Consulte a tabela para ver as restantes opções.', priceLink:'websites.html#precos' },
-    { id:'mail', match:/\b(?:e mails?|emails?|correio corporativo|caixas? de correio)\b/, reply:'Configuramos e-mail com o domínio da sua empresa, como nome@suaempresa.co.mz. Para uma proposta, diga-nos quantas contas pretende.', link:'solucoes/mail/' },
-    { id:'erp', match:/\b(?:erp|facturacao|faturacao|pos|ponto de venda|gestao de stock|frota|contabilidade)\b/, reply:'O RIGRA ERP reúne módulos de gestão, facturação, contabilidade, ponto de venda e frota, entre outros. Pode consultar os módulos e as demonstrações e pedir uma proposta para o seu negócio.', link:'erp.html#demonstracao' },
-    { id:'starlink', match:/\b(?:starlink|internet por satelite|antena|perdeu o sinal)\b/, reply:'A RIGRA instala e configura Starlink. Para instalação ou problemas de sinal, indique a localidade e o que está a acontecer para a equipa avaliar.', link:'#servicos' },
-    { id:'security', match:/\b(?:cctv|camaras?(?: de seguranca)?|videovigilancia)\b/, reply:'Instalamos câmaras de segurança para casas e empresas. Para pedir uma proposta, indique a localidade e quantos espaços pretende cobrir.', link:'solucoes/security/' },
-    { id:'network', match:/\b(?:wi fi|wifi|cabos? de rede|rede de computadores|router)\b/, reply:'Instalamos e mantemos redes por cabo e Wi-Fi. Indique se precisa de uma instalação nova ou de ajuda com uma rede existente.', link:'solucoes/support/' },
-    { id:'support', match:/\b(?:assistencia|reparacao|reparar|portatil|computador|nao liga|ecran partido)\b/, reply:'A assistência técnica da RIGRA faz diagnóstico e reparação de computadores e portáteis. Indique o modelo do equipamento e o sintoma, por exemplo se não liga ou se o ecrã fica preto.', link:'#assistencia' },
-    { id:'academy', match:/\b(?:aulas?|formacao|cursos?|academy|aprender)\b/, reply:'A RIGRA Academy tem aulas de informática ao domicílio. Na secção de formação pode consultar os pacotes e indicar o horário que prefere.', link:'#aulas' },
-    { id:'design', match:/\b(?:flyers?|design grafico|logotipos?|identidade visual)\b/, reply:'O RIGRA Design Studio cria materiais visuais para empresas e campanhas. Para uma proposta, indique o tipo de peça, o formato e a data pretendida.', link:'design-studio/' },
-    { id:'social', match:/\b(?:redes sociais|facebook|instagram|tiktok|marketing digital|gestao digital)\b/, reply:'A RIGRA planeia conteúdos, cria publicações e gere páginas de redes sociais. Indique as plataformas e o objectivo da sua empresa.', link:'solucoes/digital/' },
-    { id:'ai', match:/\b(?:ia|inteligencia artificial|chatbot|agente virtual)\b/, reply:'A RIGRA desenvolve soluções de IA e automação. Explique que tarefa quer automatizar para a equipa avaliar a melhor opção.', link:'solucoes/ai/' },
-    { id:'contact', match:/\b(?:contactos?|contactar|telefone|localizacao|onde fica|onde estao|morada)\b/, reply:'A RIGRA está em Nacala-Porto. Pode falar connosco pelo WhatsApp +258 87 077 7666 ou escrever para geral@rigra.co.mz.', link:'contactos.html' }
-  ];
-  function findAnswer(input, previous) {
-    const text = input.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^a-z0-9]+/g, ' ').trim();
-    const price = /\b(?:precos?|cust[ao]|quanto|valores?|orcamento)\b/.test(text);
-    const matches = answers.filter(item => item.match.test(text));
-    const specific = matches.filter(item => item.id !== 'support' && item.id !== 'contact');
+  const normalize = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ').trim();
+  const contains = (text, phrase) => (' ' + text + ' ').includes(' ' + normalize(phrase) + ' ');
+  let knowledgeRequest;
+  function loadKnowledge() {
+    if (!knowledgeRequest) {
+      knowledgeRequest = fetch('assistente-rigra.json', {cache:'no-cache',signal:AbortSignal.timeout(6000)})
+        .then(response => {
+          if (!response.ok) throw Error('Base indisponível');
+          return response.json();
+        })
+        .then(data => {
+          if (data.versao !== 1 || !data.regras || !Array.isArray(data.temas) || !data.temas.length) throw Error('Formato inválido');
+          return data;
+        })
+        .catch(error => { knowledgeRequest = undefined; throw error; });
+    }
+    return knowledgeRequest;
+  }
+  function findAnswer(input, previous, knowledge) {
+    const text = normalize(input);
+    const {regras, temas} = knowledge;
+    if (regras.cumprimentos.some(word => normalize(word) === text)) return {reply:regras.saudacao};
+    if (regras.agradecimentos.some(word => normalize(word) === text)) return {reply:regras.agradecimento};
+    const price = regras.termosDePreco.some(term => contains(text, term));
+    const matches = temas.filter(item => item.termos.some(term => contains(text, term)));
+    const specific = matches.filter(item => !regras.temasGerais.includes(item.id));
     const candidates = specific.length ? specific : matches;
     const chosen = candidates.length === 1 ? candidates[0] : (!candidates.length && price ? previous : undefined);
-    if (chosen) {
-      if (price && chosen.extra) return { ...chosen, reply:chosen.extra, link:chosen.priceLink };
-      if (price && chosen.id !== 'contact') return { ...chosen, handoff:true, reply:chosen.reply + ' Para confirmar o preço aplicável, pode pedir uma proposta pelo WhatsApp.' };
-      return chosen;
-    }
-    if (/^(?:ola|oi|bom dia|boa tarde|boa noite)$/.test(text)) return {reply:'Olá! Em que posso ajudar?'};
-    if (/^(?:obrigad[oa]|muito obrigad[oa]|valeu)$/.test(text)) return {reply:'De nada! Se precisar de mais alguma informação, estou por aqui.'};
-    return {handoff:true, reply:candidates.length > 1
-      ? 'Identifiquei mais de um serviço. Pode indicar qual quer tratar primeiro? Também pode continuar pelo WhatsApp com a sua pergunta.'
-      : 'Ainda não tenho informação suficiente para responder a essa pergunta. Se quiser, continue pelo WhatsApp e a equipa da RIGRA poderá ajudar.'};
+    if (!chosen) return {handoff:true, reply:candidates.length > 1 ? regras.ambiguidade : regras.semResposta};
+    if (price && chosen.preco) return {topic:chosen, reply:chosen.preco, link:chosen.paginaPrecos || chosen.pagina};
+    if (price && chosen.id !== 'contact') return {topic:chosen, reply:chosen.resposta + ' ' + regras.confirmarPreco, link:chosen.pagina, handoff:true};
+    return {topic:chosen, reply:chosen.resposta, link:chosen.pagina};
   }
 
   let previous;
+  let pending = false;
   function add(role, content, href, question) {
     const line = document.createElement('p');
     line.dataset.role = role;
@@ -811,19 +819,37 @@ for(const link of landingQuotes)link.addEventListener('click',refreshLandingPric
     if (log.children.length > 20) log.firstElementChild.remove();
     log.scrollTop = log.scrollHeight;
   }
-  form.addEventListener('submit', event => {
+  form.addEventListener('submit', async event => {
     event.preventDefault();
     const content = field.value.trim();
-    if (!content) return;
-    const answer = findAnswer(content, previous);
-    previous = answer.id ? answer : undefined;
+    if (!content || pending) return;
+    pending = true;
     add('user', content);
-    add('assistant', answer.reply, answer.link, answer.handoff ? content : undefined);
     field.value = '';
     send.disabled = true;
     field.focus();
+
+    const typing = document.createElement('p');
+    typing.className = 'rigra-chat-typing';
+    typing.textContent = 'A escrever…';
+    log.append(typing);
+    log.scrollTop = log.scrollHeight;
+    const delay = new Promise(resolve => setTimeout(resolve, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 520));
+    let answer;
+    try {
+      const [knowledge] = await Promise.all([loadKnowledge(), delay]);
+      answer = findAnswer(content, previous, knowledge);
+      previous = answer.topic;
+    } catch {
+      await delay;
+      answer = {handoff:true, reply:'Não consegui consultar as respostas agora. Pode repetir a pergunta ou falar connosco pelo WhatsApp.'};
+    } finally {
+      typing.remove();
+      pending = false;
+      send.disabled = !field.value.trim();
+    }
+    add('assistant', answer.reply, answer.link, answer.handoff ? content : undefined);
   });
 })();
 </script>
 </body></html>
-
