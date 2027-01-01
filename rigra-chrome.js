@@ -22,7 +22,7 @@
 
 (() => {
   if (document.querySelector('.rigra-assistant')) return;
-  document.body.insertAdjacentHTML('beforeend', "<aside class=\"rigra-assistant\" aria-label=\"Assistente RIGRA\">\n  <button class=\"rigra-assistant-launch\" type=\"button\" aria-expanded=\"false\" aria-controls=\"rigra-assistant-panel\" aria-label=\"Assistente RIGRA\" hidden><span class=\"rigra-assistant-robot\" aria-hidden=\"true\"><i></i></span></button>\n  <section id=\"rigra-assistant-panel\" class=\"rigra-assistant-panel\" aria-labelledby=\"rigra-assistant-title\" hidden>\n    <div class=\"rigra-assistant-heading\">\n      <div class=\"rigra-assistant-brand\"><span class=\"rigra-assistant-robot\" aria-hidden=\"true\"><i></i></span><h2 id=\"rigra-assistant-title\">Assistente RIGRA</h2></div>\n      <button type=\"button\" class=\"rigra-assistant-close\" aria-label=\"Fechar assistente\">×</button>\n    </div>\n    <div class=\"rigra-chat-log\" role=\"log\" aria-label=\"Conversa\" tabindex=\"0\">\n      <p data-role=\"assistant\">Olá! Como posso ajudar?</p>\n    </div>\n    <form class=\"rigra-chat-free\">\n      <textarea id=\"rigra-chat-question\" aria-label=\"Mensagem para o Assistente RIGRA\" rows=\"1\" maxlength=\"500\" placeholder=\"Escreva a sua mensagem…\"></textarea>\n      <button class=\"button red\" type=\"submit\" disabled>Enviar</button>\n    </form>\n  </section>\n</aside>");
+  document.body.insertAdjacentHTML('beforeend', "<aside class=\"rigra-assistant\" aria-label=\"Assistente RIGRA\">\n  <button class=\"rigra-assistant-launch\" type=\"button\" aria-expanded=\"false\" aria-controls=\"rigra-assistant-panel\" aria-label=\"Assistente RIGRA\" hidden><span class=\"rigra-assistant-robot\" aria-hidden=\"true\"><i></i></span></button>\n  <section id=\"rigra-assistant-panel\" class=\"rigra-assistant-panel\" aria-labelledby=\"rigra-assistant-title\" hidden>\n    <div class=\"rigra-assistant-heading\">\n      <div class=\"rigra-assistant-brand\"><span class=\"rigra-assistant-robot\" aria-hidden=\"true\"><i></i></span><h2 id=\"rigra-assistant-title\">Assistente RIGRA</h2></div>\n      <div class=\"rigra-assistant-controls\"><button type=\"button\" class=\"rigra-assistant-close rigra-assistant-reset\" aria-label=\"Começar nova conversa\" title=\"Nova conversa\">↻</button><button type=\"button\" class=\"rigra-assistant-close\" aria-label=\"Fechar assistente\">×</button></div>\n    </div>\n    <div class=\"rigra-chat-log\" role=\"log\" aria-label=\"Conversa\" tabindex=\"0\">\n      <p data-role=\"assistant\">Olá! Como posso ajudar?</p>\n    </div>\n    <form class=\"rigra-chat-free\">\n      <textarea id=\"rigra-chat-question\" aria-label=\"Mensagem para o Assistente RIGRA\" rows=\"1\" maxlength=\"500\" placeholder=\"Escreva a sua mensagem…\"></textarea>\n      <button class=\"button red\" type=\"submit\" disabled>Enviar</button>\n    </form>\n  </section>\n</aside>");
   const widget = document.querySelector('.rigra-assistant');
   const launch = widget.querySelector('.rigra-assistant-launch');
   const panel = widget.querySelector('.rigra-assistant-panel');
@@ -33,12 +33,13 @@
   const log = widget.querySelector('.rigra-chat-log');
 
   const storageKey = 'rigra-assistant-v1';
-  const state = { open:false, messages:[], topic:null, diagnostico:null };
+  const state = { open:false, messages:[], topic:null, webFormat:null, diagnostico:null };
   try {
     const saved = JSON.parse(sessionStorage.getItem(storageKey) || '{}');
     state.open = saved.open === true;
     if (saved.diagnostico && typeof saved.diagnostico.passo === 'string' &&
         Array.isArray(saved.diagnostico.resumo)) state.diagnostico = saved.diagnostico;
+    state.webFormat = typeof saved.webFormat === 'string' ? saved.webFormat : null;
     state.topic = typeof saved.topic === 'string' ? saved.topic : null;
     state.messages = Array.isArray(saved.messages) ? saved.messages.filter(item =>
       item && ['user', 'assistant'].includes(item.role) && typeof item.content === 'string'
@@ -120,11 +121,29 @@
     return text.split(' ').map(word => explicit.get(word) || generated.get(word) || word).join(' ');
   }
 
+  function asksForPerson(text, regras) {
+    return (regras.pedirPessoa || []).some(term => contains(text, term));
+  }
+  function confirms(text, regras) {
+    return (regras.confirmacoes || []).includes(text);
+  }
   function findAnswer(input, previous, knowledge) {
     const text = normalizeMessage(input, knowledge);
     const {regras, temas} = knowledge;
     if (regras.cumprimentos.some(word => normalize(word) === text)) return {reply:regras.saudacao};
     if (regras.agradecimentos.some(word => normalize(word) === text)) return {reply:regras.agradecimento};
+    if (confirms(text, regras)) return {reply: state.diagnostico
+      ? 'Certo. Quando puder, diga-me o que observou para continuarmos.'
+      : 'Certo. Se precisar de mais alguma coisa, estou por aqui.'};
+    if (asksForPerson(text, regras)) {
+      const recent = state.messages.slice(0, -1).filter(item => item.role === 'user')
+        .map(item => item.content).filter(message => {
+          const value = normalizeMessage(message, knowledge);
+          return !confirms(value, regras) && !regras.cumprimentos.some(term => normalize(term) === value);
+        }).slice(-3);
+      return {reply:'Claro. Pode falar com a equipa da RIGRA pelo WhatsApp. A mensagem fica pronta para rever e enviar.',
+        handoff:true, question:[input, ...recent].join('\n')};
+    }
     const price = regras.termosDePreco.some(term => contains(text, term));
     const score = item => Math.max(0, ...item.termos
       .filter(term => contains(text, term))
@@ -132,18 +151,55 @@
     const ranked = items => items.map(item => ({item, score:score(item)}))
       .filter(match => match.score > 0)
       .sort((left, right) => right.score - left.score);
+    const questions = knowledge.perguntas || [];
+    const formats = ranked(questions.filter(item => item.tema === 'web' && item.soPreco));
+    const previousFormat = questions.find(item => item.tema === 'web' && item.soPreco && item.termos[0] === state.webFormat);
+    const website = temas.find(item => item.id === 'web');
+    const webContext = (previous?.id === 'web' || previous?.id === 'showcase') &&
+      /^(?:e )?(?:qual (?:e )?)?(?:o )?(?:prazo|demora|tempo de entrega|quanto tempo|pagamento|como pago|como pagar)\b/.test(text);
+    if (webContext) {
+      const payment = /\b(?:pagamento|pago|pagar)\b/.test(text);
+      const detail = questions.find(item => item.tema === 'web' &&
+        item.termos[0] === (payment ? 'como pago o site' : 'prazo de entrega do site'));
+      if (detail) return {topic:previous, reply:detail.resposta, link:detail.pagina};
+    }
+    if (price && (formats.length > 1 || (formats.length && /\bcomparar\b/.test(text)))) {
+      return {topic:website, webFormat:null, reply:formats.map(({item}) => item.resposta).join(' '), link:'websites.html#precos'};
+    }
+    if (price && previous?.id === 'web' && previousFormat &&
+        /^(?:e )?(?:qual (?:e )?)?(?:o )?(?:preco|valor|quanto custa|quanto fica)$/.test(text)) {
+      return {topic:website, reply:previousFormat.resposta, link:previousFormat.pagina};
+    }
     const [faq, nextFaq] = ranked((knowledge.perguntas || []).filter(item => price || !item.soPreco));
     if (faq && (!nextFaq || faq.score > nextFaq.score)) {
       const {tema, resposta, pagina} = faq.item;
-      return {topic:temas.find(item => item.id === tema), reply:resposta, link:pagina};
+      return {topic:temas.find(item => item.id === tema), reply:resposta, link:pagina,
+        ...(faq.item.soPreco && tema === 'web' ? {webFormat:faq.item.termos[0]} : {})};
     }
     const matches = ranked(temas);
     const specific = matches.filter(match => !regras.temasGerais.includes(match.item.id));
     const candidates = specific.length ? specific : matches;
     const [first, second] = candidates;
+    const mailFollowup = previous?.id === 'mail' && /\b\d+ (?:contas?|caixas?|e mails?|emails?)\b/.test(text);
     const chosen = first && (!second || first.score > second.score)
-      ? first.item : (!first && price ? previous : undefined);
-    if (!chosen) return {handoff:true, reply:candidates.length > 1 ? regras.ambiguidade : regras.semResposta};
+      ? first.item : (!first && (price || mailFollowup) ? previous : undefined);
+    if (!chosen && candidates.length > 1) return {reply:regras.ambiguidade};
+    if (!chosen && (regras.pedirOrcamento || []).some(term => contains(text, term))) {
+      return {reply:'Claro. Para que serviço precisa de orçamento?'};
+    }
+    if (!chosen) return {handoff:true, reply:regras.semResposta};
+    if (chosen.id === 'web' && formats.length === 1) {
+      const format = formats[0].item;
+      return {topic:chosen, webFormat:format.termos[0], reply:'Sim, desenvolvemos esse tipo de site. ' + format.resposta, link:format.pagina};
+    }
+    if (chosen.id === 'mail' && /\b\d+ (?:contas?|caixas?|e mails?|emails?)\b/.test(text)) {
+      return {topic:chosen, reply:price
+        ? 'O e-mail corporativo é sob proposta para esse número de contas. Já tem domínio próprio?'
+        : 'Podemos avaliar a configuração para esse número de contas. Já tem domínio próprio?', link:chosen.pagina};
+    }
+    if (chosen.id === 'starlink' && /\bem (?:nampula|nacala(?: porto)?|pemba|maputo)\b/.test(text)) {
+      return {topic:chosen, reply:'A RIGRA instala e configura Starlink. A equipa pode confirmar a cobertura na sua localidade, o prazo e o valor pelo WhatsApp.', link:chosen.pagina, handoff:true};
+    }
     if (price && chosen.preco) return {topic:chosen, reply:chosen.preco, link:chosen.paginaPrecos || chosen.pagina};
     if (price && chosen.id !== 'contact') return {topic:chosen, reply:chosen.resposta + ' ' + regras.confirmarPreco, link:chosen.pagina, handoff:true};
     return {topic:chosen, reply:chosen.resposta, link:chosen.pagina};
@@ -186,8 +242,18 @@
     const session = state.diagnostico;
     const active = session ? flow.passos[session.passo] : undefined;
     const matches = items => (items || []).some(term => normalize(term) === text);
-    const route = flow.percursos.find(item => item.termos.some(term => contains(text, term)));
-    const urgent = route && ['seguranca', 'liquido'].includes(route.inicio);
+    const urgentPaths = new Set(['seguranca', 'liquido']);
+    const clauses = input.split(/[.!?,;\n]+|\b(?:mas|porém|contudo)\b/i)
+      .map(clause => normalizeMessage(clause, knowledge));
+    const urgent = flow.percursos.find(item => urgentPaths.has(item.inicio) &&
+      item.termos.some(term => clauses.some(clause => {
+        const phrase = normalize(term);
+        if (!contains(clause, phrase)) return false;
+        const before = (' ' + clause + ' ').split(' ' + phrase + ' ')[0].trim();
+        return !/\b(?:nao|nem|sem|nunca)(?: \w+){0,4}$/.test(before);
+      })));
+    const route = flow.percursos.find(item => !urgentPaths.has(item.inicio) &&
+      item.termos.some(term => contains(text, term)));
     function step(id, context) {
       const next = flow.passos[id];
       if (!next) return;
@@ -199,7 +265,10 @@
         question:next.encaminhar ? context.join('\n') : undefined
       };
     }
-    if (urgent) return step(route.inicio, [input]);
+    if (urgent) return step(urgent.inicio, [input]);
+    if (asksForPerson(text, knowledge.regras) || confirms(text, knowledge.regras)) return;
+    if ((knowledge.perguntas || []).some(item => item.tema === 'support' &&
+        item.termos.some(term => contains(text, term)))) return;
     if (active) {
       const recovery = /^(?:ja respondi|eu ja respondi|acabei de responder|ja disse|eu ja disse)$/.test(text);
       const lastReply = recovery && state.messages.slice(0, -1).reverse().find(item => item.role === 'user');
@@ -216,19 +285,31 @@
         return;
       }
       if (matches(knowledge.regras.cumprimentos) || matches(knowledge.regras.agradecimentos)) return;
-      return {
-        reply:active.esclarecer || 'Pode responder com «sim» ou «não», ou descrever o que observou?',
-        handoff:true,
-        question:context.join('\n')
-      };
+      const clarificationCount = (session.clarificationCount || 0) + 1;
+      state.diagnostico = {...session, resumo:context, clarificationCount};
+      if (clarificationCount > 1) {
+        return {reply:'Posso encaminhar o que já descreveu para a equipa técnica pelo WhatsApp.',
+          handoff:true, question:context.join('\n')};
+      }
+      return {reply:active.esclarecer || active.texto};
     }
     if (route) return step(route.inicio, [input]);
-    const support = knowledge.temas.find(item => flow.temas[item.id] &&
-      item.termos.some(term => contains(text, term)));
-    if (support) return step(flow.temas[support.id], [input]);
   }
 
   let pending = false;
+  const reset = widget.querySelector('.rigra-assistant-reset');
+  reset.addEventListener('click', () => {
+    state.messages = [];
+    state.topic = null;
+    state.webFormat = null;
+    state.diagnostico = null;
+    field.value = '';
+    send.disabled = true;
+    log.replaceChildren();
+    add('assistant', 'Olá! Como posso ajudar?', undefined, undefined, false);
+    saveState();
+    field.focus();
+  });
   function add(role, content, href, question, remember = true) {
     if (remember) {
       state.messages.push({role, content, href, question});
@@ -268,6 +349,7 @@
     const content = field.value.trim();
     if (!content || pending) return;
     pending = true;
+    reset.disabled = true;
     add('user', content);
     field.value = '';
     send.disabled = true;
@@ -284,13 +366,19 @@
       const [knowledge] = await Promise.all([loadKnowledge(), delay]);
       const previous = knowledge.temas.find(topic => topic.id === state.topic);
       answer = technicalAnswer(content, knowledge) || findAnswer(content, previous, knowledge);
-      if (answer.topic) state.topic = answer.topic.id;
+      if (answer.topic) {
+        if (state.topic !== answer.topic.id || answer.webFormat !== undefined) {
+          state.webFormat = answer.webFormat || null;
+        }
+        state.topic = answer.topic.id;
+      }
     } catch {
       await delay;
       answer = {handoff:true, reply:'Não consegui consultar as respostas agora. Pode repetir a pergunta ou falar connosco pelo WhatsApp.'};
     } finally {
       typing.remove();
       pending = false;
+      reset.disabled = false;
       send.disabled = !field.value.trim();
     }
     add('assistant', answer.reply, answer.link, answer.handoff ? (answer.question || content) : undefined);

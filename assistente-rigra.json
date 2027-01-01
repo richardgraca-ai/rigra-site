@@ -47,7 +47,32 @@
     "agradecimento": "De nada! Se precisar de mais alguma coisa, estou por aqui.",
     "ambiguidade": "Posso ajudar com esses serviços. Qual quer tratar primeiro?",
     "semResposta": "Ainda não tenho essa informação. Pode enviar a pergunta à equipa da RIGRA pelo WhatsApp.",
-    "confirmarPreco": "A equipa pode confirmar o valor pelo WhatsApp."
+    "confirmarPreco": "A equipa pode confirmar o valor pelo WhatsApp.",
+    "confirmacoes": [
+      "ok",
+      "fixe",
+      "entendi",
+      "está bem",
+      "tá bem",
+      "combinado",
+      "certo",
+      "sim obrigado"
+    ],
+    "pedirPessoa": [
+      "quero falar com um técnico",
+      "falar com um técnico",
+      "falar com uma pessoa",
+      "falar com alguém",
+      "falar com a equipa",
+      "atendimento humano",
+      "falar com atendente"
+    ],
+    "pedirOrcamento": [
+      "quero pedir orçamento",
+      "pedir orçamento",
+      "pedir uma cotação",
+      "quero uma cotação"
+    ]
   },
   "temas": [
     {
@@ -171,7 +196,7 @@
         "pc",
         "laptop"
       ],
-      "resposta": "Podemos ajudar. Quando tenta ligar o computador, acende alguma luz ou ouve a ventoinha?",
+      "resposta": "Podemos orientar. Que equipamento está com problema e o que acontece quando tenta usá-lo?",
       "pagina": "#assistencia"
     },
     {
@@ -278,7 +303,10 @@
         "número de whatsapp",
         "onde é a rigra",
         "endereço da rigra",
-        "contacto da rigra"
+        "contacto da rigra",
+        "onde ficam",
+        "onde vocês ficam",
+        "onde fica a rigra"
       ],
       "resposta": "Estamos em Nacala-Porto. Pode falar connosco pelo WhatsApp +258 87 077 7666 ou pelo e-mail geral@rigra.co.mz.",
       "pagina": "contactos.html"
@@ -535,7 +563,15 @@
           "carregador queimado",
           "carregador a fazer faíscas",
           "ficha a fazer faíscas",
-          "cheiro a queimado no carregador"
+          "cheiro a queimado no carregador",
+          "cheira a queimado",
+          "cheira a queimado no carregador",
+          "bateria está inchada",
+          "bateria ficou inchada",
+          "carregador faz faíscas",
+          "carregador está a fazer faíscas",
+          "carregador está a deitar fumo",
+          "está a sair fumo"
         ],
         "inicio": "seguranca"
       },
@@ -545,7 +581,13 @@
           "caiu água",
           "entrou água",
           "molhei",
-          "portátil molhado"
+          "portátil molhado",
+          "apanhou água",
+          "molhou se",
+          "água caiu no",
+          "caiu líquido",
+          "caiu café",
+          "derramei café"
         ],
         "inicio": "liquido"
       },
@@ -750,7 +792,14 @@
           "fica lento",
           "fica a travar",
           "bloqueia",
-          "congela"
+          "congela",
+          "computador está lento",
+          "portátil está lento",
+          "pc está lento",
+          "laptop está lento",
+          "computador demora a arrancar",
+          "pc demora a arrancar",
+          "computador está muito lento"
         ],
         "inicio": "lentidao"
       },
@@ -762,7 +811,11 @@
           "não conecta ao wifi",
           "wifi não funciona",
           "wi-fi não funciona",
-          "internet não funciona no pc"
+          "internet não funciona no pc",
+          "a minha net caiu",
+          "internet caiu",
+          "sem internet",
+          "não tenho internet"
         ],
         "inicio": "internet"
       },
@@ -813,7 +866,12 @@
         "termos": [
           "esqueci a senha",
           "esqueci a palavra-passe",
-          "não consigo entrar na conta"
+          "não consigo entrar na conta",
+          "não consigo entrar no email",
+          "não consigo entrar no e mail",
+          "não consigo entrar no meu email",
+          "não consigo entrar no meu e mail",
+          "não consigo aceder ao email"
         ],
         "inicio": "conta"
       },
@@ -1066,7 +1124,7 @@
         "encaminhar": true
       },
       "conta": {
-        "texto": "Use a recuperação oficial da conta, se estiver disponível. Diga-nos que serviço ou sistema está a usar. A equipa pode orientar sem pedir a sua palavra-passe.",
+        "texto": "O que aparece ao tentar entrar? Pode indicar o erro e o serviço de e-mail que usa, sem partilhar a palavra-passe nem códigos.",
         "encaminhar": true
       },
       "programa": {
@@ -1494,6 +1552,36 @@
         "trabalhos de design"
       ],
       "resposta": "O portfólio do RIGRA Design Studio inclui campanhas, estudos de identidade visual e arte editorial."
+    },
+    {
+      "tema": "support",
+      "pagina": "#assistencia",
+      "termos": [
+        "reparação de impressora",
+        "reparar impressora",
+        "consertar impressora"
+      ],
+      "resposta": "A equipa pode confirmar se consegue avaliar a sua impressora. Qual é o modelo e o que está a acontecer?"
+    },
+    {
+      "tema": "support",
+      "pagina": "#assistencia",
+      "termos": [
+        "quanto custa reparar",
+        "preço da reparação",
+        "valor da reparação",
+        "quanto custa a assistência"
+      ],
+      "resposta": "O preço depende do equipamento e da avaria. Diga-me o modelo e o sintoma para preparar o pedido de avaliação."
+    },
+    {
+      "tema": "showcase",
+      "pagina": "modelos/",
+      "termos": [
+        "site para restaurante",
+        "website para restaurante"
+      ],
+      "resposta": "O modelo Mesa do Bairro, para restaurantes, começa em 15.000 MZN. Inclui menu, horários e pedidos de reserva."
     }
   ],
   "correcao": {
