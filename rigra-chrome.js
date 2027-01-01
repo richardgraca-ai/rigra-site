@@ -33,10 +33,12 @@
   const log = widget.querySelector('.rigra-chat-log');
 
   const storageKey = 'rigra-assistant-v1';
-  const state = { open:false, messages:[], topic:null };
+  const state = { open:false, messages:[], topic:null, diagnostico:null };
   try {
     const saved = JSON.parse(sessionStorage.getItem(storageKey) || '{}');
     state.open = saved.open === true;
+    if (saved.diagnostico && typeof saved.diagnostico.passo === 'string' &&
+        Array.isArray(saved.diagnostico.resumo)) state.diagnostico = saved.diagnostico;
     state.topic = typeof saved.topic === 'string' ? saved.topic : null;
     state.messages = Array.isArray(saved.messages) ? saved.messages.filter(item =>
       item && ['user', 'assistant'].includes(item.role) && typeof item.content === 'string'
@@ -103,6 +105,52 @@
     return {topic:chosen, reply:chosen.resposta, link:chosen.pagina};
   }
 
+  function technicalAnswer(input, knowledge) {
+    const flow = knowledge.diagnostico;
+    if (!flow) return;
+    const text = normalize(input);
+    const session = state.diagnostico;
+    const active = session ? flow.passos[session.passo] : undefined;
+    const matches = items => (items || []).some(term => normalize(term) === text);
+    const route = flow.percursos.find(item => item.termos.some(term => contains(text, term)));
+    const urgent = route && ['seguranca', 'liquido'].includes(route.inicio);
+    function step(id, context) {
+      const next = flow.passos[id];
+      if (!next) return;
+      const pergunta = next.sim && next.nao;
+      state.diagnostico = pergunta ? {passo:id, resumo:context} : null;
+      return {
+        reply:next.texto,
+        handoff:next.encaminhar === true,
+        question:next.encaminhar ? context.join('\n') : undefined
+      };
+    }
+    if (urgent) return step(route.inicio, [input]);
+    if (active) {
+      const context = [...session.resumo, active.texto + ' → ' + input].slice(-6);
+      if (matches(active.simFrases) || matches(flow.afirmativas)) return step(active.sim, context);
+      if (matches(active.naoFrases) || matches(flow.negativas)) return step(active.nao, context);
+      if (route && route.inicio !== session.passo) return step(route.inicio, [...session.resumo, input].slice(-6));
+      const newTopic = knowledge.temas.some(item =>
+        !item.id.startsWith('support') && !knowledge.regras.temasGerais.includes(item.id) &&
+        item.termos.some(term => contains(text, term)));
+      if (newTopic && !route) {
+        state.diagnostico = null;
+        return;
+      }
+      if (matches(knowledge.regras.cumprimentos) || matches(knowledge.regras.agradecimentos)) return;
+      return {
+        reply:'Para avançarmos, diga-me só: ' + active.texto,
+        handoff:true,
+        question:context.join('\n')
+      };
+    }
+    if (route) return step(route.inicio, [input]);
+    const support = knowledge.temas.find(item => flow.temas[item.id] &&
+      item.termos.some(term => contains(text, term)));
+    if (support) return step(flow.temas[support.id], [input]);
+  }
+
   let pending = false;
   function add(role, content, href, question, remember = true) {
     if (remember) {
@@ -158,7 +206,7 @@
     try {
       const [knowledge] = await Promise.all([loadKnowledge(), delay]);
       const previous = knowledge.temas.find(topic => topic.id === state.topic);
-      answer = findAnswer(content, previous, knowledge);
+      answer = technicalAnswer(content, knowledge) || findAnswer(content, previous, knowledge);
       if (answer.topic) state.topic = answer.topic.id;
     } catch {
       await delay;
@@ -168,6 +216,6 @@
       pending = false;
       send.disabled = !field.value.trim();
     }
-    add('assistant', answer.reply, answer.link, answer.handoff ? content : undefined);
+    add('assistant', answer.reply, answer.link, answer.handoff ? (answer.question || content) : undefined);
   });
 })();

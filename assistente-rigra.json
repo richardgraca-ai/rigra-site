@@ -242,5 +242,426 @@
       "resposta": "Estamos em Nacala-Porto. Pode falar connosco pelo WhatsApp +258 87 077 7666 ou pelo e-mail geral@rigra.co.mz.",
       "pagina": "contactos.html"
     }
-  ]
+  ],
+  "diagnostico": {
+    "afirmativas": [
+      "sim",
+      "s",
+      "sim acende",
+      "sim acende uma luz",
+      "sim ouço a ventoinha",
+      "sim continua"
+    ],
+    "negativas": [
+      "não",
+      "n",
+      "não acontece",
+      "não continua"
+    ],
+    "temas": {
+      "support": "energia",
+      "support-screen": "imagem"
+    },
+    "percursos": [
+      {
+        "termos": [
+          "ecrã partido",
+          "tela partida",
+          "ecrã rachado",
+          "tela quebrada"
+        ],
+        "inicio": "partido"
+      },
+      {
+        "termos": [
+          "cheiro a queimado",
+          "cheiro de queimado",
+          "sai fumo",
+          "sai fumaça",
+          "faísca",
+          "bateria inchada"
+        ],
+        "inicio": "seguranca"
+      },
+      {
+        "termos": [
+          "derramei",
+          "caiu água",
+          "entrou água",
+          "molhei",
+          "portátil molhado"
+        ],
+        "inicio": "liquido"
+      },
+      {
+        "termos": [
+          "disco não aparece",
+          "não encontra disco",
+          "no bootable device",
+          "boot device not found",
+          "disco faz cliques",
+          "ficheiros desapareceram",
+          "perdi ficheiros"
+        ],
+        "inicio": "dados"
+      },
+      {
+        "termos": [
+          "ecrã fica preto",
+          "ecrã preto",
+          "ecrã está preto",
+          "tela fica preta",
+          "tela preta",
+          "monitor fica preto",
+          "sem imagem",
+          "não dá imagem",
+          "não aparece imagem",
+          "ecrã fica escuro"
+        ],
+        "inicio": "imagem"
+      },
+      {
+        "termos": [
+          "não liga",
+          "sem energia",
+          "não acende nada"
+        ],
+        "inicio": "energia"
+      },
+      {
+        "termos": [
+          "não carrega",
+          "não está a carregar",
+          "bateria dura pouco",
+          "carregador não funciona"
+        ],
+        "inicio": "carga"
+      },
+      {
+        "termos": [
+          "ecrã azul",
+          "tela azul",
+          "windows não inicia",
+          "preso no logótipo",
+          "reparação automática",
+          "não entra no windows"
+        ],
+        "inicio": "arranque"
+      },
+      {
+        "termos": [
+          "desliga sozinho",
+          "reinicia sozinho",
+          "aquece muito",
+          "sobreaquece",
+          "ventoinha faz barulho"
+        ],
+        "inicio": "calor"
+      },
+      {
+        "termos": [
+          "computador lento",
+          "pc lento",
+          "portátil lento",
+          "demora muito",
+          "trava",
+          "fica lento",
+          "fica a travar",
+          "bloqueia",
+          "congela"
+        ],
+        "inicio": "lentidao"
+      },
+      {
+        "termos": [
+          "não tem internet",
+          "não consigo ligar à internet",
+          "não consigo ligar ao wifi",
+          "não conecta ao wifi",
+          "wifi não funciona",
+          "wi-fi não funciona",
+          "internet não funciona no pc"
+        ],
+        "inicio": "internet"
+      },
+      {
+        "termos": [
+          "sem som",
+          "não sai som",
+          "não tem áudio",
+          "microfone não funciona"
+        ],
+        "inicio": "som"
+      },
+      {
+        "termos": [
+          "teclado não funciona",
+          "rato não funciona",
+          "touchpad não funciona",
+          "usb não funciona",
+          "não reconhece usb",
+          "não reconhece o rato",
+          "não reconhece o teclado"
+        ],
+        "inicio": "acessorio"
+      },
+      {
+        "termos": [
+          "não imprime",
+          "impressora não funciona",
+          "impressora offline"
+        ],
+        "inicio": "impressora"
+      },
+      {
+        "termos": [
+          "vírus",
+          "malware",
+          "ransomware",
+          "ficheiros encriptados",
+          "janelas estranhas",
+          "pop ups"
+        ],
+        "inicio": "virus"
+      },
+      {
+        "termos": [
+          "esqueci a senha",
+          "esqueci a palavra-passe",
+          "não consigo entrar na conta"
+        ],
+        "inicio": "conta"
+      },
+      {
+        "termos": [
+          "programa fecha",
+          "programa não abre",
+          "aplicação não abre",
+          "aplicação fecha"
+        ],
+        "inicio": "programa"
+      }
+    ],
+    "passos": {
+      "energia": {
+        "texto": "Quando tenta ligar, acende alguma luz ou ouve a ventoinha?",
+        "sim": "monitor",
+        "nao": "alimentacao",
+        "simFrases": [
+          "tem luz",
+          "acende",
+          "acende luz",
+          "acende uma luz",
+          "acende a luz",
+          "ouço a ventoinha",
+          "sim tem luz"
+        ],
+        "naoFrases": [
+          "não acende",
+          "não acende luz",
+          "não acende nenhuma luz",
+          "não ouço",
+          "não ouço nada",
+          "não tem luz"
+        ]
+      },
+      "imagem": {
+        "texto": "Quando tenta ligar, vê alguma luz ou ouve a ventoinha?",
+        "sim": "monitor",
+        "nao": "alimentacao",
+        "simFrases": [
+          "tem luz",
+          "acende",
+          "acende luz",
+          "acende uma luz",
+          "acende a luz",
+          "ouço a ventoinha",
+          "sim tem luz"
+        ],
+        "naoFrases": [
+          "não acende",
+          "não acende luz",
+          "não acende nenhuma luz",
+          "não ouço",
+          "não ouço nada",
+          "não tem luz"
+        ]
+      },
+      "monitor": {
+        "texto": "Se for um computador de secretária, confirme se o monitor está ligado, na entrada certa e com o cabo bem encaixado. Se for portátil, aumente o brilho ou teste um monitor externo, se tiver. Continua sem imagem?",
+        "sim": "imagem-tecnico",
+        "nao": "resolvido",
+        "simFrases": [
+          "continua preto",
+          "continua sem imagem",
+          "fica preto na mesma",
+          "continua igual"
+        ],
+        "naoFrases": [
+          "já tenho imagem",
+          "já aparece imagem",
+          "resolvido",
+          "funcionou"
+        ]
+      },
+      "alimentacao": {
+        "texto": "Experimente uma tomada que sabe que funciona. Se for portátil, use um carregador compatível e em bom estado. Depois dessa verificação, continua sem luz e sem ventoinha?",
+        "sim": "energia-tecnico",
+        "nao": "energia-retorno",
+        "naoFrases": [
+          "agora acende",
+          "agora tem luz",
+          "ligou"
+        ],
+        "simFrases": [
+          "continua sem luz",
+          "continua sem ligar",
+          "continua igual"
+        ]
+      },
+      "energia-retorno": {
+        "texto": "Já aparece imagem no ecrã?",
+        "sim": "resolvido",
+        "nao": "monitor"
+      },
+      "imagem-tecnico": {
+        "texto": "O equipamento dá sinais de energia, mas continua sem imagem. A equipa pode verificar o ecrã e o arranque. Envie-nos o modelo e diga se testou outro monitor.",
+        "encaminhar": true
+      },
+      "energia-tecnico": {
+        "texto": "Como o equipamento continua sem sinais de energia, é melhor a equipa verificar a alimentação. Envie-nos o modelo e diga se testou outra tomada.",
+        "encaminhar": true
+      },
+      "resolvido": {
+        "texto": "Boa! Se o problema voltar, diga-nos o que acontece e em que momento."
+      },
+      "partido": {
+        "texto": "Evite pressionar a área partida. Se a imagem aparecer num monitor externo, pode usá-lo temporariamente. Envie-nos o modelo para avaliarmos o ecrã.",
+        "encaminhar": true
+      },
+      "seguranca": {
+        "texto": "Desligue o equipamento se for seguro e pare de o usar. Evite carregá-lo ou abri-lo. Contacte a assistência para avaliação.",
+        "encaminhar": true
+      },
+      "liquido": {
+        "texto": "Desligue o equipamento se for seguro, retire o carregador e evite voltar a ligá-lo. Envie-nos o modelo e diga que líquido entrou e quando aconteceu.",
+        "encaminhar": true
+      },
+      "dados": {
+        "texto": "Se o disco faz cliques, não é detectado ou tem ficheiros importantes em falta, evite formatar ou reinstalar o sistema. Diga-nos o que aconteceu para avaliarmos o próximo passo.",
+        "encaminhar": true
+      },
+      "carga": {
+        "texto": "O portátil funciona ligado a um carregador compatível e em bom estado?",
+        "sim": "bateria-tecnico",
+        "nao": "energia-tecnico"
+      },
+      "bateria-tecnico": {
+        "texto": "Se funciona com o carregador, mas perde carga ou desliga ao retirar o cabo, podemos verificar a bateria e a alimentação. Envie-nos o modelo.",
+        "encaminhar": true
+      },
+      "arranque": {
+        "texto": "Aparece algum código ou mensagem de erro antes de voltar ao mesmo ecrã?",
+        "sim": "erro-tecnico",
+        "nao": "arranque-tecnico"
+      },
+      "erro-tecnico": {
+        "texto": "Fotografe ou anote a mensagem. Envie-nos o código e diga se o problema surgiu depois de uma actualização ou instalação.",
+        "encaminhar": true
+      },
+      "arranque-tecnico": {
+        "texto": "Diga-nos em que ecrã o computador fica parado e se tem ficheiros importantes. Evite formatar antes de assegurar uma cópia dos dados.",
+        "encaminhar": true
+      },
+      "calor": {
+        "texto": "Se aquece muito, desligue-o e deixe-o arrefecer. Isto acontece mesmo com poucos programas abertos?",
+        "sim": "calor-tecnico",
+        "nao": "calor-carga"
+      },
+      "calor-tecnico": {
+        "texto": "A equipa pode verificar a ventilação e a causa do desligamento. Envie-nos o modelo e diga quanto tempo leva até o problema aparecer.",
+        "encaminhar": true
+      },
+      "calor-carga": {
+        "texto": "Diga-nos que programa estava aberto e se o equipamento estava sobre uma superfície que bloqueava a ventilação. Se voltar a desligar, pare de o usar até ser avaliado.",
+        "encaminhar": true
+      },
+      "lentidao": {
+        "texto": "A lentidão acontece em tudo, incluindo ao iniciar, ou só num programa? Acontece em tudo?",
+        "sim": "lentidao-geral",
+        "nao": "programa"
+      },
+      "lentidao-geral": {
+        "texto": "Feche os programas que não está a usar, reinicie e veja se há pouco espaço livre no disco. Continua lento?",
+        "sim": "lentidao-tecnico",
+        "nao": "resolvido"
+      },
+      "lentidao-tecnico": {
+        "texto": "Diga-nos o modelo, a versão do sistema e quando começou a lentidão. Isso ajuda a equipa a separar problemas de software e de equipamento.",
+        "encaminhar": true
+      },
+      "internet": {
+        "texto": "Outro dispositivo consegue aceder à Internet pela mesma rede Wi-Fi?",
+        "sim": "internet-pc",
+        "nao": "internet-rede"
+      },
+      "internet-pc": {
+        "texto": "No computador, confirme se o modo de avião está desligado e volte a ligar ao Wi-Fi. Continua sem Internet?",
+        "sim": "internet-tecnico",
+        "nao": "resolvido"
+      },
+      "internet-rede": {
+        "texto": "Se outros dispositivos também ficam sem Internet, verifique se o router está ligado. Se continuar, diga-nos o fornecedor e quais luzes estão acesas no router.",
+        "encaminhar": true
+      },
+      "internet-tecnico": {
+        "texto": "Como a rede funciona noutros dispositivos, diga-nos a versão do sistema e a mensagem de erro do computador.",
+        "encaminhar": true
+      },
+      "som": {
+        "texto": "Confirme o volume e se o sistema seleccionou o dispositivo de som certo. O problema continua?",
+        "sim": "som-tecnico",
+        "nao": "resolvido"
+      },
+      "som-tecnico": {
+        "texto": "Diga-nos se o problema acontece nos altifalantes, auscultadores ou microfone e em que programas.",
+        "encaminhar": true
+      },
+      "acessorio": {
+        "texto": "Se for um acessório USB, teste noutra porta ou noutro computador. O problema continua?",
+        "sim": "acessorio-tecnico",
+        "nao": "resolvido"
+      },
+      "acessorio-tecnico": {
+        "texto": "Envie-nos o tipo e o modelo do acessório e diga se funciona noutro equipamento.",
+        "encaminhar": true
+      },
+      "impressora": {
+        "texto": "Confirme se a impressora está ligada, tem papel e aparece como disponível no computador. Continua sem imprimir?",
+        "sim": "impressora-tecnico",
+        "nao": "resolvido"
+      },
+      "impressora-tecnico": {
+        "texto": "Envie-nos o modelo da impressora, a forma de ligação e a mensagem que aparece.",
+        "encaminhar": true
+      },
+      "virus": {
+        "texto": "Se suspeita de infecção, desligue o computador da rede e evite abrir ficheiros ou introduzir palavras-passe. Descreva o aviso que apareceu à equipa.",
+        "encaminhar": true
+      },
+      "conta": {
+        "texto": "Use a recuperação oficial da conta, se estiver disponível. Diga-nos que serviço ou sistema está a usar. A equipa pode orientar sem pedir a sua palavra-passe.",
+        "encaminhar": true
+      },
+      "programa": {
+        "texto": "Isso acontece só num programa?",
+        "sim": "programa-tecnico",
+        "nao": "lentidao-geral"
+      },
+      "programa-tecnico": {
+        "texto": "Diga-nos o nome do programa e a mensagem que aparece. Se puder, indique também quando começou a falhar.",
+        "encaminhar": true
+      }
+    }
+  }
 }
