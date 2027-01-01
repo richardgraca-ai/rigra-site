@@ -95,10 +95,23 @@
     if (regras.cumprimentos.some(word => normalize(word) === text)) return {reply:regras.saudacao};
     if (regras.agradecimentos.some(word => normalize(word) === text)) return {reply:regras.agradecimento};
     const price = regras.termosDePreco.some(term => contains(text, term));
-    const matches = temas.filter(item => item.termos.some(term => contains(text, term)));
-    const specific = matches.filter(item => !regras.temasGerais.includes(item.id));
+    const score = item => Math.max(0, ...item.termos
+      .filter(term => contains(text, term))
+      .map(term => normalize(term).split(' ').length));
+    const ranked = items => items.map(item => ({item, score:score(item)}))
+      .filter(match => match.score > 0)
+      .sort((left, right) => right.score - left.score);
+    const [faq, nextFaq] = ranked((knowledge.perguntas || []).filter(item => price || !item.soPreco));
+    if (faq && (!nextFaq || faq.score > nextFaq.score)) {
+      const {tema, resposta, pagina} = faq.item;
+      return {topic:temas.find(item => item.id === tema), reply:resposta, link:pagina};
+    }
+    const matches = ranked(temas);
+    const specific = matches.filter(match => !regras.temasGerais.includes(match.item.id));
     const candidates = specific.length ? specific : matches;
-    const chosen = candidates.length === 1 ? candidates[0] : (!candidates.length && price ? previous : undefined);
+    const [first, second] = candidates;
+    const chosen = first && (!second || first.score > second.score)
+      ? first.item : (!first && price ? previous : undefined);
     if (!chosen) return {handoff:true, reply:candidates.length > 1 ? regras.ambiguidade : regras.semResposta};
     if (price && chosen.preco) return {topic:chosen, reply:chosen.preco, link:chosen.paginaPrecos || chosen.pagina};
     if (price && chosen.id !== 'contact') return {topic:chosen, reply:chosen.resposta + ' ' + regras.confirmarPreco, link:chosen.pagina, handoff:true};

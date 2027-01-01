@@ -71,11 +71,17 @@
         "página para a minha empresa",
         "empresa online",
         "criar uma página",
-        "criar uma pagina"
+        "criar uma pagina",
+        "portal",
+        "loja virtual",
+        "e-commerce",
+        "site institucional",
+        "site de reservas",
+        "site com reservas"
       ],
       "resposta": "Sim, criamos websites. Quer apresentar a sua empresa, mostrar produtos ou vender online?",
       "pagina": "websites.html",
-      "preco": "Uma landing page começa em 7.500 MT, um site institucional até quatro páginas em 15.000 MT e uma loja online em 35.000 MT. Domínio e alojamento são cobrados à parte.",
+      "preco": "Os preços iniciais são 7.500 MZN para landing page, 10.000 MZN para portefólio, 15.000 MZN para site institucional até quatro páginas, 20.000 MZN para catálogo, 25.000 MZN para site com reservas e 35.000 MZN para loja online. Portais ficam sob orçamento.",
       "paginaPrecos": "websites.html#precos"
     },
     {
@@ -92,23 +98,20 @@
         "email da empresa",
         "email com domínio"
       ],
-      "resposta": "Sim, podemos configurar e-mails com o domínio da sua empresa, como nome@suaempresa.co.mz. Quantas contas precisa?",
-      "pagina": "solucoes/mail/"
+      "resposta": "Configuramos e-mails com o domínio da sua empresa, Outlook, migração, assinaturas e autenticação do domínio. Quantas contas precisa?",
+      "pagina": "solucoes/mail/",
+      "preco": "O e-mail corporativo é apresentado sob proposta no site da RIGRA. Quantas contas precisa e já tem domínio?"
     },
     {
       "id": "erp",
       "termos": [
         "erp",
-        "facturação",
-        "faturação",
-        "pos",
-        "ponto de venda",
-        "gestão de stock",
-        "frota",
-        "contabilidade"
+        "sistema de gestão",
+        "módulos de gestão"
       ],
-      "resposta": "O RIGRA ERP ajuda a gerir vendas, facturação, stock, frota e outras áreas. Qual destas tarefas quer resolver primeiro?",
-      "pagina": "erp.html#demonstracao"
+      "resposta": "O RIGRA ERP tem nove módulos: Gestão comercial, Contabilidade, Frota, Salários, POS, Restauração, Clínica, Acomodação e Assistência Técnica. Qual quer conhecer?",
+      "pagina": "erp.html#demonstracao",
+      "preco": "O orçamento do RIGRA ERP é feito por módulo. A proposta detalha a instalação, a licença, a configuração e as condições de formação e suporte."
     },
     {
       "id": "starlink",
@@ -197,8 +200,9 @@
         "academy",
         "aprender"
       ],
-      "resposta": "A RIGRA Academy tem aulas de informática ao domicílio. O que gostaria de aprender?",
-      "pagina": "#aulas"
+      "resposta": "Temos aulas práticas ao domicílio em Nacala-Porto, com certificado e computador disponível durante as aulas, se precisar. Pode escolher Informática Essencial, Office e Produtividade ou Aulas Personalizadas.",
+      "pagina": "#aulas",
+      "preco": "Informática Essencial dura dois meses e começa em 2.999 MZN por mês. Office e Produtividade e Aulas Personalizadas ficam sob consulta."
     },
     {
       "id": "design",
@@ -208,9 +212,17 @@
         "design gráfico",
         "logótipo",
         "logótipos",
-        "identidade visual"
+        "identidade visual",
+        "branding",
+        "cartaz",
+        "cartazes",
+        "banners",
+        "brochuras",
+        "cartões de visita",
+        "design studio",
+        "design publicitário"
       ],
-      "resposta": "O RIGRA Design Studio cria peças para empresas e campanhas. Precisa de um flyer, de uma identidade visual ou de outro material?",
+      "resposta": "Criamos identidades visuais, flyers, cartazes, anúncios, banners, conteúdos para redes sociais e materiais empresariais como brochuras e cartões de visita. Que material precisa?",
       "pagina": "design-studio/"
     },
     {
@@ -221,7 +233,11 @@
         "instagram",
         "tiktok",
         "marketing digital",
-        "gestão digital"
+        "gestão digital",
+        "rigra digital",
+        "gestão de conteúdos",
+        "planeamento de conteúdos",
+        "gestão de instagram"
       ],
       "resposta": "Ajudamos a planear, criar e publicar conteúdos para as redes sociais da sua empresa. Em que rede quer começar?",
       "pagina": "solucoes/digital/"
@@ -232,9 +248,14 @@
         "ia",
         "inteligência artificial",
         "chatbot",
-        "agente virtual"
+        "agente virtual",
+        "chat bot",
+        "agente de ia",
+        "agentes de ia",
+        "automatizar o atendimento",
+        "automatização de tarefas"
       ],
-      "resposta": "Podemos avaliar uma solução de IA ou automação para o seu negócio. Que tarefa gostaria de automatizar?",
+      "resposta": "A RIGRA AI tem projectos em desenvolvimento para organizar ficheiros no Windows e apoiar o atendimento no WhatsApp. Que tarefa pretende automatizar?",
       "pagina": "solucoes/ai/"
     },
     {
@@ -250,10 +271,235 @@
         "morada",
         "falar com alguém",
         "falar com uma pessoa",
-        "falar com a equipa"
+        "falar com a equipa",
+        "qual é o whatsapp",
+        "número de whatsapp",
+        "onde é a rigra",
+        "endereço da rigra",
+        "contacto da rigra"
       ],
       "resposta": "Estamos em Nacala-Porto. Pode falar connosco pelo WhatsApp +258 87 077 7666 ou pelo e-mail geral@rigra.co.mz.",
       "pagina": "contactos.html"
+    },
+    {
+      "id": "cloud",
+      "termos": [
+        "rigra cloud",
+        "vps",
+        "alojamento",
+        "hospedagem",
+        "backups",
+        "backup",
+        "monitorização",
+        "domínio",
+        "dominios"
+      ],
+      "resposta": "A RIGRA Cloud planeia alojamento, domínios, VPS, backups e monitorização conforme o projecto. Pretende alojar um site ou precisa de infraestrutura para outro serviço?",
+      "pagina": "solucoes/cloud/"
+    },
+    {
+      "id": "apps",
+      "termos": [
+        "rigra apps",
+        "aplicação à medida",
+        "aplicações à medida",
+        "criar uma app",
+        "criar um aplicativo",
+        "criar uma aplicação",
+        "desenvolvimento de aplicações",
+        "app para",
+        "aplicativo para",
+        "software à medida"
+      ],
+      "resposta": "Planeamos aplicações à medida, com avaliação da plataforma e das integrações conforme o projecto. O que a aplicação precisa de fazer?",
+      "pagina": "solucoes/apps/"
+    },
+    {
+      "id": "digital360",
+      "termos": [
+        "digital 360",
+        "digital360",
+        "pacote digital",
+        "website e redes sociais",
+        "site e email e redes sociais"
+      ],
+      "resposta": "O RIGRA Digital 360 reúne website profissional, e-mails corporativos e gestão de redes sociais. A equipa prepara uma proposta para o seu negócio.",
+      "pagina": "#digital-360-titulo"
+    },
+    {
+      "id": "showcase",
+      "termos": [
+        "modelos de websites",
+        "modelos de sites",
+        "ver modelos",
+        "rigra showcase",
+        "demonstração de sites",
+        "exemplos de sites",
+        "portfolio de websites",
+        "sites que fizeram",
+        "sk corporation",
+        "sk decor",
+        "dj briffeiro"
+      ],
+      "resposta": "Pode experimentar dez modelos no RIGRA Showcase, incluindo comércio, restauração, hotelaria, saúde, logística e imobiliário. Também encontra projectos publicados, como SK Corporation e SK Decor e o portefólio do DJ Briffeiro.",
+      "pagina": "modelos/"
+    },
+    {
+      "id": "about",
+      "termos": [
+        "quem somos",
+        "quem são vocês",
+        "quem é a rigra",
+        "o que é a rigra",
+        "o que vocês fazem",
+        "sobre a rigra",
+        "missão da rigra"
+      ],
+      "resposta": "A RIGRA é uma empresa moçambicana de tecnologia com sede em Nacala-Porto. Ajudamos empresas e particulares com assistência informática, soluções digitais, sistemas de gestão e formação.",
+      "pagina": "quem-somos.html"
+    },
+    {
+      "id": "security-it",
+      "termos": [
+        "segurança informática",
+        "segurança da rede",
+        "proteger a rede",
+        "segurança digital da empresa"
+      ],
+      "resposta": "A RIGRA Security avalia as necessidades de segurança informática e da rede e instala CCTV. Que espaço ou equipamento pretende proteger?",
+      "pagina": "solucoes/security/"
+    },
+    {
+      "id": "support-service",
+      "termos": [
+        "rigra support",
+        "manutenção de computadores",
+        "configuração de software",
+        "instalar software",
+        "reparação de computadores",
+        "serviços técnicos",
+        "instalar windows",
+        "configurar software",
+        "formatar computador"
+      ],
+      "resposta": "A RIGRA Support faz diagnóstico e manutenção de computadores, configuração de software e redes e instalação de Starlink. Qual é o serviço ou equipamento em causa?",
+      "pagina": "solucoes/support/"
+    },
+    {
+      "id": "erp-commercial",
+      "termos": [
+        "gestão comercial",
+        "facturação",
+        "faturação",
+        "gestão de stock",
+        "emitir facturas",
+        "emitir faturas"
+      ],
+      "resposta": "O módulo de Gestão comercial reúne clientes, fornecedores, compras, vendas e stock. Permite trabalhar com faturas, proformas, cotações, recibos e guias.",
+      "pagina": "erp.html#gestao",
+      "preco": "O RIGRA ERP é orçamentado por módulo. Pode pedir uma demonstração e uma proposta para o seu ramo de actividade."
+    },
+    {
+      "id": "erp-accounting",
+      "termos": [
+        "contabilidade",
+        "plano de contas",
+        "contas a pagar",
+        "contas a receber",
+        "multiempresa"
+      ],
+      "resposta": "O módulo de Contabilidade inclui plano de contas, lançamentos, contas a pagar, contas a receber e gestão multiempresa.",
+      "pagina": "erp.html#contabilidade",
+      "preco": "O RIGRA ERP é orçamentado por módulo. Pode pedir uma demonstração e uma proposta para o seu ramo de actividade."
+    },
+    {
+      "id": "erp-fleet",
+      "termos": [
+        "frota",
+        "gestão de viaturas",
+        "abastecimentos",
+        "quilometragem",
+        "controlo de viaturas"
+      ],
+      "resposta": "O módulo de Frota acompanha viaturas, motoristas, viagens, quilometragem, abastecimentos, manutenção, avarias e reboques.",
+      "pagina": "erp.html#frota",
+      "preco": "O RIGRA ERP é orçamentado por módulo. Pode pedir uma demonstração e uma proposta para o seu ramo de actividade."
+    },
+    {
+      "id": "erp-payroll",
+      "termos": [
+        "salários",
+        "processamento salarial",
+        "folha salarial"
+      ],
+      "resposta": "O módulo de Salários centraliza o cadastro de colaboradores e o processamento salarial.",
+      "pagina": "erp.html#salarios",
+      "preco": "O RIGRA ERP é orçamentado por módulo. Pode pedir uma demonstração e uma proposta para o seu ramo de actividade."
+    },
+    {
+      "id": "erp-pos",
+      "termos": [
+        "pos",
+        "ponto de venda",
+        "vender ao balcão",
+        "caixa táctil"
+      ],
+      "resposta": "O POS permite registar vendas ao balcão, seleccionar produtos por categoria e gerir operações de caixa numa interface para ecrãs tácteis.",
+      "pagina": "erp.html#pos",
+      "preco": "O RIGRA ERP é orçamentado por módulo. Pode pedir uma demonstração e uma proposta para o seu ramo de actividade."
+    },
+    {
+      "id": "erp-restaurant",
+      "termos": [
+        "módulo de restauração",
+        "erp para restaurante",
+        "sistema para restaurante",
+        "gestão de restaurante",
+        "gestão de mesas",
+        "ementa digital"
+      ],
+      "resposta": "O módulo de Restauração inclui gestão de mesas e reservas, ementa com imagens e POS táctil.",
+      "pagina": "erp.html#restauracao",
+      "preco": "O RIGRA ERP é orçamentado por módulo. Pode pedir uma demonstração e uma proposta para o seu ramo de actividade."
+    },
+    {
+      "id": "erp-clinic",
+      "termos": [
+        "erp para clínica",
+        "gestão de clínica",
+        "módulo de clínica",
+        "sistema para clínica",
+        "cadastro de pacientes"
+      ],
+      "resposta": "O módulo de Clínica inclui cadastro de pacientes e registo e acompanhamento dos atendimentos.",
+      "pagina": "erp.html#clinica",
+      "preco": "O RIGRA ERP é orçamentado por módulo. Pode pedir uma demonstração e uma proposta para o seu ramo de actividade."
+    },
+    {
+      "id": "erp-lodging",
+      "termos": [
+        "erp para hotel",
+        "gestão de alojamento",
+        "módulo de acomodação",
+        "erp acomodação",
+        "mapa de quartos",
+        "gestão de hóspedes"
+      ],
+      "resposta": "O módulo de Acomodação mostra os quartos livres e ocupados e identifica o hóspede associado a cada quarto.",
+      "pagina": "erp.html#acomodacao",
+      "preco": "O RIGRA ERP é orçamentado por módulo. Pode pedir uma demonstração e uma proposta para o seu ramo de actividade."
+    },
+    {
+      "id": "erp-repair",
+      "termos": [
+        "erp de assistência técnica",
+        "módulo de assistência técnica",
+        "ordens de serviço",
+        "gestão de reparações"
+      ],
+      "resposta": "O módulo de Assistência Técnica permite registar diagnósticos e ordens de serviço e acompanhar reparações e garantias.",
+      "pagina": "erp.html#assistencia-tecnica",
+      "preco": "O RIGRA ERP é orçamentado por módulo. Pode pedir uma demonstração e uma proposta para o seu ramo de actividade."
     }
   ],
   "diagnostico": {
@@ -1044,5 +1290,203 @@
         "encaminhar": true
       }
     }
-  }
+  },
+  "perguntas": [
+    {
+      "tema": "web",
+      "pagina": "websites.html#precos",
+      "termos": [
+        "landing page",
+        "página única"
+      ],
+      "resposta": "Uma landing page começa em 7.500 MZN.",
+      "soPreco": true
+    },
+    {
+      "tema": "web",
+      "pagina": "websites.html#precos",
+      "termos": [
+        "site institucional",
+        "institucional até quatro páginas",
+        "institucional até 4 páginas"
+      ],
+      "resposta": "Um site institucional até quatro páginas começa em 15.000 MZN.",
+      "soPreco": true
+    },
+    {
+      "tema": "web",
+      "pagina": "websites.html#precos",
+      "termos": [
+        "site de portefólio",
+        "site de portfólio",
+        "portefólio",
+        "portfólio"
+      ],
+      "resposta": "Um website de portefólio começa em 10.000 MZN.",
+      "soPreco": true
+    },
+    {
+      "tema": "web",
+      "pagina": "websites.html#precos",
+      "termos": [
+        "catálogo online",
+        "site catálogo",
+        "catálogo de produtos"
+      ],
+      "resposta": "Um catálogo online começa em 20.000 MZN.",
+      "soPreco": true
+    },
+    {
+      "tema": "web",
+      "pagina": "websites.html#precos",
+      "termos": [
+        "site com reservas",
+        "site de reservas",
+        "website com reservas"
+      ],
+      "resposta": "Um site com reservas começa em 25.000 MZN.",
+      "soPreco": true
+    },
+    {
+      "tema": "web",
+      "pagina": "websites.html#precos",
+      "termos": [
+        "loja online",
+        "loja virtual",
+        "e-commerce",
+        "ecommerce"
+      ],
+      "resposta": "Uma loja online começa em 35.000 MZN.",
+      "soPreco": true
+    },
+    {
+      "tema": "web",
+      "pagina": "websites.html#precos",
+      "termos": [
+        "portal web",
+        "portal à medida",
+        "portal"
+      ],
+      "resposta": "O desenvolvimento de um portal fica sob orçamento, conforme as funcionalidades.",
+      "soPreco": true
+    },
+    {
+      "tema": "web",
+      "pagina": "websites.html#precos",
+      "termos": [
+        "domínio e alojamento",
+        "alojamento e domínio",
+        "domínio do site",
+        "alojamento do site"
+      ],
+      "resposta": "Domínio e alojamento para websites custam 2.500 MZN por ano, cobrados à parte."
+    },
+    {
+      "tema": "web",
+      "pagina": "websites.html#precos",
+      "termos": [
+        "manutenção do site",
+        "manutenção de site",
+        "manutenção de website",
+        "manutenção mensal do site"
+      ],
+      "resposta": "A manutenção de websites pela RIGRA começa em 1.500 MZN por mês. Também pode gerir o site por conta própria."
+    },
+    {
+      "tema": "web",
+      "pagina": "websites.html#precos",
+      "termos": [
+        "como pago o site",
+        "como funciona o pagamento do site",
+        "pagamento do website",
+        "pagamento do site",
+        "condições de pagamento do site"
+      ],
+      "resposta": "O pagamento do website é de 50% no início e 50% na entrega."
+    },
+    {
+      "tema": "web",
+      "pagina": "websites.html#precos",
+      "termos": [
+        "prazo de entrega do site",
+        "prazo do site",
+        "quanto tempo demora um site",
+        "quanto tempo demora a fazer um site",
+        "quanto tempo demora o site"
+      ],
+      "resposta": "O prazo indicativo de desenvolvimento é de 7 a 10 dias úteis, conforme o projecto."
+    },
+    {
+      "tema": "academy",
+      "pagina": "#aulas",
+      "termos": [
+        "informática essencial"
+      ],
+      "resposta": "O curso de Informática Essencial dura dois meses e começa em 2.999 MZN por mês. Inclui digitação, ficheiros, internet, e-mail, segurança digital e introdução ao Word e Excel."
+    },
+    {
+      "tema": "academy",
+      "pagina": "#aulas",
+      "termos": [
+        "office e produtividade",
+        "curso de excel",
+        "aulas de excel",
+        "aulas de office"
+      ],
+      "resposta": "Office e Produtividade inclui Word, fórmulas e gráficos no Excel e apresentações em PowerPoint. O preço fica sob consulta."
+    },
+    {
+      "tema": "academy",
+      "pagina": "#aulas",
+      "termos": [
+        "certificado do curso",
+        "certificado nas aulas",
+        "o curso tem certificado",
+        "as aulas têm certificado"
+      ],
+      "resposta": "Sim, as aulas de informática ao domicílio dão direito a certificado."
+    },
+    {
+      "tema": "academy",
+      "pagina": "/#inscricao",
+      "termos": [
+        "inscrever nas aulas",
+        "inscrição nas aulas",
+        "como me inscrevo nas aulas",
+        "inscrição no curso"
+      ],
+      "resposta": "Escolha o pacote e indique o seu bairro e horário preferido no formulário. O pedido abre no WhatsApp e a equipa confirma preço e disponibilidade após o envio."
+    },
+    {
+      "tema": "contact",
+      "pagina": "contactos.html",
+      "termos": [
+        "horário de atendimento",
+        "que horas abrem",
+        "horário da rigra"
+      ],
+      "resposta": "Pode confirmar o horário de atendimento com a equipa da RIGRA pelo WhatsApp +258 87 077 7666."
+    },
+    {
+      "tema": "erp",
+      "pagina": "erp.html#demonstracao",
+      "termos": [
+        "demonstração do erp",
+        "demo do erp",
+        "testar o erp",
+        "ver o erp"
+      ],
+      "resposta": "Pode pedir uma demonstração do ERP adaptada ao seu ramo de actividade. Indique quais módulos quer ver."
+    },
+    {
+      "tema": "design",
+      "pagina": "design-studio/#portfolio",
+      "termos": [
+        "portfólio de design",
+        "portefólio de design",
+        "trabalhos de design"
+      ],
+      "resposta": "O portfólio do RIGRA Design Studio inclui campanhas, estudos de identidade visual e arte editorial."
+    }
+  ]
 }
