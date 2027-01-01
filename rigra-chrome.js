@@ -33,12 +33,13 @@
   const log = widget.querySelector('.rigra-chat-log');
 
   const storageKey = 'rigra-assistant-v1';
-  const state = { open:false, messages:[], topic:null, webFormat:null, mailAccounts:null, diagnostico:null };
+  const state = { open:false, messages:[], topic:null, webFormat:null, mailAccounts:null, mailDomain:null, diagnostico:null };
   try {
     const saved = JSON.parse(sessionStorage.getItem(storageKey) || '{}');
     state.open = saved.open === true;
     if (saved.diagnostico && typeof saved.diagnostico.passo === 'string' &&
         Array.isArray(saved.diagnostico.resumo)) state.diagnostico = saved.diagnostico;
+    state.mailDomain = typeof saved.mailDomain === 'boolean' ? saved.mailDomain : null;
     state.mailAccounts = Number.isSafeInteger(saved.mailAccounts) && saved.mailAccounts > 0 ? saved.mailAccounts : null;
     state.webFormat = typeof saved.webFormat === 'string' ? saved.webFormat : null;
     state.topic = typeof saved.topic === 'string' ? saved.topic : null;
@@ -156,7 +157,11 @@
       : 'Certo. Se precisar de mais alguma coisa, estou por aqui.'};
     const accountNumbers = {uma:1, um:1, duas:2, dois:2, tres:3, quatro:4, cinco:5, seis:6, sete:7, oito:8, nove:9, dez:10};
     const countMatch = text.match(/\b(\d+|uma|um|duas|dois|tres|quatro|cinco|seis|sete|oito|nove|dez) (?:contas?|caixas?|e mails?|emails?)\b/);
-    const requestedAccounts = countMatch ? Number(countMatch[1]) || accountNumbers[countMatch[1]] : 0;
+    const lastServiceReply = previous?.id === 'mail' && state.messages.slice().reverse().find(item =>
+      item.role === 'assistant' && item.content !== regras.semResposta);
+    const waitingForAccounts = lastServiceReply && /Quantas contas precisa\?$/i.test(lastServiceReply.content);
+    const requestedAccounts = countMatch ? Number(countMatch[1]) || accountNumbers[countMatch[1]]
+      : waitingForAccounts ? Number(text) || accountNumbers[text] || 0 : 0;
     if (asksForPerson(text, regras)) {
       const recent = state.messages.slice(0, -1).filter(item => item.role === 'user')
         .map(item => item.content).filter(message => {
@@ -260,13 +265,27 @@
         return {topic:previous, reply:'Pode pedir uma demonstração do RIGRA ERP. Indique o ramo de actividade e os módulos que quer ver.', link:'erp.html#demonstracao', linkLabel:'Pedir demonstração'};
       }
     }
-    if (previous?.id === 'mail' && /^(?:sim )?(?:ja )?(?:tenho|temos|nao tenho|nao temos|ainda nao tenho|ainda nao temos) (?:um )?dominio(?: proprio)?$/.test(text)) {
+    if (lastServiceReply && /Quer falar com a equipa para pedir um orçamento\?$/i.test(lastServiceReply.content)) {
+      if (/^(?:sim|s|sim quero|quero|pode ser)$/.test(text)) {
+        const quantity = state.mailAccounts === 1 ? 'uma conta' : state.mailAccounts + ' contas';
+        return {topic:previous, handoff:true,
+          reply:'Pode rever e enviar o pedido no WhatsApp.',
+          question:'Gostaria de uma proposta de e-mail corporativo para ' + quantity +
+            (state.mailDomain ? '. Já tenho domínio próprio.' : '. Preciso de incluir um domínio.')};
+      }
+      if (/^(?:nao|nao obrigado|nao obrigada|ainda nao)$/.test(text)) {
+        return {topic:previous, reply:'Está bem. Se tiver mais alguma dúvida sobre o e-mail corporativo, diga-me.'};
+      }
+    }
+    const waitingForDomain = lastServiceReply && /Já tem domínio próprio\?$/i.test(lastServiceReply.content);
+    const domainReply = /^(?:(?:sim|nao) )?(?:ja )?(?:tenho|temos|nao tenho|nao temos|ainda nao tenho|ainda nao temos) (?:um )?dominio(?: proprio)?$/;
+    const shortDomainReply = /^(?:sim|s|sim tenho|sim ja tenho|ja tenho|temos|nao|nao tenho|nao temos|ainda nao)$/;
+    if (previous?.id === 'mail' && (domainReply.test(text) || (waitingForDomain && shortDomainReply.test(text)))) {
       const hasDomain = !/\bnao\b/.test(text);
-      return {topic:previous, reply:(hasDomain
-        ? 'Podemos avaliar a configuração com o domínio que já tem.'
-        : 'Podemos incluir a configuração de um domínio na proposta.') + (state.mailAccounts
-        ? ' A equipa pode preparar uma proposta para ' + (state.mailAccounts === 1 ? 'uma conta.' : state.mailAccounts + ' contas.')
-        : ' Quantas contas precisa?'), link:previous.pagina};
+      const detail = hasDomain ? 'Podemos usar o domínio que já tem.' : 'Podemos incluir um domínio na proposta.';
+      return {topic:previous, mailDomain:hasDomain, reply:detail + (state.mailAccounts
+        ? ' O serviço para ' + (state.mailAccounts === 1 ? 'uma conta' : state.mailAccounts + ' contas') + ' é sob proposta. Quer falar com a equipa para pedir um orçamento?'
+        : ' Quantas contas precisa?')};
     }
     const webContext = (previous?.id === 'web' || previous?.id === 'showcase') &&
       /^(?:e )?(?:qual (?:e )?)?(?:o )?(?:prazo|demora|tempo de entrega|quanto tempo|pagamento|como pago|como pagar)\b/.test(text);
@@ -308,8 +327,13 @@
     if (chosen.id === 'mail') {
       const count = requestedAccounts;
       const accounts = Number.isSafeInteger(count) && count > 0 ? count : state.mailAccounts;
-      if (accounts) {
+      if (Number.isSafeInteger(accounts) && accounts > 0) {
         const quantity = accounts === 1 ? 'uma conta' : accounts + ' contas';
+        if (typeof state.mailDomain === 'boolean') {
+          const detail = state.mailDomain ? ' Podemos usar o seu domínio.' : ' Podemos incluir um domínio na proposta.';
+          return {topic:chosen, mailAccounts:accounts,
+            reply:'O e-mail corporativo para ' + quantity + ' é sob proposta.' + detail + ' Quer falar com a equipa para pedir um orçamento?'};
+        }
         return {topic:chosen, mailAccounts:accounts, reply:price
           ? 'O e-mail corporativo para ' + quantity + ' é sob proposta. Já tem domínio próprio?'
           : 'Podemos avaliar a configuração para ' + quantity + '. Já tem domínio próprio?', link:chosen.pagina};
@@ -439,6 +463,7 @@
     state.topic = null;
     state.webFormat = null;
     state.mailAccounts = null;
+    state.mailDomain = null;
     state.diagnostico = null;
     field.value = '';
     send.disabled = true;
@@ -504,6 +529,7 @@
       const previous = knowledge.temas.find(topic => topic.id === state.topic);
       answer = technicalAnswer(content, knowledge) || findAnswer(content, previous, knowledge);
       if (answer.mailAccounts) state.mailAccounts = answer.mailAccounts;
+      if (typeof answer.mailDomain === 'boolean') state.mailDomain = answer.mailDomain;
       if (answer.topic) {
         if (state.topic !== answer.topic.id || answer.webFormat !== undefined) {
           state.webFormat = answer.webFormat || null;
