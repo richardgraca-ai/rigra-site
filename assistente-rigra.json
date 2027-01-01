@@ -56,7 +56,11 @@
       "tá bem",
       "combinado",
       "certo",
-      "sim obrigado"
+      "sim obrigado",
+      "ok obrigado",
+      "ok obrigada",
+      "está certo",
+      "percebi"
     ],
     "pedirPessoa": [
       "quero falar com um técnico",
@@ -65,7 +69,10 @@
       "falar com alguém",
       "falar com a equipa",
       "atendimento humano",
-      "falar com atendente"
+      "falar com atendente",
+      "falar com tecnico",
+      "falar com o técnico",
+      "falar com um humano"
     ],
     "pedirOrcamento": [
       "quero pedir orçamento",
@@ -768,7 +775,13 @@
           "não entra no windows",
           "fica no logo",
           "erro a iniciar",
-          "reboot and select proper boot device"
+          "reboot and select proper boot device",
+          "só vejo o logo",
+          "só aparece o logotipo",
+          "fica no logotipo",
+          "fica preso no logo",
+          "fica no logo",
+          "só aparece o logo"
         ],
         "inicio": "arranque"
       },
@@ -1353,6 +1366,21 @@
       "espaco-limpeza": {
         "texto": "Veja que categorias ocupam mais espaço e faça uma cópia dos ficheiros importantes antes de os mover ou apagar. Diga-nos quanto espaço livre aparece para orientarmos o próximo passo.",
         "encaminhar": true
+      },
+      "carga-valor-estavel": {
+        "texto": "Percebi. A percentagem fica nesse mesmo valor mesmo após alguns minutos com o carregador ligado?",
+        "sim": "carga-carregador",
+        "nao": "carga-percentagem",
+        "simFrases": [
+          "fica igual",
+          "fica no mesmo valor",
+          "fica na mesma"
+        ],
+        "naoFrases": [
+          "aumentou",
+          "já subiu",
+          "acabou por subir"
+        ]
       }
     }
   },

@@ -33,12 +33,13 @@
   const log = widget.querySelector('.rigra-chat-log');
 
   const storageKey = 'rigra-assistant-v1';
-  const state = { open:false, messages:[], topic:null, webFormat:null, diagnostico:null };
+  const state = { open:false, messages:[], topic:null, webFormat:null, mailAccounts:null, diagnostico:null };
   try {
     const saved = JSON.parse(sessionStorage.getItem(storageKey) || '{}');
     state.open = saved.open === true;
     if (saved.diagnostico && typeof saved.diagnostico.passo === 'string' &&
         Array.isArray(saved.diagnostico.resumo)) state.diagnostico = saved.diagnostico;
+    state.mailAccounts = Number.isSafeInteger(saved.mailAccounts) && saved.mailAccounts > 0 ? saved.mailAccounts : null;
     state.webFormat = typeof saved.webFormat === 'string' ? saved.webFormat : null;
     state.topic = typeof saved.topic === 'string' ? saved.topic : null;
     state.messages = Array.isArray(saved.messages) ? saved.messages.filter(item =>
@@ -70,6 +71,24 @@
       if (!send.disabled) form.requestSubmit();
     }
   });
+  const viewport = window.visualViewport;
+  if (viewport) {
+    const fitKeyboard = () => {
+      const layoutHeight = document.documentElement.clientHeight;
+      const keyboardInset = Math.max(0, layoutHeight - viewport.height - viewport.offsetTop);
+      if (!state.open || !matchMedia('(pointer: coarse)').matches || viewport.scale !== 1 || keyboardInset < 80) {
+        widget.style.removeProperty('--rigra-chat-bottom-inset');
+        widget.style.removeProperty('--rigra-chat-viewport-height');
+        return;
+      }
+      widget.style.setProperty('--rigra-chat-bottom-inset', keyboardInset + 'px');
+      widget.style.setProperty('--rigra-chat-viewport-height', viewport.height + 'px');
+      log.scrollTop = log.scrollHeight;
+    };
+    viewport.addEventListener('resize', fitKeyboard);
+    viewport.addEventListener('scroll', fitKeyboard);
+    close.addEventListener('click', fitKeyboard);
+  }
   launch.hidden = false;
   const normalize = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, ' ').trim();
@@ -192,17 +211,22 @@
       const format = formats[0].item;
       return {topic:chosen, webFormat:format.termos[0], reply:'Sim, desenvolvemos esse tipo de site. ' + format.resposta, link:format.pagina};
     }
-    if (chosen.id === 'mail' && /\b\d+ (?:contas?|caixas?|e mails?|emails?)\b/.test(text)) {
-      return {topic:chosen, reply:price
-        ? 'O e-mail corporativo é sob proposta para esse número de contas. Já tem domínio próprio?'
-        : 'Podemos avaliar a configuração para esse número de contas. Já tem domínio próprio?', link:chosen.pagina};
+    if (chosen.id === 'mail') {
+      const count = Number(text.match(/\b(\d+) (?:contas?|caixas?|e mails?|emails?)\b/)?.[1]);
+      const accounts = Number.isSafeInteger(count) && count > 0 ? count : state.mailAccounts;
+      if (accounts) {
+        const quantity = accounts === 1 ? 'uma conta' : accounts + ' contas';
+        return {topic:chosen, mailAccounts:accounts, reply:price
+          ? 'O e-mail corporativo para ' + quantity + ' é sob proposta. Já tem domínio próprio?'
+          : 'Podemos avaliar a configuração para ' + quantity + '. Já tem domínio próprio?', link:chosen.pagina};
+      }
     }
     if (chosen.id === 'starlink' && /\bem (?:nampula|nacala(?: porto)?|pemba|maputo)\b/.test(text)) {
       return {topic:chosen, reply:'A RIGRA instala e configura Starlink. A equipa pode confirmar a cobertura na sua localidade, o prazo e o valor pelo WhatsApp.', link:chosen.pagina, handoff:true};
     }
     if (price && chosen.preco) return {topic:chosen, reply:chosen.preco, link:chosen.paginaPrecos || chosen.pagina};
     if (price && chosen.id !== 'contact') return {topic:chosen, reply:chosen.resposta + ' ' + regras.confirmarPreco, link:chosen.pagina, handoff:true};
-    return {topic:chosen, reply:chosen.resposta, link:chosen.pagina};
+    return {topic:chosen.id === 'contact' && previous ? undefined : chosen, reply:chosen.resposta, link:chosen.pagina};
   }
 
   function nearWord(left, right) {
@@ -250,6 +274,9 @@
         const phrase = normalize(term);
         if (!contains(clause, phrase)) return false;
         const before = (' ' + clause + ' ').split(' ' + phrase + ' ')[0].trim();
+        // An explicit affirmative predicate after "e" starts a separate observation.
+        if (/\be(?: (?:a bateria|o portatil|o pc|o carregador|o|a))?$/.test(before) &&
+            /^(?:(?:carregador|bateria) )?(?:cheira|sai|apanhou|molhou|faz|esta a fazer)\b/.test(phrase)) return true;
         return !/\b(?:nao|nem|sem|nunca)(?: \w+){0,4}$/.test(before);
       })));
     const route = flow.percursos.find(item => !urgentPaths.has(item.inicio) &&
@@ -276,6 +303,12 @@
       const direction = technicalDirection(normalizeMessage(reply, knowledge), active, flow);
       const context = [...session.resumo, active.texto + ' → ' + reply].slice(-6);
       if (direction) return step(active[direction], context);
+      if (session.passo === 'carga-percentagem') {
+        const percent = normalize(reply).match(/\b(?:fica|continua|parou|nao passa) (?:nos? |na |em |a |de )?(\d{1,3})(?: por cento)?$/);
+        if (percent && Number(percent[1]) <= 100) {
+          return step(Number(percent[1]) === 0 ? 'carga-carregador' : 'carga-valor-estavel', context);
+        }
+      }
       if (route && route.inicio !== session.passo) return step(route.inicio, [...session.resumo, input].slice(-6));
       const newTopic = knowledge.temas.some(item =>
         !item.id.startsWith('support') && !knowledge.regras.temasGerais.includes(item.id) &&
@@ -302,6 +335,7 @@
     state.messages = [];
     state.topic = null;
     state.webFormat = null;
+    state.mailAccounts = null;
     state.diagnostico = null;
     field.value = '';
     send.disabled = true;
@@ -366,6 +400,7 @@
       const [knowledge] = await Promise.all([loadKnowledge(), delay]);
       const previous = knowledge.temas.find(topic => topic.id === state.topic);
       answer = technicalAnswer(content, knowledge) || findAnswer(content, previous, knowledge);
+      if (answer.mailAccounts) state.mailAccounts = answer.mailAccounts;
       if (answer.topic) {
         if (state.topic !== answer.topic.id || answer.webFormat !== undefined) {
           state.webFormat = answer.webFormat || null;
