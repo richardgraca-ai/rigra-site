@@ -80,19 +80,7 @@
 #servicos #service-list .service[data-service="websites"] .card-action-quote:hover {background:var(--rigra-red-dark)}
 #servicos #service-list .service[data-service="websites"] {border-color:#ebc6ca}
 #servicos .extra {margin-top:1.4rem;color:#55585b}
-@media(min-width:1080px){
-  #servicos #service-list[data-active-filter="todos"] {grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:row;gap:1.15rem}
-  #servicos #service-list[data-active-filter="todos"] .service {grid-column:span 4}
-  #servicos #service-list[data-active-filter="todos"] .service[data-service="websites"] {grid-column:span 6;grid-row:span 2}
-  #servicos #service-list[data-active-filter="todos"] .service[data-service="websites"] .service-visual {aspect-ratio:16/9;flex:1 0 auto}
-  #servicos #service-list[data-active-filter="todos"] .service[data-service="websites"] .service-photo-copy {padding:1.6rem 1.7rem 1.5rem;flex:0 0 auto}
-  #servicos #service-list[data-active-filter="todos"] .service[data-service="websites"] h3 {font-size:clamp(1.65rem,2.1vw,2.1rem)}
-  #servicos #service-list[data-active-filter="todos"] .service[data-service="websites"] .service-photo-copy p {font-size:1.08rem}
-  #servicos #service-list[data-active-filter="todos"] .service:is([data-service="gestao"],[data-service="email"]) {grid-column:span 6}
-  #servicos #service-list[data-active-filter="todos"] .service:is([data-service="gestao"],[data-service="email"]) .service-media {display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr)}
-  #servicos #service-list[data-active-filter="todos"] .service:is([data-service="gestao"],[data-service="email"]) .service-visual {aspect-ratio:16/9;min-height:0;align-self:center;margin:.85rem 0 .85rem .85rem;border-radius:9px}
-  #servicos #service-list[data-active-filter="todos"] .service:is([data-service="gestao"],[data-service="email"]) .service-photo-copy {padding:1.05rem 1.1rem}
-  #servicos #service-list[data-active-filter="todos"] .service:is([data-service="gestao"],[data-service="email"]) .service-photo-copy h3 {font-size:1.33rem}
+@media (min-width: 1080px) {
   #servicos #service-list[data-active-filter="digital"] {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:900px){#servicos #service-list {grid-template-columns:repeat(2,minmax(0,1fr))}}
