@@ -314,7 +314,8 @@ header.is-scrolled { background-color: #111115e3; }
 }
 
 .rigra-hero .hero-service-links {
-  grid-template-columns: repeat(7,minmax(0,1fr));
+  grid-template-columns: repeat(8, minmax(7.25rem, 1fr));
+  overflow-x: auto;
   margin-top: clamp(1.8rem,4vw,3.5rem);
   gap: 1px;
   background: var(--rigra-line);
@@ -326,12 +327,7 @@ header.is-scrolled { background-color: #111115e3; }
   background: var(--rigra-white);
 }
 .rigra-hero .hero-service-links a:hover { background: #fdf0f1; }
-@media (max-width: 960px) {
-  .rigra-hero .hero-service-links { grid-template-columns: repeat(4,minmax(0,1fr)); }
-}
-@media (max-width: 600px) {
-  .rigra-hero .hero-service-links { grid-template-columns: repeat(2,minmax(0,1fr)); }
-}
+.rigra-hero .hero-service-links a:focus-visible { outline-offset: -3px; }
 
 .rigra-hero .rigra-hero-portrait { position: relative; }
 .rigra-portrait-orbit { position: absolute; inset: 0; pointer-events: none; }
