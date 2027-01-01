@@ -19,3 +19,155 @@
  const desktop=matchMedia('(min-width:1051px)');
  desktop.addEventListener('change',e=>{if(e.matches&&menu.getAttribute('aria-expanded')==='true')menu.click()});
 })();
+
+(() => {
+  if (document.querySelector('.rigra-assistant')) return;
+  document.body.insertAdjacentHTML('beforeend', "<aside class=\"rigra-assistant\" aria-label=\"Assistente RIGRA\">\n  <button class=\"rigra-assistant-launch\" type=\"button\" aria-expanded=\"false\" aria-controls=\"rigra-assistant-panel\" aria-label=\"Assistente RIGRA\" hidden><span class=\"rigra-assistant-robot\" aria-hidden=\"true\"><i></i></span></button>\n  <section id=\"rigra-assistant-panel\" class=\"rigra-assistant-panel\" aria-labelledby=\"rigra-assistant-title\" hidden>\n    <div class=\"rigra-assistant-heading\">\n      <div class=\"rigra-assistant-brand\"><span class=\"rigra-assistant-robot\" aria-hidden=\"true\"><i></i></span><h2 id=\"rigra-assistant-title\">Assistente RIGRA</h2></div>\n      <button type=\"button\" class=\"rigra-assistant-close\" aria-label=\"Fechar assistente\">×</button>\n    </div>\n    <div class=\"rigra-chat-log\" role=\"log\" aria-label=\"Conversa\" tabindex=\"0\">\n      <p data-role=\"assistant\">Olá! Como posso ajudar?</p>\n    </div>\n    <form class=\"rigra-chat-free\">\n      <textarea id=\"rigra-chat-question\" aria-label=\"Mensagem para o Assistente RIGRA\" rows=\"1\" maxlength=\"500\" placeholder=\"Escreva a sua mensagem…\"></textarea>\n      <button class=\"button red\" type=\"submit\" disabled>Enviar</button>\n    </form>\n  </section>\n</aside>");
+  const widget = document.querySelector('.rigra-assistant');
+  const launch = widget.querySelector('.rigra-assistant-launch');
+  const panel = widget.querySelector('.rigra-assistant-panel');
+  const close = widget.querySelector('.rigra-assistant-close');
+  const form = widget.querySelector('.rigra-chat-free');
+  const field = form.querySelector('textarea');
+  const send = form.querySelector('button');
+  const log = widget.querySelector('.rigra-chat-log');
+
+  const storageKey = 'rigra-assistant-v1';
+  const state = { open:false, messages:[], topic:null };
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(storageKey) || '{}');
+    state.open = saved.open === true;
+    state.topic = typeof saved.topic === 'string' ? saved.topic : null;
+    state.messages = Array.isArray(saved.messages) ? saved.messages.filter(item =>
+      item && ['user', 'assistant'].includes(item.role) && typeof item.content === 'string'
+    ).slice(-20) : [];
+  } catch {
+    // A conversa continua a funcionar se o armazenamento estiver desactivado.
+  }
+  function saveState() {
+    try { sessionStorage.setItem(storageKey, JSON.stringify(state)); } catch {}
+  }
+  function setOpen(open, focus = true) {
+    state.open = open;
+    panel.hidden = !open;
+    launch.setAttribute('aria-expanded', String(open));
+    if (open) log.scrollTop = log.scrollHeight;
+    if (focus) (open ? close : launch).focus();
+    saveState();
+  }
+  launch.addEventListener('click', () => setOpen(panel.hidden));
+  close.addEventListener('click', () => setOpen(false));
+  widget.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !panel.hidden) setOpen(false);
+  });
+  field.addEventListener('input', () => { send.disabled = pending || !field.value.trim(); });
+  field.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      if (!send.disabled) form.requestSubmit();
+    }
+  });
+  launch.hidden = false;
+  const normalize = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ').trim();
+  const contains = (text, phrase) => (' ' + text + ' ').includes(' ' + normalize(phrase) + ' ');
+  let knowledgeRequest;
+  function loadKnowledge() {
+    if (!knowledgeRequest) {
+      knowledgeRequest = fetch('/assistente-rigra.json', {cache:'no-cache',signal:AbortSignal.timeout(6000)})
+        .then(response => {
+          if (!response.ok) throw Error('Base indisponível');
+          return response.json();
+        })
+        .then(data => {
+          if (data.versao !== 1 || !data.regras || !Array.isArray(data.temas) || !data.temas.length) throw Error('Formato inválido');
+          return data;
+        })
+        .catch(error => { knowledgeRequest = undefined; throw error; });
+    }
+    return knowledgeRequest;
+  }
+  function findAnswer(input, previous, knowledge) {
+    const text = normalize(input);
+    const {regras, temas} = knowledge;
+    if (regras.cumprimentos.some(word => normalize(word) === text)) return {reply:regras.saudacao};
+    if (regras.agradecimentos.some(word => normalize(word) === text)) return {reply:regras.agradecimento};
+    const price = regras.termosDePreco.some(term => contains(text, term));
+    const matches = temas.filter(item => item.termos.some(term => contains(text, term)));
+    const specific = matches.filter(item => !regras.temasGerais.includes(item.id));
+    const candidates = specific.length ? specific : matches;
+    const chosen = candidates.length === 1 ? candidates[0] : (!candidates.length && price ? previous : undefined);
+    if (!chosen) return {handoff:true, reply:candidates.length > 1 ? regras.ambiguidade : regras.semResposta};
+    if (price && chosen.preco) return {topic:chosen, reply:chosen.preco, link:chosen.paginaPrecos || chosen.pagina};
+    if (price && chosen.id !== 'contact') return {topic:chosen, reply:chosen.resposta + ' ' + regras.confirmarPreco, link:chosen.pagina, handoff:true};
+    return {topic:chosen, reply:chosen.resposta, link:chosen.pagina};
+  }
+
+  let pending = false;
+  function add(role, content, href, question, remember = true) {
+    if (remember) {
+      state.messages.push({role, content, href, question});
+      if (state.messages.length > 20) state.messages.shift();
+      saveState();
+    }
+    const line = document.createElement('p');
+    line.dataset.role = role;
+    line.textContent = content;
+    if (typeof href === 'string' && /^#|^\/(?!\/)|^[a-z][a-z0-9-]*(?:[./#]|$)/i.test(href)) {
+      const url = new URL(href, location.origin + '/');
+      if (url.origin === location.origin) {
+        const link = document.createElement('a');
+        link.href = url.href;
+        link.textContent = 'Ver detalhes';
+        line.append(document.createElement('br'), link);
+      }
+    }
+    if (typeof question === 'string' && question) {
+      const link = document.createElement('a');
+      link.href = 'https://wa.me/258870777666?text=' + encodeURIComponent('Olá, RIGRA! ' + question);
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.dataset.whatsappService = 'Contacto geral';
+      link.dataset.contactPoint = 'assistente';
+      link.textContent = 'Falar no WhatsApp ↗';
+      line.append(document.createElement('br'), link);
+    }
+    log.append(line);
+    if (log.children.length > 21) log.firstElementChild.remove();
+    log.scrollTop = log.scrollHeight;
+  }
+  for (const {role, content, href, question} of state.messages) add(role, content, href, question, false);
+  setOpen(state.open, false);
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const content = field.value.trim();
+    if (!content || pending) return;
+    pending = true;
+    add('user', content);
+    field.value = '';
+    send.disabled = true;
+    field.focus();
+
+    const typing = document.createElement('p');
+    typing.className = 'rigra-chat-typing';
+    typing.textContent = 'A escrever…';
+    log.append(typing);
+    log.scrollTop = log.scrollHeight;
+    const delay = new Promise(resolve => setTimeout(resolve, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 520));
+    let answer;
+    try {
+      const [knowledge] = await Promise.all([loadKnowledge(), delay]);
+      const previous = knowledge.temas.find(topic => topic.id === state.topic);
+      answer = findAnswer(content, previous, knowledge);
+      if (answer.topic) state.topic = answer.topic.id;
+    } catch {
+      await delay;
+      answer = {handoff:true, reply:'Não consegui consultar as respostas agora. Pode repetir a pergunta ou falar connosco pelo WhatsApp.'};
+    } finally {
+      typing.remove();
+      pending = false;
+      send.disabled = !field.value.trim();
+    }
+    add('assistant', answer.reply, answer.link, answer.handoff ? content : undefined);
+  });
+})();
