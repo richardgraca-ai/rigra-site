@@ -1554,7 +1554,8 @@
         "como me inscrevo nas aulas",
         "inscrição no curso"
       ],
-      "resposta": "Escolha o pacote e indique o seu bairro e horário preferido no formulário. O pedido abre no WhatsApp e a equipa confirma preço e disponibilidade após o envio."
+      "resposta": "Escolha o pacote e indique o seu bairro e horário preferido no formulário. O pedido abre no WhatsApp e a equipa confirma preço e disponibilidade após o envio.",
+      "rotuloLink": "Abrir inscrição"
     },
     {
       "tema": "contact",
@@ -1575,7 +1576,8 @@
         "testar o erp",
         "ver o erp"
       ],
-      "resposta": "Pode pedir uma demonstração do ERP adaptada ao seu ramo de actividade. Indique quais módulos quer ver."
+      "resposta": "Pode pedir uma demonstração do ERP adaptada ao seu ramo de actividade. Indique quais módulos quer ver.",
+      "rotuloLink": "Pedir demonstração"
     },
     {
       "tema": "design",
@@ -1585,7 +1587,8 @@
         "portefólio de design",
         "trabalhos de design"
       ],
-      "resposta": "O portfólio do RIGRA Design Studio inclui campanhas, estudos de identidade visual e arte editorial."
+      "resposta": "O portfólio do RIGRA Design Studio inclui campanhas, estudos de identidade visual e arte editorial.",
+      "rotuloLink": "Ver portfólio"
     },
     {
       "tema": "support",
@@ -1615,7 +1618,8 @@
         "site para restaurante",
         "website para restaurante"
       ],
-      "resposta": "O modelo Mesa do Bairro, para restaurantes, começa em 15.000 MZN. Inclui menu, horários e pedidos de reserva."
+      "resposta": "O modelo Mesa do Bairro, para restaurantes, começa em 15.000 MZN. Inclui menu, horários e pedidos de reserva.",
+      "rotuloLink": "Ver modelo para restaurantes"
     },
     {
       "tema": "contact",

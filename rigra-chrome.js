@@ -206,7 +206,7 @@
     }
     if (previous?.id === 'erp' || previous?.id?.startsWith('erp-')) {
       if (/\b(?:demonstracao|demo)\b/.test(text)) {
-        return {topic:previous, reply:'Pode pedir uma demonstração do RIGRA ERP. Indique o ramo de actividade e os módulos que quer ver.', link:'erp.html#demonstracao'};
+        return {topic:previous, reply:'Pode pedir uma demonstração do RIGRA ERP. Indique o ramo de actividade e os módulos que quer ver.', link:'erp.html#demonstracao', linkLabel:'Pedir demonstração'};
       }
     }
     if (previous?.id === 'mail' && /^(?:sim )?(?:ja )?(?:tenho|temos|nao tenho|nao temos|ainda nao tenho|ainda nao temos) (?:um )?dominio(?: proprio)?$/.test(text)) {
@@ -226,7 +226,7 @@
       if (detail) return {topic:previous, reply:detail.resposta, link:detail.pagina};
     }
     if (price && (formats.length > 1 || (formats.length && /\bcomparar\b/.test(text)))) {
-      return {topic:website, webFormat:null, reply:formats.map(({item}) => item.resposta).join(' '), link:'websites.html#precos'};
+      return {topic:website, webFormat:null, reply:formats.map(({item}) => item.resposta).join(' '), link:'websites.html#precos', linkLabel:'Comparar preços'};
     }
     if (price && previous?.id === 'web' && previousFormat &&
         /^(?:e )?(?:qual (?:e )?)?(?:o )?(?:preco|valor|quanto custa|quanto fica)$/.test(text)) {
@@ -235,7 +235,7 @@
     const [faq, nextFaq] = ranked((knowledge.perguntas || []).filter(item => price || !item.soPreco));
     if (faq && (!nextFaq || faq.score > nextFaq.score)) {
       const {tema, resposta, pagina} = faq.item;
-      return {topic:temas.find(item => item.id === tema), reply:resposta, link:pagina,
+      return {topic:temas.find(item => item.id === tema), reply:resposta, link:pagina, linkLabel:faq.item.rotuloLink,
         ...(faq.item.soPreco && tema === 'web' ? {webFormat:faq.item.termos[0]} : {})};
     }
     const matches = ranked(temas);
@@ -269,7 +269,10 @@
     }
     if (price && chosen.preco) return {topic:chosen, reply:chosen.preco, link:chosen.paginaPrecos || chosen.pagina};
     if (price && chosen.id !== 'contact') return {topic:chosen, reply:chosen.resposta + ' ' + regras.confirmarPreco, link:chosen.pagina, handoff:true};
-    return {topic:chosen.id === 'contact' && previous ? undefined : chosen, reply:chosen.resposta, link:chosen.pagina};
+    if (chosen.id === 'showcase') {
+      return {topic:chosen, reply:chosen.resposta, link:chosen.pagina, linkLabel:'Explorar modelos de sites'};
+    }
+    return {topic:chosen.id === 'contact' && previous ? undefined : chosen, reply:chosen.resposta};
   }
 
   function nearWord(left, right) {
@@ -393,21 +396,21 @@
     saveState();
     field.focus();
   });
-  function add(role, content, href, question, remember = true) {
+  function add(role, content, href, question, remember = true, linkLabel) {
     if (remember) {
-      state.messages.push({role, content, href, question});
+      state.messages.push({role, content, href, question, linkLabel});
       if (state.messages.length > 20) state.messages.shift();
       saveState();
     }
     const line = document.createElement('p');
     line.dataset.role = role;
     line.textContent = content;
-    if (typeof href === 'string' && /^#|^\/(?!\/)|^[a-z][a-z0-9-]*(?:[./#]|$)/i.test(href)) {
+    if (typeof linkLabel === 'string' && linkLabel && typeof href === 'string' && /^#|^\/(?!\/)|^[a-z][a-z0-9-]*(?:[./#]|$)/i.test(href)) {
       const url = new URL(href, location.origin + '/');
       if (url.origin === location.origin) {
         const link = document.createElement('a');
         link.href = url.href;
-        link.textContent = 'Ver detalhes';
+        link.textContent = linkLabel;
         line.append(document.createElement('br'), link);
       }
     }
@@ -425,7 +428,7 @@
     if (log.children.length > 21) log.firstElementChild.remove();
     log.scrollTop = log.scrollHeight;
   }
-  for (const {role, content, href, question} of state.messages) add(role, content, href, question, false);
+  for (const {role, content, href, question, linkLabel} of state.messages) add(role, content, href, question, false, linkLabel);
   setOpen(state.open, false);
   form.addEventListener('submit', async event => {
     event.preventDefault();
@@ -465,6 +468,6 @@
       reset.disabled = false;
       send.disabled = !field.value.trim();
     }
-    add('assistant', answer.reply, answer.link, answer.handoff ? (answer.question || content) : undefined);
+    add('assistant', answer.reply, answer.link, answer.handoff ? (answer.question || content) : undefined, true, answer.linkLabel);
   });
 })();
