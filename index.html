@@ -402,6 +402,25 @@ header.is-scrolled { background-color: #111115e3; }
   .rigra-services-heading { grid-template-columns: minmax(0, 1fr); }
   .rigra-services-heading > img { width: min(86%, 20rem); }
 }
+
+.rigra-assistant { position:fixed; inset-inline-end:1rem; bottom:max(1rem, env(safe-area-inset-bottom)); z-index:60; color:#171719; font-family:"Exo 2",Arial,sans-serif; }
+.rigra-assistant [hidden] { display:none !important; }
+.rigra-assistant-launch, .rigra-assistant-wa { background:#c7000d; color:white; border:0; }
+.rigra-assistant-launch { padding:.7rem 1rem; border-radius:10px; min-height:44px; font-weight:700; box-shadow:0 5px 20px #1113; }
+.rigra-assistant-panel { position:absolute; bottom:calc(100% + .65rem); inset-inline-end:0; width:min(23rem,calc(100vw - 2rem)); max-height:calc(100dvh - 5.5rem); overflow:auto; border:1px solid #ddd; border-radius:14px; background:white; box-shadow:0 12px 38px #1113; }
+.rigra-assistant-heading { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.4rem .85rem; background:#171719; color:white; }
+.rigra-assistant-heading h2 { font-size:1.12rem; margin:0; color:white; }
+.rigra-assistant-close { min-width:44px; min-height:44px; border:0; background:transparent; color:white; font-size:1.4rem; }
+.rigra-assistant-body { padding:1rem; }
+.rigra-assistant-body p { margin:0 0 .65rem; }
+.rigra-assistant-options { display:flex; flex-wrap:wrap; gap:.35rem; }
+.rigra-assistant-options button { min-height:44px; padding:.35rem .6rem; border:1px solid #ddd; border-radius:7px; background:white; color:#171719; }
+.rigra-assistant-options button[aria-pressed="true"] { color:#a9000a; border-color:#c7000d; background:#fff1f2; }
+.rigra-assistant-answer:not(:empty) { margin:.75rem 0 .3rem; }
+.rigra-assistant-info { display:inline-block; color:#a9000a; }
+.rigra-assistant-body label { display:block; margin:.75rem 0 .3rem; }
+.rigra-assistant-body textarea { display:block; width:100%; resize:vertical; max-height:8rem; margin-bottom:.7rem; }
+.rigra-assistant-wa { display:flex; justify-content:center; }
 </style>
 <link rel="canonical" href="https://rigra.co.mz/">
 <meta property="og:type" content="website">
@@ -641,5 +660,85 @@ window.addEventListener('pageshow',refreshLandingPrice);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshLandingPrice();});
 for(const link of landingQuotes)link.addEventListener('click',refreshLandingPrice);
 </script><script src="rigra-chrome.js?v=20261228-1" defer></script>
+
+<aside class="rigra-assistant" aria-label="Assistente RIGRA">
+  <button class="rigra-assistant-launch" type="button" aria-expanded="false" aria-controls="rigra-assistant-panel" hidden>Assistente RIGRA</button>
+  <section id="rigra-assistant-panel" class="rigra-assistant-panel" aria-labelledby="rigra-assistant-title" hidden>
+    <div class="rigra-assistant-heading">
+      <h2 id="rigra-assistant-title">Assistente RIGRA</h2>
+      <button type="button" class="rigra-assistant-close" aria-label="Fechar assistente">×</button>
+    </div>
+    <div class="rigra-assistant-body">
+      <p>Olá! Em que podemos ajudar?</p>
+      <div class="rigra-assistant-options" role="group" aria-label="Escolher um serviço">
+        <button type="button" data-topic="websites">Websites</button>
+        <button type="button" data-topic="email">E-mail corporativo</button>
+        <button type="button" data-topic="erp">RIGRA ERP</button>
+        <button type="button" data-topic="starlink">Starlink</button>
+        <button type="button" data-topic="support">Assistência técnica</button>
+      </div>
+      <p class="rigra-assistant-answer" role="status"></p>
+      <a class="rigra-assistant-info" hidden>Ver detalhes</a>
+      <label for="rigra-assistant-note">O que precisa? <small>(opcional)</small></label>
+      <textarea id="rigra-assistant-note" rows="2" maxlength="500"></textarea>
+      <a class="button red rigra-assistant-wa" href="https://wa.me/258870777666" target="_blank" rel="noopener" data-whatsapp-service="Contacto geral" data-contact-point="assistente">Continuar no WhatsApp ↗</a>
+    </div>
+  </section>
+</aside>
+<script>
+(() => {
+  const widget = document.querySelector('.rigra-assistant');
+  const launch = widget.querySelector('.rigra-assistant-launch');
+  const panel = widget.querySelector('.rigra-assistant-panel');
+  const close = widget.querySelector('.rigra-assistant-close');
+  const answer = widget.querySelector('.rigra-assistant-answer');
+  const info = widget.querySelector('.rigra-assistant-info');
+  const note = widget.querySelector('textarea');
+  const whatsapp = widget.querySelector('.rigra-assistant-wa');
+  const options = [...widget.querySelectorAll('[data-topic]')];
+  const topics = {
+    websites: ['Websites', 'Criamos sites institucionais, catálogos, portefólios e páginas comerciais. Conte-nos que tipo de site precisa.', 'websites.html#precos'],
+    email: ['E-mail corporativo', 'Configure e-mails com o domínio da sua empresa. Indique quantas contas pretende.', 'solucoes/mail/'],
+    erp: ['RIGRA ERP', 'O RIGRA ERP inclui módulos de gestão, ponto de venda, frota e outras áreas. Indique o módulo que quer conhecer.', 'erp.html#demonstracao'],
+    starlink: ['Starlink', 'A RIGRA faz montagem e configuração da Internet por satélite. Indique a localidade da instalação.', '#servicos'],
+    support: ['Assistência técnica', 'Diga-nos qual é o equipamento e descreva o problema para podermos orientar o atendimento.', '#assistencia']
+  };
+  let selected;
+  function updateMessage() {
+    const message = selected
+      ? 'Olá, RIGRA! Gostaria de informações sobre ' + selected[0] + '.'
+      : 'Olá, RIGRA! Gostaria de solicitar informações.';
+    whatsapp.href = 'https://wa.me/258870777666?text=' + encodeURIComponent(message + (note.value.trim() ? '\n' + note.value.trim() : ''));
+    whatsapp.dataset.whatsappService = selected ? selected[0] : 'Contacto geral';
+  }
+  function setOpen(open) {
+    panel.hidden = !open;
+    launch.setAttribute('aria-expanded', String(open));
+    (open ? close : launch).focus();
+  }
+  launch.addEventListener('click', () => setOpen(panel.hidden));
+  close.addEventListener('click', () => setOpen(false));
+  widget.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !panel.hidden) setOpen(false);
+  });
+  for (const button of options) {
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      selected = topics[button.dataset.topic];
+      for (const option of options) option.setAttribute('aria-pressed', String(button === option));
+      answer.textContent = selected[1];
+      info.href = selected[2];
+      info.hidden = false;
+      updateMessage();
+    });
+  }
+  info.addEventListener('click', () => {
+    if (info.getAttribute('href').startsWith('#')) setOpen(false);
+  });
+  note.addEventListener('input', updateMessage);
+  updateMessage();
+  launch.hidden = false;
+})();
+</script>
 </body></html>
 
