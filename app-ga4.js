@@ -37,7 +37,7 @@ for (const [category,title,description,path,photo] of services) {
  card.innerHTML = '<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="' + path + '"/></svg></span><h3></h3><p></p><a></a>';
  const image = document.createElement('img');
  image.className = 'service-photo';
- const featuredPhotos = {gestao: 'rigra-erp-pos.jpg', websites: 'assets/brand/rigra-criacao-websites-editorial.png'};
+ const featuredPhotos = {gestao: 'rigra-erp-pos.jpg', websites: 'assets/brand/rigra-websites-luz-natural.png'};
  image.src = featuredPhotos[photo] || 'servico-' + photo + '-premium.webp';
  image.alt = photo === 'gestao' ? 'Interface do RIGRA ERP: ponto de venda e carrinho' : '';
  image.loading = 'lazy';
