@@ -89,8 +89,39 @@
     }
     return knowledgeRequest;
   }
-  function findAnswer(input, previous, knowledge) {
+  const correctionsByKnowledge = new WeakMap();
+  function normalizeMessage(input, knowledge) {
     const text = normalize(input);
+    const settings = knowledge.correcao;
+    if (!settings) return text;
+
+    if (!correctionsByKnowledge.has(knowledge)) {
+      const explicit = new Map(Object.entries({...settings.abreviacoes, ...settings.gralhas})
+        .map(([word, replacement]) => [normalize(word), normalize(replacement)]));
+      const vocabulary = new Set(settings.vocabulario.map(normalize));
+      const generated = new Map();
+      const remember = (variant, word) => {
+        if (vocabulary.has(variant)) return;
+        if (!generated.has(variant)) generated.set(variant, word);
+        else if (generated.get(variant) !== word) generated.set(variant, null);
+      };
+      for (const word of vocabulary) {
+        for (let i = 1; i < word.length - 1; i++) {
+          remember(word.slice(0, i) + word.slice(i + 1), word);
+        }
+        for (let i = 0; i < word.length - 1; i++) {
+          remember(word.slice(0, i) + word[i + 1] + word[i] + word.slice(i + 2), word);
+        }
+      }
+      correctionsByKnowledge.set(knowledge, {explicit, generated});
+    }
+
+    const {explicit, generated} = correctionsByKnowledge.get(knowledge);
+    return text.split(' ').map(word => explicit.get(word) || generated.get(word) || word).join(' ');
+  }
+
+  function findAnswer(input, previous, knowledge) {
+    const text = normalizeMessage(input, knowledge);
     const {regras, temas} = knowledge;
     if (regras.cumprimentos.some(word => normalize(word) === text)) return {reply:regras.saudacao};
     if (regras.agradecimentos.some(word => normalize(word) === text)) return {reply:regras.agradecimento};
@@ -151,7 +182,7 @@
   function technicalAnswer(input, knowledge) {
     const flow = knowledge.diagnostico;
     if (!flow) return;
-    const text = normalize(input);
+    const text = normalizeMessage(input, knowledge);
     const session = state.diagnostico;
     const active = session ? flow.passos[session.passo] : undefined;
     const matches = items => (items || []).some(term => normalize(term) === text);
@@ -173,7 +204,7 @@
       const recovery = /^(?:ja respondi|eu ja respondi|acabei de responder|ja disse|eu ja disse)$/.test(text);
       const lastReply = recovery && state.messages.slice(0, -1).reverse().find(item => item.role === 'user');
       const reply = lastReply ? lastReply.content : input;
-      const direction = technicalDirection(normalize(reply), active, flow);
+      const direction = technicalDirection(normalizeMessage(reply, knowledge), active, flow);
       const context = [...session.resumo, active.texto + ' → ' + reply].slice(-6);
       if (direction) return step(active[direction], context);
       if (route && route.inicio !== session.passo) return step(route.inicio, [...session.resumo, input].slice(-6));

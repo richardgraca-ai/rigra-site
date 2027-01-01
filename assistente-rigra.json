@@ -167,7 +167,9 @@
         "ecrã partido",
         "o pc não liga",
         "pc avariado",
-        "notebook"
+        "notebook",
+        "pc",
+        "laptop"
       ],
       "resposta": "Podemos ajudar. Quando tenta ligar o computador, acende alguma luz ou ouve a ventoinha?",
       "pagina": "#assistencia"
@@ -705,7 +707,12 @@
           "sem carregar",
           "não dá carga",
           "bateria não carrega",
-          "não quer carregar"
+          "não quer carregar",
+          "não consigo carregar o computador",
+          "não consigo carregar o portátil",
+          "não consigo carregar o laptop",
+          "não consigo carregar a bateria",
+          "computador não quer carregar"
         ],
         "inicio": "carga"
       },
@@ -1488,5 +1495,87 @@
       ],
       "resposta": "O portfólio do RIGRA Design Studio inclui campanhas, estudos de identidade visual e arte editorial."
     }
-  ]
+  ],
+  "correcao": {
+    "abreviacoes": {
+      "n": "não",
+      "naum": "não",
+      "nd": "nada",
+      "q": "que",
+      "pq": "porque",
+      "qro": "quero",
+      "qto": "quanto",
+      "qt": "quanto",
+      "vc": "você",
+      "vcs": "vocês",
+      "tb": "também",
+      "pff": "por favor",
+      "pfv": "por favor",
+      "obg": "obrigado",
+      "obgd": "obrigado",
+      "info": "informação",
+      "orc": "orçamento",
+      "tlm": "telemóvel",
+      "lptop": "laptop"
+    },
+    "gralhas": {
+      "comptador": "computador",
+      "compudador": "computador",
+      "crregar": "carregar",
+      "crrgar": "carregar",
+      "carregr": "carregar",
+      "crrga": "carrega",
+      "crrega": "carrega",
+      "carregaor": "carregador",
+      "fzer": "fazer",
+      "fzr": "fazer",
+      "concigo": "consigo",
+      "consigu": "consigo",
+      "cerregar": "carregar",
+      "batria": "bateria",
+      "batreia": "bateria",
+      "tcla": "tecla",
+      "tclado": "teclado",
+      "wepsite": "website",
+      "webiste": "website",
+      "webst": "website",
+      "imail": "email",
+      "whtsapp": "whatsapp",
+      "whatsap": "whatsapp",
+      "orcmento": "orçamento",
+      "precoo": "preço",
+      "starlik": "starlink"
+    },
+    "vocabulario": [
+      "computador",
+      "computadores",
+      "carregador",
+      "carregar",
+      "carrega",
+      "teclado",
+      "telemovel",
+      "portatil",
+      "impressora",
+      "ventoinha",
+      "bateria",
+      "carregamento",
+      "reinicia",
+      "reiniciar",
+      "bloqueado",
+      "carregadores",
+      "website",
+      "websites",
+      "alojamento",
+      "orcamento",
+      "facturacao",
+      "faturacao",
+      "contabilidade",
+      "starlink",
+      "whatsapp",
+      "assistencia",
+      "configuracao",
+      "instalacao",
+      "catalogo"
+    ]
+  }
 }
