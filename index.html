@@ -385,6 +385,23 @@ header.is-scrolled { background-color: #111115e3; }
     }
   }
 }
+
+.rigra-services-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+.rigra-services-heading > img {
+  display: block;
+  width: min(100%, 29rem);
+  height: auto;
+  justify-self: center;
+}
+@media (max-width: 700px) {
+  .rigra-services-heading { grid-template-columns: minmax(0, 1fr); }
+  .rigra-services-heading > img { width: min(86%, 20rem); }
+}
 </style>
 <link rel="canonical" href="https://rigra.co.mz/">
 <meta property="og:type" content="website">
@@ -450,7 +467,11 @@ header.is-scrolled { background-color: #111115e3; }
 <p class="landing-deadline" id="landing-deadline" hidden>Oferta até <time datetime="2026-12-08T20:13:26.329Z">8 de dezembro de 2026 às 22:13</time> · Hora de Moçambique.</p>
 
 </div></div><div class="landing-countdown" id="landing-countdown" role="timer" aria-label="Tempo restante da promoção" hidden><span><b>00</b><small>Dias</small></span><span><b>00</b><small>Horas</small></span><span><b>00</b><small>Min</small></span><span><b>00</b><small>Seg</small></span></div><div class="actions"><a class="button red" data-landing-quote data-whatsapp-service="Criação de websites" data-contact-point="oferta_landing_inicio" href="https://wa.me/258870777666?text=Ol%C3%A1%2C%20RIGRA!%20Gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20uma%20landing%20page%20ao%20pre%C3%A7o%20inicial%20de%207.500%20MT.">Pedir orçamento</a><a class="button light" href="websites.html">Ver opções de sites</a></div></section>
-<section class="section wrap" id="servicos"><div class="section-head"><p class="eyebrow">SERVIÇOS RIGRA</p><h2>Tecnologia que <em>transforma</em> o seu negócio.</h2><p>Da presença digital à infraestrutura informática. Encontre a solução certa para a sua empresa.</p></div>
+<section class="section wrap" id="servicos">
+  <div class="rigra-services-heading">
+    <div class="section-head"><p class="eyebrow">SERVIÇOS RIGRA</p><h2>Tecnologia que <em>transforma</em> o seu negócio.</h2><p>Da presença digital à infraestrutura informática. Encontre a solução certa para a sua empresa.</p></div>
+    <img src="assets/brand/rigra-servicos-profissional.png" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+  </div>
 <div class="filters" role="group" aria-label="Filtrar serviços"><button type="button" data-filter="todos" aria-pressed="true">Todos</button><button type="button" data-filter="digital" aria-pressed="false">Soluções digitais</button><button type="button" data-filter="infra" aria-pressed="false">Suporte e instalações</button><button type="button" data-filter="formacao" aria-pressed="false">Formação</button></div>
 <div class="services" id="service-list" data-active-filter="todos"></div><p class="extra">Tem outro pedido relacionado com informática? <a href="#contactos">Fale com a RIGRA</a>.</p></section>
 
