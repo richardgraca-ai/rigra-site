@@ -30,11 +30,11 @@
       "muito obrigada",
       "valeu"
     ],
-    "saudacao": "Olá! Em que posso ajudar?",
-    "agradecimento": "De nada! Se precisar de mais alguma informação, estou por aqui.",
-    "ambiguidade": "Identifiquei mais de um serviço. Qual quer tratar primeiro?",
-    "semResposta": "Ainda não tenho informação suficiente para responder. Pode enviar a sua pergunta à equipa da RIGRA pelo WhatsApp.",
-    "confirmarPreco": "Para confirmar o preço aplicável, pode pedir uma proposta pelo WhatsApp."
+    "saudacao": "Olá! Como posso ajudar?",
+    "agradecimento": "De nada! Se precisar de mais alguma coisa, estou por aqui.",
+    "ambiguidade": "Posso ajudar com esses serviços. Qual quer tratar primeiro?",
+    "semResposta": "Ainda não tenho essa informação. Pode enviar a pergunta à equipa da RIGRA pelo WhatsApp.",
+    "confirmarPreco": "A equipa pode confirmar o valor pelo WhatsApp."
   },
   "temas": [
     {
@@ -55,11 +55,14 @@
         "catálogos online",
         "página web",
         "páginas web",
-        "página para a minha empresa"
+        "página para a minha empresa",
+        "empresa online",
+        "criar uma página",
+        "criar uma pagina"
       ],
-      "resposta": "Criamos websites institucionais, lojas online, catálogos e páginas de campanha. Para escolher, diga-me o que quer que os clientes consigam fazer no site.",
+      "resposta": "Sim, criamos websites. Quer apresentar a sua empresa, mostrar produtos ou vender online?",
       "pagina": "websites.html",
-      "preco": "Uma landing page começa em 7.500 MT. Um site institucional até quatro páginas começa em 15.000 MT e uma loja online em 35.000 MT. Domínio e alojamento são cobrados à parte. Consulte a tabela para ver as restantes opções.",
+      "preco": "Uma landing page começa em 7.500 MT, um site institucional até quatro páginas em 15.000 MT e uma loja online em 35.000 MT. Domínio e alojamento são cobrados à parte.",
       "paginaPrecos": "websites.html#precos"
     },
     {
@@ -71,9 +74,12 @@
         "emails",
         "correio corporativo",
         "caixa de correio",
-        "caixas de correio"
+        "caixas de correio",
+        "e-mail da empresa",
+        "email da empresa",
+        "email com domínio"
       ],
-      "resposta": "Configuramos e-mail com o domínio da sua empresa, como nome@suaempresa.co.mz. Para uma proposta, diga-nos quantas contas pretende.",
+      "resposta": "Sim, podemos configurar e-mails com o domínio da sua empresa, como nome@suaempresa.co.mz. Quantas contas precisa?",
       "pagina": "solucoes/mail/"
     },
     {
@@ -88,7 +94,7 @@
         "frota",
         "contabilidade"
       ],
-      "resposta": "O RIGRA ERP reúne módulos de gestão, facturação, contabilidade, ponto de venda e frota, entre outros. Pode consultar os módulos e as demonstrações e pedir uma proposta para o seu negócio.",
+      "resposta": "O RIGRA ERP ajuda a gerir vendas, facturação, stock, frota e outras áreas. Qual destas tarefas quer resolver primeiro?",
       "pagina": "erp.html#demonstracao"
     },
     {
@@ -97,9 +103,11 @@
         "starlink",
         "internet por satélite",
         "antena",
-        "perdeu o sinal"
+        "perdeu o sinal",
+        "net da antena",
+        "sinal da antena"
       ],
-      "resposta": "A RIGRA instala e configura Starlink. Para instalação ou problemas de sinal, indique a localidade e o que está a acontecer para a equipa avaliar.",
+      "resposta": "Sim, fazemos a instalação e configuração de Starlink. Em que localidade precisa de ajuda?",
       "pagina": "#servicos"
     },
     {
@@ -112,7 +120,7 @@
         "câmaras de segurança",
         "videovigilância"
       ],
-      "resposta": "Instalamos câmaras de segurança para casas e empresas. Para pedir uma proposta, indique a localidade e quantos espaços pretende cobrir.",
+      "resposta": "Sim, instalamos câmaras de segurança para casas e empresas. Quantos espaços pretende cobrir?",
       "pagina": "solucoes/security/"
     },
     {
@@ -126,7 +134,7 @@
         "redes de computadores",
         "router"
       ],
-      "resposta": "Instalamos e mantemos redes por cabo e Wi-Fi. Indique se precisa de uma instalação nova ou de ajuda com uma rede existente.",
+      "resposta": "Instalamos e damos assistência a redes por cabo e Wi-Fi. Precisa de uma instalação nova ou de resolver um problema na rede actual?",
       "pagina": "solucoes/support/"
     },
     {
@@ -140,9 +148,12 @@
         "computador",
         "computadores",
         "não liga",
-        "ecrã partido"
+        "ecrã partido",
+        "o pc não liga",
+        "pc avariado",
+        "notebook"
       ],
-      "resposta": "A assistência técnica da RIGRA faz diagnóstico e reparação de computadores e portáteis. Indique o modelo do equipamento e o sintoma, por exemplo se não liga ou se o ecrã fica preto.",
+      "resposta": "Podemos ajudar. Qual é o equipamento e o que está a acontecer?",
       "pagina": "#assistencia"
     },
     {
@@ -156,7 +167,7 @@
         "academy",
         "aprender"
       ],
-      "resposta": "A RIGRA Academy tem aulas de informática ao domicílio. Na secção de formação pode consultar os pacotes e indicar o horário que prefere.",
+      "resposta": "A RIGRA Academy tem aulas de informática ao domicílio. O que gostaria de aprender?",
       "pagina": "#aulas"
     },
     {
@@ -169,7 +180,7 @@
         "logótipos",
         "identidade visual"
       ],
-      "resposta": "O RIGRA Design Studio cria materiais visuais para empresas e campanhas. Para uma proposta, indique o tipo de peça, o formato e a data pretendida.",
+      "resposta": "O RIGRA Design Studio cria peças para empresas e campanhas. Precisa de um flyer, de uma identidade visual ou de outro material?",
       "pagina": "design-studio/"
     },
     {
@@ -182,7 +193,7 @@
         "marketing digital",
         "gestão digital"
       ],
-      "resposta": "A RIGRA planeia conteúdos, cria publicações e gere páginas de redes sociais. Indique as plataformas e o objectivo da sua empresa.",
+      "resposta": "Ajudamos a planear, criar e publicar conteúdos para as redes sociais da sua empresa. Em que rede quer começar?",
       "pagina": "solucoes/digital/"
     },
     {
@@ -193,7 +204,7 @@
         "chatbot",
         "agente virtual"
       ],
-      "resposta": "A RIGRA desenvolve soluções de IA e automação. Explique que tarefa quer automatizar para a equipa avaliar a melhor opção.",
+      "resposta": "Podemos avaliar uma solução de IA ou automação para o seu negócio. Que tarefa gostaria de automatizar?",
       "pagina": "solucoes/ai/"
     },
     {
@@ -206,9 +217,12 @@
         "localização",
         "onde fica",
         "onde estão",
-        "morada"
+        "morada",
+        "falar com alguém",
+        "falar com uma pessoa",
+        "falar com a equipa"
       ],
-      "resposta": "A RIGRA está em Nacala-Porto. Pode falar connosco pelo WhatsApp +258 87 077 7666 ou escrever para geral@rigra.co.mz.",
+      "resposta": "Estamos em Nacala-Porto. Pode falar connosco pelo WhatsApp +258 87 077 7666 ou pelo e-mail geral@rigra.co.mz.",
       "pagina": "contactos.html"
     }
   ]
