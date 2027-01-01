@@ -62,6 +62,9 @@
     try { sessionStorage.setItem(storageKey, JSON.stringify(state)); } catch {}
   }
   function setOpen(open, focus = true) {
+    const wasOpen = state.open;
+    if (!open) delete panel.dataset.opening;
+    else if (!wasOpen && focus) panel.dataset.opening = '';
     state.open = open;
     panel.hidden = !open;
     launch.setAttribute('aria-expanded', String(open));
