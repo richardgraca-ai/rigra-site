@@ -111,7 +111,7 @@
   }
   const correctionsByKnowledge = new WeakMap();
   function normalizeMessage(input, knowledge) {
-    const text = normalize(input);
+    const text = normalize(input.replace(/(\p{L})[\[\]{}\\|]+(?=\p{L})/gu, '$1'));
     const settings = knowledge.correcao;
     if (!settings) return text;
 
@@ -175,6 +175,31 @@
       .sort((left, right) => right.score - left.score);
     const questions = knowledge.perguntas || [];
     const formats = ranked(questions.filter(item => item.tema === 'web' && item.soPreco));
+    if (previous?.id === 'web' && state.webFormat === 'catálogo online') {
+      const lastReply = state.messages.slice().reverse().find(item =>
+        item.role === 'assistant' && item.content !== regras.semResposta);
+      const pendingQuantity = lastReply && /(?:Tem muitos produtos para publicar|Quantos produtos pretende publicar, aproximadamente)\?$/i.test(lastReply.content);
+      if (pendingQuantity) {
+        const count = text.match(/^(?:(?:sim|nao|tenho|temos|sao|uns|umas|cerca de|mais de|menos de|aproximadamente|por volta de) )*(\d+)(?: (?:produtos|artigos|itens))?$/);
+        if (count) return {topic:previous,
+          reply:'Com essa quantidade, vale a pena organizar o catálogo por categorias. Já tem uma lista dos produtos com nomes, fotos e preços?'};
+        if (!/\b(?:nao|nem|sem)\b/.test(text) &&
+            (/^(?:(?:sim|tenho|temos|sao) )*muitos(?: (?:produtos|artigos|sim))*$/.test(text) ||
+            /^(?:sim|s|bastantes|tenho varios|sao varios)$/.test(text))) {
+          return {topic:previous,
+            reply:'Certo. Podemos organizar o catálogo por categorias para facilitar a pesquisa. Quantos produtos pretende publicar, aproximadamente?'};
+        }
+        if (/^(?:nao|n|poucos|sao poucos|tenho poucos|nao sao muitos|nao tenho muitos)$/.test(text)) {
+          return {topic:previous, reply:'Pode começar com os produtos principais e acrescentar outros depois. Já tem os nomes, fotos e preços dos primeiros produtos?'};
+        }
+      }
+      if (lastReply && /(?:Já tem uma lista dos produtos com nomes, fotos e preços|Já tem os nomes, fotos e preços dos primeiros produtos)\?$/i.test(lastReply.content)) {
+        if (/^(?:sim|s|ja tenho|tenho tudo|ja tenho tudo|esta tudo pronto)$/.test(text)) return {topic:previous,
+          reply:'Óptimo. Pode partilhar a lista com a equipa para prepararmos a proposta do catálogo.', handoff:true};
+        if (/^(?:nao|n|ainda nao|nao tenho|ainda nao tenho|so tenho fotos|so tenho os nomes)$/.test(text)) return {topic:previous,
+          reply:'Pode começar com o que já tem. Diga-me o que está pronto e o que ainda precisa de organizar.'};
+      }
+    }
     if (previous?.id === 'web' && ['loja online', 'catálogo online'].includes(state.webFormat) &&
         /^(?:(?:sim|quero|os pedidos) )?(?:(?:por|pelo|via|no) )?whatsapp$/.test(text)) {
       return {topic:previous, webFormat:'catálogo online',

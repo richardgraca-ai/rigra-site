@@ -1696,7 +1696,11 @@
       "whatsap": "whatsapp",
       "orcmento": "orçamento",
       "precoo": "preço",
-      "starlik": "starlink"
+      "starlik": "starlink",
+      "mtos": "muitos",
+      "mutios": "muitos",
+      "muintos": "muitos",
+      "prdutos": "produtos"
     },
     "vocabulario": [
       "computador",
@@ -1727,7 +1731,11 @@
       "assistencia",
       "configuracao",
       "instalacao",
-      "catalogo"
+      "catalogo",
+      "muitos",
+      "produtos",
+      "aproximadamente",
+      "categorias"
     ]
   },
   "objectivosWebsite": [
