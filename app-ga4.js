@@ -28,6 +28,14 @@ const services = [
  ['infra','Instalação de Starlink','Montamos e configuramos a internet por satélite.','M4 4c0 8 6 14 14 14L4 4z M11 14l-3 6m-3 1h10m1-11a4 4 0 0 0-4-4m8 4a8 8 0 0 0-8-8', 'starlink'],
  ['infra','Câmaras de segurança (CCTV)','Instalamos câmaras para casas e empresas.','M3 6h13v11H3z M16 10l5-3v9l-5-3 M7 17v4H3', 'cctv']
 ];
+const servicePhotos = {
+ gestao: ["rigra-erp-pos.jpg",804,379],
+ websites: ["assets/brand/rigra-websites-luz-natural.png",1672,941],
+ starlink: ["assets/brand/rigra-tecnico-starlink.png",1672,941],
+ redes: ["assets/brand/rigra-tecnico-redes.png",1672,941],
+ cctv: ["assets/brand/rigra-tecnico-cctv.png",1672,941],
+ reparacao: ["assets/brand/rigra-tecnico-reparacao.png",1672,941]
+};
 const list = document.querySelector('#service-list');
 for (const [category,title,description,path,photo] of services) {
  const card = document.createElement('article');
@@ -37,13 +45,13 @@ for (const [category,title,description,path,photo] of services) {
  card.innerHTML = '<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="' + path + '"/></svg></span><h3></h3><p></p><a></a>';
  const image = document.createElement('img');
  image.className = 'service-photo';
- const featuredPhotos = {gestao: 'rigra-erp-pos.jpg', websites: 'assets/brand/rigra-websites-luz-natural.png'};
- image.src = featuredPhotos[photo] || 'servico-' + photo + '-premium.webp';
+ const [src, width, height] = servicePhotos[photo] || ['servico-' + photo + '-premium.webp', 960, 540];
+ image.src = src;
  image.alt = photo === 'gestao' ? 'Interface do RIGRA ERP: ponto de venda e carrinho' : '';
  image.loading = 'lazy';
  image.decoding = 'async';
- image.width = {gestao:804, websites:1672, reparacao:1200}[photo] || 960;
- image.height = {gestao:379, websites:941, reparacao:675}[photo] || 540;
+ image.width = width;
+ image.height = height;
  const media = document.createElement('div');
  media.className = 'service-media';
  const copy = document.createElement('div');
