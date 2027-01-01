@@ -153,7 +153,24 @@
         "pc avariado",
         "notebook"
       ],
-      "resposta": "Podemos ajudar. Qual é o equipamento e o que está a acontecer?",
+      "resposta": "Podemos ajudar. Quando tenta ligar o computador, acende alguma luz ou ouve a ventoinha?",
+      "pagina": "#assistencia"
+    },
+    {
+      "id": "support-screen",
+      "termos": [
+        "ecrã fica preto",
+        "ecrã preto",
+        "ecrã está preto",
+        "tela fica preta",
+        "tela preta",
+        "monitor fica preto",
+        "sem imagem",
+        "não dá imagem",
+        "não aparece imagem",
+        "ecrã fica escuro"
+      ],
+      "resposta": "Se acende uma luz ou ouve a ventoinha, o computador pode estar a ligar mesmo sem mostrar imagem. Quando carrega no botão, nota algum desses sinais?",
       "pagina": "#assistencia"
     },
     {
